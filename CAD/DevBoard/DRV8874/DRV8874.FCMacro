@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""DRV8874, modello semplificato per KiCad. Esporta STEP accanto alla macro.
-Origine XY: centro VREF; X a destra e Y in basso guardando i componenti.
-Z=0: superficie frontale PCB; Z positivo verso retro/header.
+"""DRV8874, modello semplificato per KiCad. Esporta STEP in entrambe le cartelle.
+Origine XY: centro del pin VREF. PCB tra Z=0 e Z=1.6 mm.
+Componenti verso Z positivo, cioè verso il basso con la rotazione KiCad.
 PCB e pin rispettano le coordinate fornite (interasse file 12.70 mm assunto).
 Stime: PCB 1.6 mm, pin quadrati 0.64 mm con 6 mm liberi oltre l'isolante,
 header alto 2.54 mm. Componenti frontali indicativi dalle foto.
@@ -13,14 +13,23 @@ import FreeCADGui as Gui
 import Part
 import ImportGui
 
+# Esportazione STEP: nome senza estensione, comune alle due cartelle.
+nome_step = 'H-BRIDGE_DRV8874_DevBoard'
+cartella_step_pcb = '/home/andrea/Scuola/EFES_Project/PCB/CustomLibs/3D'
+
 V = App.Vector
 doc = App.newDocument('DRV8874')
 pezzi = []
+# Ribalta attorno alla mezzeria tra le file di pin e a metà spessore PCB.
+ribaltamento_pcb = App.Placement(V(0, 0, 0), App.Rotation(V(1, 0, 0), 180),
+                                 V(0, 6.35, 0.8))
 
 
-def aggiungi(nome, forma, colore, etichetta=None):
+def aggiungi(nome, forma, colore, etichetta=None, *, solidale_pcb=True):
     obj = doc.addObject('Part::Feature', nome)
     obj.Shape = forma
+    if solidale_pcb:
+        obj.Placement = ribaltamento_pcb.multiply(obj.Placement)
     obj.Label = etichetta or nome.replace('_', ' ')
     obj.ViewObject.ShapeColor = colore
     obj.ViewObject.LineColor = (0.12, 0.12, 0.12)
@@ -41,7 +50,7 @@ obj_pcb.NoteQuote = ['PCB: spessore stimato 1.6 mm',
     'Componenti: dimensioni e posizioni indicative da foto',
     'Numeri pin riferiti al footprint personalizzato, non al circuito integrato']
 
-# Due header sul retro; pin 1 = VREF, pin 8 = CS/IPROPI.
+# Due header nelle posizioni originali; pin 1 = VREF, pin 8 = CS/IPROPI.
 file_pin = (
     (0.0, ('VREF', 'nSLEEP', 'PMODE', 'PH_IN2', 'EN_IN1', 'GND', 'VM')),
     (12.7, ('CS_IPROPI', 'nFAULT', 'IMODE', 'OUT1', 'OUT2', 'GND', 'VM')),
@@ -55,13 +64,13 @@ for fila, (y, segnali) in enumerate(file_pin):
         corpo = corpo.cut(Part.makeBox(0.64, 0.64, 2.74, V(x-0.32, y-0.32, 1.5)))
         pin = aggiungi('Pin_%02d_%s' % (numero, segnale),
             Part.makeBox(0.64, 0.64, 10.94, V(x-0.32, y-0.32, -0.8)),
-            (0.78, 0.73, 0.58), 'Pin %d - %s' % (numero, segnale))
+            (0.78, 0.73, 0.58), 'Pin %d - %s' % (numero, segnale), solidale_pcb=False)
         pin.addProperty('App::PropertyInteger', 'NumeroPin', 'Connettore')
         pin.NumeroPin = numero
         pad = (Part.makeBox(1.8, 1.8, 0.035, V(x-0.9, y-0.9, -0.035))
                if numero == 1 else Part.makeCylinder(0.9, 0.035, V(x, y, -0.035)))
         piazzole.append(pad.cut(Part.makeCylinder(0.5, 0.1, V(x, y, -0.06))))
-    aggiungi('Header_%d' % (fila+1), corpo, (0.045, 0.045, 0.050))
+    aggiungi('Header_%d' % (fila+1), corpo, (0.045, 0.045, 0.050), solidale_pcb=False)
 aggiungi('Piazzole', Part.makeCompound(piazzole), (0.75, 0.70, 0.54))
 
 # IC centrale e piedini stilizzati: ingombri stimati, senza dettagli superflui.
@@ -89,13 +98,16 @@ for i, (x, y, lx, ly, h) in enumerate(((12.2, 2.8, 1.8, 1.2, 1.2),
         (10.0, 8.8, 1.1, 0.65, 0.7), (12.2, 8.3, 1.1, 0.65, 0.7))):
     passivo('Condensatore_%d' % (i+1), x, y, lx, ly, h, (0.65, 0.48, 0.23))
 
-# Output: solo STEP colorato; rieseguire la macro aggiorna lo stesso file.
+# Rieseguire la macro aggiorna lo STEP a colori in entrambe le cartelle.
 doc.recompute()
 cartella = (Path(__file__).resolve().parent if '__file__' in globals() else
             Path('/home/andrea/Scuola/EFES_Project/CAD/DevBoard/DRV8874'))
-file_step = cartella / 'DRV8874.step'
-ImportGui.export(pezzi, str(file_step))
+cartella_pcb = Path(cartella_step_pcb).expanduser().resolve()
+cartella_pcb.mkdir(parents=True, exist_ok=True)
+for destinazione in dict.fromkeys((cartella, cartella_pcb)):
+    file_step = destinazione / (nome_step + '.step')
+    ImportGui.export(pezzi, str(file_step))
+    App.Console.PrintMessage('DRV8874: STEP creato in %s\n' % file_step)
 Gui.activeDocument().activeView().viewBottom()
 Gui.activeDocument().activeView().fitAll()
-App.Console.PrintMessage('DRV8874: STEP creato in %s\n' % file_step)
 App.Console.PrintMessage('14 pin, passo 2.54 mm, file a 12.70 mm (assunto). Spessori e componenti stimati.\n')

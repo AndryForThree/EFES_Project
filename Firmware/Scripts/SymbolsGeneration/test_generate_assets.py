@@ -80,8 +80,63 @@ class InputTests(unittest.TestCase):
     def test_kicad_rejects_unsupported_svg(self):
         from generate_kicad import read_svg
         self.svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"><circle r="5"/></svg>')
-        with self.assertRaisesRegex(ValueError, 'polygon paths'):
+        with self.assertRaisesRegex(ValueError, 'filled paths/polygons'):
             read_svg(self.svg)
+
+    def test_kicad_curves_and_inherited_winding(self):
+        from generate_kicad import read_svg
+        # Four cubic arcs approximate a circle of radius 10.
+        self.svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"><g fill="#002b49">'
+                            '<path d="M10 0 c5.52285 0 10 4.47715 10 10 '
+                            's-4.47715 10 -10 10 s-10 -4.47715 -10 -10 '
+                            's4.47715 -10 10 -10z"/></g></svg>')
+        circle = read_svg(self.svg)
+        self.assertEqual(circle.bounds, (0, 0, 20, 20))
+        self.assertAlmostEqual(circle.area, 314.159, delta=0.5)
+        for rule, area in [('nonzero', 100), ('evenodd', 64)]:
+            with self.subTest(rule=rule):
+                self.svg.write_text('<svg xmlns="http://www.w3.org/2000/svg">'
+                                    f'<g fill-rule="{rule}"><path d="M0 0h10v10H0z '
+                                    'M2 2h6v6H2z"/></g></svg>')
+                self.assertAlmostEqual(read_svg(self.svg).area, area)
+
+    def test_kicad_png_alpha_preserves_holes(self):
+        from generate_kicad import read_png
+        image = Image.new('RGBA', (12, 10))
+        image.paste((0, 40, 75, 255), (2, 1, 10, 9))
+        image.paste((0, 0, 0, 0), (4, 3, 8, 7))
+        image.save(self.root / 'crest.png')
+        geometry = read_png(self.root / 'crest.png')
+        self.assertEqual(geometry.bounds, (2, 1, 10, 9))
+        self.assertAlmostEqual(geometry.area, 48)
+        self.assertEqual(len(geometry.interiors), 1)
+
+    def test_kicad_rejects_opaque_png_background(self):
+        from generate_kicad import read_png
+        Image.new('RGB', (12, 10), 'white').save(self.root / 'opaque.png')
+        with self.assertRaisesRegex(ValueError, 'transparent background'):
+            read_png(self.root / 'opaque.png')
+
+    def test_kicad_variant_can_select_png_source(self):
+        from generate_kicad import generate_kicad
+        image = Image.new('RGBA', (12, 10))
+        image.paste((0, 40, 75, 255), (2, 1, 10, 9))
+        image.save(self.root / 'crest.png')
+        library = self.root / 'footprints'
+        library.mkdir()
+        (library / 'Other.kicad_mod').write_text('unchanged')
+        (library / 'PoliTO_Symbol_8mm.kicad_mod').write_text('obsolete')
+        cfg = {'source': 'input.svg', 'output_dir': 'footprints', 'preview': 'preview.png',
+               'variants': [{'name': 'PoliTO_Symbol', 'source': 'crest.png', 'widths_mm': [12, 16, 20]}]}
+        generate_kicad(cfg, self.root)
+        self.assertEqual((library / 'Other.kicad_mod').read_text(), 'unchanged')
+        self.assertFalse((library / 'PoliTO_Symbol_8mm.kicad_mod').exists())
+        for width in (12, 16, 20):
+            text = (library / f'PoliTO_Symbol_{width}mm.kicad_mod').read_text()
+            self.assertIn('Generated from crest.png;', text)
+            xs = [float(x) for x in __import__('re').findall(r'\(xy ([-\d.]+) [-\d.]+\)', text)]
+            self.assertAlmostEqual(max(xs)-min(xs), width)
+        self.assertTrue((self.root / 'preview.png').is_file())
 
     def test_rectangle_keeps_proportions(self):
         image = load_image(self.svg, [80, 60])

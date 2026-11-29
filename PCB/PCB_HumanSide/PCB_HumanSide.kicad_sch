@@ -3522,6 +3522,39 @@
 					)
 				)
 			)
+			(property "Socket PN" "SSK02-FPH-254-A7"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket Qty" "1"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "Display_GMT024-10_V2.1_0_1"
 				(rectangle
 					(start -8.89 -1.27)
@@ -3941,6 +3974,39 @@
 				)
 			)
 			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket PN" "61300611821"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket Qty" "1"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket_Description" "Pin Socket 2.54mm, 01x06"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4938,6 +5004,39 @@
 			)
 			(property "Description" "STM32G431 Dev Board"
 				(at 1.524 -67.818 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket PN" "61302421821"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket Qty" "2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket_Description" "Pin Socket 2.54mm, 02x12"
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -6557,184 +6656,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Jumper:SolderJumper_2_Open"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "JP"
-				(at 0 2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_2_Open"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "solder jumper SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Open*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Open_0_1"
-				(polyline
-					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Open_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
@@ -7403,6 +7324,17 @@
 			(justify left)
 		)
 		(uuid "110dd159-dbee-4780-ae2a-8aeb81fff457")
+	)
+	(text "DEFAULT: Mounted"
+		(exclude_from_sim no)
+		(at 190.5 58.674 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left)
+		)
+		(uuid "181d5557-e3d5-474d-b5a6-4be7cef0c489")
 	)
 	(text "No additional decoupling capacitor is needed on the supply line, as one is already present on the \nFlash module.\n\nMISO has a series resistor for source termination, which should be placed as close as possible to \nthe line driver. The resistor should only be used if ringing problems occur. Lowering the SPI \nclock frequency can also help reduce ringing effects (not the cause, which is reduced by the \ntermination resistor).\n\nCS has a pull-up resistor to keep the Flash deselected unless explicitly selected by the MCU. \nThis ensures a defined default state during power-up and reset."
 		(exclude_from_sim no)
@@ -13758,7 +13690,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -13884,7 +13816,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 60.96 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 60.96 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -13916,7 +13859,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -13990,12 +13933,91 @@
 		)
 	)
 	(symbol
+		(lib_id "EFES_Symbols:SolderBride_0603")
+		(at 200.66 180.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "03b36c52-ac68-4088-9a02-d697b55bc866")
+		(property "Reference" "JP20"
+			(at 199.644 177.292 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 200.66 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EFES:SolderBride_0603"
+			(at 196.342 179.578 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "89ddbfac-f9a8-40ef-911b-8efcce497b43")
+		)
+		(pin "1"
+			(uuid "0c60260a-be3e-4600-be77-3f9827d21fde")
+		)
+		(instances
+			(project "PCB_HumanSide"
+				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
+					(reference "JP20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint_Probe")
 		(at 196.85 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -14122,8 +14144,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 499k, 1%, 0.125W, 0805"
 			(at 297.18 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07499KL"
+			(at 297.18 171.45 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14143,6 +14176,164 @@
 			(project "PCB_HumanSide"
 				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
 					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Symbols:SolderBride_0603")
+		(at 198.12 180.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "06ec84bc-ad90-4535-af9a-6da9c659810b")
+		(property "Reference" "JP19"
+			(at 197.104 177.292 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 198.12 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EFES:SolderBride_0603"
+			(at 193.802 179.578 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 198.12 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "74c0920e-3bc9-4a9d-aa09-e319d7157e34")
+		)
+		(pin "1"
+			(uuid "0528f59d-6c24-492f-a8e6-abb0741f2855")
+		)
+		(instances
+			(project "PCB_HumanSide"
+				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
+					(reference "JP19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Symbols:SolderBride_0603")
+		(at 203.2 180.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "08572ee0-e45c-423d-8857-2c062bbb228c")
+		(property "Reference" "JP21"
+			(at 202.184 177.038 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 203.2 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EFES:SolderBride_0603"
+			(at 198.882 179.578 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "32eb2cc3-f455-45d6-9d5d-af5b968eacfa")
+		)
+		(pin "1"
+			(uuid "8613db26-ace3-4a03-8c91-00805b947540")
+		)
+		(instances
+			(project "PCB_HumanSide"
+				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
+					(reference "JP21")
 					(unit 1)
 				)
 			)
@@ -14280,7 +14471,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 10uF, 20%, 50V, X5R, 1206"
+			(at 288.29 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "UMK316BBJ106ML-T"
 			(at 288.29 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -14436,7 +14638,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 276.86 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 276.86 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -14468,7 +14681,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -14673,7 +14886,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Blue, 20mA, 3V, 0603"
+			(at 383.54 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LC191LBCT-U1"
 			(at 383.54 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -14752,8 +14976,19 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Socket 2.54mm, 01x04"
 			(at 200.66 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "61300411821"
+			(at 200.66 189.23 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14913,7 +15148,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 38.354 89.154 0)
 			(hide yes)
 			(show_name no)
@@ -15008,6 +15243,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 31.75 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c2e79450-0e1e-45d9-8985-86414d5f7ae1")
 		)
@@ -15050,7 +15296,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Conn_01x02"
 			(at 60.706 233.68 90)
 			(hide yes)
 			(show_name no)
@@ -15083,7 +15329,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
+			(at 60.96 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
 			(at 60.96 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -15165,7 +15422,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 38.354 67.564 0)
 			(hide yes)
 			(show_name no)
@@ -15260,6 +15517,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 31.75 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "14bfc92b-e1ae-4884-9648-c211f840d79b")
 		)
@@ -15336,7 +15604,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap 47uF, 20%, 10V, X5R, 1206"
+			(at 372.11 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "GRM31CR61A476ME15L"
 			(at 372.11 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -15494,7 +15773,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Schottky, 40V, 2A, 550mV@2A"
 			(at 356.87 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -15692,7 +15971,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -15819,7 +16098,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 60.96 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 60.96 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -15975,7 +16265,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 100k, 1%, 0.125W, 0805"
+			(at 359.41 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07100KL"
 			(at 359.41 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -16160,7 +16461,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16394,7 +16695,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16520,8 +16821,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 499k, 1%, 0.125W, 0805"
 			(at 297.18 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07499KL"
+			(at 297.18 128.27 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16552,7 +16864,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16756,8 +17068,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47Ohm, 1%, 0.125W, 0805"
 			(at 43.18 242.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747RL"
+			(at 43.18 242.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16838,7 +17161,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TVS Bidirectional, V_RWM=17, V_BRK=20.9, V_CLAMP=27.6, I_PEAK=7.2A"
 			(at 364.49 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -16881,7 +17204,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17007,7 +17330,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 256.54 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -17088,7 +17422,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap 47uF, 20%, 10V, X5R, 1206"
+			(at 372.11 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "GRM31CR61A476ME15L"
 			(at 372.11 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -17198,7 +17543,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17448,7 +17793,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Conn_01x02"
 			(at 60.706 210.82 90)
 			(hide yes)
 			(show_name no)
@@ -17481,7 +17826,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
+			(at 60.96 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
 			(at 60.96 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -17560,7 +17916,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fuse, 1A, 63V, Fast"
 			(at 341.63 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -17603,7 +17959,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -17808,7 +18164,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 60.96 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 60.96 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -17840,7 +18207,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18044,7 +18411,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 124.46 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 124.46 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -18155,7 +18533,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18281,8 +18659,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
 			(at 45.72 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
+			(at 45.72 270.51 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18313,7 +18702,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18470,7 +18859,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18596,7 +18985,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 60.96 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 60.96 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -18689,6 +19089,17 @@
 				)
 			)
 		)
+		(property "PN" "PESD2CAN24XLT-QR"
+			(at 167.64 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "22573118-0987-4160-aa58-a6cb9119fbac")
 		)
@@ -18738,7 +19149,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder"
 			(at 155.448 109.22 90)
 			(hide yes)
 			(show_name no)
@@ -18760,7 +19171,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 60.4Ohm, 1%, 1W, 1210"
+			(at 153.67 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "ESR25JZPF60R4"
 			(at 153.67 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -18870,7 +19292,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18998,8 +19420,19 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 328.93 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
+			(at 328.93 167.64 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19079,7 +19512,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Socket 2.54mm, 01x12"
+			(at 226.06 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "61301211821"
 			(at 226.06 255.27 0)
 			(hide yes)
 			(show_name no)
@@ -19136,92 +19580,12 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 198.12 180.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5cf4bb77-5d58-4f69-b81c-920ccddaa6e7")
-		(property "Reference" "JP19"
-			(at 199.136 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 194.31 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EFES:SolderBride_0603"
-			(at 198.12 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 205.74 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 203.2 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "f798e4e8-195c-439a-ba3d-e1e49800d1a2")
-		)
-		(pin "1"
-			(uuid "8af6c8b3-e945-40c6-a983-82c1ffbd7ed2")
-		)
-		(instances
-			(project "PCB_HumanSide"
-				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
-					(reference "JP19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "EFES_Symbols:SolderBride_0603")
 		(at 234.95 255.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -19392,7 +19756,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Conn_01x02"
 			(at 60.706 256.54 90)
 			(hide yes)
 			(show_name no)
@@ -19425,7 +19789,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
+			(at 60.96 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
 			(at 60.96 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -19457,7 +19832,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -19586,7 +19961,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 4.7nF, 10%, 50V,  X7R, 0805"
+			(at 271.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B472KBANNNC"
 			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -19667,8 +20053,19 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 328.93 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
+			(at 328.93 124.46 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19699,7 +20096,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -19825,7 +20222,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 60.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 60.96 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -19857,7 +20265,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20246,7 +20654,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 82Ohm, 1%, 0.125W, 0805"
+			(at 383.54 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0782RL"
 			(at 383.54 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -20327,7 +20746,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 1uF, 10%, 16V, X7R, 0805"
+			(at 287.02 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B105KOFNNNE"
 			(at 287.02 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -20408,7 +20838,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 56pF, 5%, 100V, X8R, 0805"
+			(at 345.44 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "C0805C560J1HACTU"
 			(at 345.44 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -20435,92 +20876,12 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 205.74 180.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6e6448ea-2041-440a-9860-274fe48ec8b5")
-		(property "Reference" "JP22"
-			(at 206.756 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 201.93 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EFES:SolderBride_0603"
-			(at 205.74 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 213.36 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 210.82 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "00766c85-88bd-4bd1-85b9-ab385da525c7")
-		)
-		(pin "1"
-			(uuid "1a719f5b-facf-4c4e-a4d3-666819728d75")
-		)
-		(instances
-			(project "PCB_HumanSide"
-				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
-					(reference "JP22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "EFES_Symbols:AUDIO_AMPL_PAM8301")
 		(at 340.36 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20568,7 +20929,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Audio Amplifier, Class D, 1.5W @ 8 Ohm, 2.5-5.5V"
+			(at 340.36 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PAM8301AAF"
 			(at 340.36 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -20739,7 +21111,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 99.06 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 99.06 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -20771,7 +21154,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20850,7 +21233,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20979,7 +21362,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 38.354 133.604 0)
 			(hide yes)
 			(show_name no)
@@ -21074,6 +21457,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 31.75 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8f4e2c66-de2e-4c76-becb-87fcf9fdbb5b")
 		)
@@ -21116,7 +21510,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Conn_01x02"
 			(at 60.706 245.11 90)
 			(hide yes)
 			(show_name no)
@@ -21149,7 +21543,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
+			(at 60.96 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
 			(at 60.96 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -21309,6 +21714,39 @@
 		)
 		(property "Description" "2.4\" TFT Display, with ST7789 SPI controller"
 			(at 144.272 56.388 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket PN" "SSK02-FPH-254-A7"
+			(at 143.51 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "1"
+			(at 143.51 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
+			(at 143.51 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21480,8 +21918,19 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 330.2 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
+			(at 330.2 35.56 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21559,7 +22008,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 22.1k, 1%, 0.125W, 0805"
+			(at 359.41 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0722K1L"
 			(at 359.41 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -21639,8 +22099,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 195.58 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 195.58 52.07 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21994,7 +22465,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -22200,7 +22671,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 339.09 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 339.09 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -22388,7 +22870,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -22467,7 +22949,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -22672,7 +23154,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Header Shrouded 2.54mm, 02x07"
 			(at 93.98 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -22800,7 +23282,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 115.57 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 115.57 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -22847,7 +23340,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "Conn_01x02"
 			(at 60.706 222.25 90)
 			(hide yes)
 			(show_name no)
@@ -22880,7 +23373,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
+			(at 60.96 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
 			(at 60.96 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -23038,7 +23542,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "CAN Tranciver, 3.3V Logic, 5V Tranciver, 5Mbps"
+			(at 102.87 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "ATA6563-GAQW1"
 			(at 102.87 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -23088,7 +23603,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23167,7 +23682,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23246,7 +23761,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23374,8 +23889,19 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 4.7nF, 10%, 50V,  X7R, 0805"
 			(at 158.75 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B472KBANNNC"
+			(at 158.75 104.14 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23456,6 +23982,39 @@
 		)
 		(property "Description" "STM32G431 Dev Board"
 			(at 203.454 274.828 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket PN" "61302421821"
+			(at 201.93 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "2"
+			(at 201.93 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 02x12"
+			(at 201.93 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23684,7 +24243,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Socket 2.54mm, 01x12"
+			(at 177.8 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "61301211821"
 			(at 177.8 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -23746,7 +24316,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24107,7 +24677,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 38.354 112.014 0)
 			(hide yes)
 			(show_name no)
@@ -24202,6 +24772,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 31.75 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "77c53443-4609-4583-9c98-7bccfcb3758e")
 		)
@@ -24229,7 +24810,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24435,7 +25016,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 38.354 25.654 0)
 			(hide yes)
 			(show_name no)
@@ -24530,6 +25111,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 31.75 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8e0aefea-f4e7-4b02-838f-5bfdb515ec97")
 		)
@@ -24557,7 +25149,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24636,7 +25228,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24839,8 +25431,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47Ohm, 1%, 0.125W, 0805"
 			(at 43.18 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747RL"
+			(at 43.18 219.71 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24871,7 +25474,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -24950,7 +25553,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25076,7 +25679,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Socket 2.54mm, 01x12"
+			(at 177.8 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "61301211821"
 			(at 177.8 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -25127,86 +25741,6 @@
 			(project "PCB_HumanSide"
 				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
 					(reference "J11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 203.2 180.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b065caa3-2b63-4e2e-8fe1-38e1c72be6fa")
-		(property "Reference" "JP21"
-			(at 204.216 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 199.39 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EFES:SolderBride_0603"
-			(at 203.2 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 208.28 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "abe95dc0-1991-4edb-a7bb-b4f44c39aa7c")
-		)
-		(pin "1"
-			(uuid "438d7a2c-cda1-4a08-820f-d60df916a0ba")
-		)
-		(instances
-			(project "PCB_HumanSide"
-				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
-					(reference "JP21")
 					(unit 1)
 				)
 			)
@@ -25295,7 +25829,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25421,7 +25955,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 13.7k, 1%, 0.125W, 0805"
+			(at 359.41 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0713K7L"
 			(at 359.41 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -25531,7 +26076,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25737,7 +26282,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Morsetto a Vite, 01x02, 10A, 150V"
 			(at 39.37 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -25858,7 +26403,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -25953,7 +26498,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x05"
+		(property "Value" "Conn_01x02"
 			(at 180.086 101.854 90)
 			(hide yes)
 			(show_name no)
@@ -25987,8 +26532,19 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
 			(at 186.69 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
+			(at 186.69 99.06 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26066,7 +26622,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 84.5k, 1%, 0.125W, 0805"
+			(at 276.86 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805FT84K5"
 			(at 276.86 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -26145,7 +26712,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 331.47 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 331.47 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -26177,7 +26755,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26263,7 +26841,7 @@
 		(dnp no)
 		(uuid "c22357ff-0e7c-42bc-944a-f60390fc9874")
 		(property "Reference" "R12"
-			(at 157.734 100.33 0)
+			(at 148.844 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26273,7 +26851,7 @@
 			)
 		)
 		(property "Value" "60.4R"
-			(at 158.242 98.298 0)
+			(at 149.352 98.298 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26282,7 +26860,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder"
 			(at 151.892 99.06 90)
 			(hide yes)
 			(show_name no)
@@ -26304,7 +26882,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 60.4Ohm, 1%, 1W, 1210"
+			(at 153.67 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "ESR25JZPF60R4"
 			(at 153.67 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -26384,7 +26973,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
+			(at 111.76 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
 			(at 111.76 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -26492,7 +27092,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26695,7 +27295,18 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Socket 2.54mm, 01x12"
+			(at 226.06 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "61301211821"
 			(at 226.06 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -26753,11 +27364,90 @@
 	)
 	(symbol
 		(lib_id "EFES_Symbols:SolderBride_0603")
+		(at 205.74 180.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf0856fe-6d7e-43f0-9a7f-f4a2bcba4a89")
+		(property "Reference" "JP22"
+			(at 204.724 177.292 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 205.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EFES:SolderBride_0603"
+			(at 201.422 179.578 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9ba86acb-a38d-4d53-8e8f-8393d00be47c")
+		)
+		(pin "1"
+			(uuid "71231549-0d2b-457e-b326-a91964ea0a13")
+		)
+		(instances
+			(project "PCB_HumanSide"
+				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
+					(reference "JP22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Symbols:SolderBride_0603")
 		(at 234.95 232.41 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26885,7 +27575,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap 10uF, 10%, 16V, X5R, 0805"
+			(at 327.66 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805X106K160CT"
 			(at 327.66 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -26917,7 +27618,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26996,7 +27697,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27122,7 +27823,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 60.96 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 60.96 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -27203,7 +27915,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Blue, 20mA, 3V, 0603"
+			(at 383.54 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LC191LBCT-U1"
 			(at 383.54 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -27313,7 +28036,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27529,7 +28252,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 470Ohm, 1%, 0.125W, 0805"
+			(at 383.54 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE13470RL"
 			(at 383.54 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -27610,7 +28344,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 68pF, 5%, 50V, C0G, 0805"
+			(at 345.44 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CML0805C0G680JT50V"
 			(at 345.44 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -27689,7 +28434,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 187.96 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 187.96 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -27721,7 +28477,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -27847,8 +28603,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47Ohm, 1%, 0.125W, 0805"
 			(at 43.18 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747RL"
+			(at 43.18 231.14 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27879,7 +28646,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -28005,7 +28772,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 100k, 1%, 0.125W, 0805"
+			(at 359.41 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07100KL"
 			(at 359.41 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -28270,7 +29048,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -28365,7 +29143,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x05"
+		(property "Value" "Conn_01x02"
 			(at 180.086 122.174 90)
 			(hide yes)
 			(show_name no)
@@ -28399,8 +29177,19 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
 			(at 186.69 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
+			(at 186.69 119.38 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28504,86 +29293,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 200.66 180.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ecac60a5-0063-4cfb-b865-c368defc41a1")
-		(property "Reference" "JP20"
-			(at 201.676 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 196.85 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EFES:SolderBride_0603"
-			(at 200.66 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 205.74 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "15123166-1074-4e8b-924a-a0c26d698f81")
-		)
-		(pin "1"
-			(uuid "e9fc9a96-258c-4f6c-88c7-4af71c8d5cf4")
-		)
-		(instances
-			(project "PCB_HumanSide"
-				(path "/56a4dd56-b194-49be-99c1-2fad06098b0e"
-					(reference "JP20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "EFES_Symbols:DCDC_TPS54202H")
 		(at 306.07 165.1 0)
 		(unit 1)
@@ -28636,7 +29345,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "DCDC Buck"
 			(at 306.07 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -28818,7 +29527,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 10uF, 20%, 50V, X5R, 1206"
+			(at 287.02 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "UMK316BBJ106ML-T"
 			(at 287.02 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -28899,7 +29619,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap 220pF, 5%, 50V, C0G, 0805"
+			(at 375.92 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21C221JBANNNC"
 			(at 375.92 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -28980,7 +29711,40 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Flash 32 Mbit, Dev Board"
+			(at 210.82 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket PN" "61300611821"
+			(at 210.82 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "1"
+			(at 210.82 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 01x06"
 			(at 210.82 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -29024,7 +29788,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -29227,7 +29991,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "DCDC Buck"
 			(at 306.07 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -29282,7 +30046,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -29411,7 +30175,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap 220pF, 5%, 50V, C0G, 0805"
+			(at 375.92 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21C221JBANNNC"
 			(at 375.92 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -29443,7 +30218,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -29572,7 +30347,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 38.354 45.974 0)
 			(hide yes)
 			(show_name no)
@@ -29667,6 +30442,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 31.75 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1edb89fb-460f-41b2-8320-b0081036e22c")
 		)
@@ -29745,7 +30531,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "TS02-66-50-BK-100-LCR-D - 6 x 6 mm, 5 mm Actuator Height Off PCB, 100 gf, Black, Long Crimped, Through Hole, SPST, Tactile Switch"
+		(property "Description" "Tactile Switch, 6x6mm, height 5.5mm, 100gf"
 			(at 244.094 79.756 0)
 			(hide yes)
 			(show_name no)
@@ -29840,6 +30626,17 @@
 				(justify left top)
 			)
 		)
+		(property "PN" "TS02-66-50-BK-100-LCR-D"
+			(at 254 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d9ec54b9-7908-42ab-a6ad-94b740f54df5")
 		)
@@ -29915,7 +30712,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Header Shrouded 2.54mm, 02x05"
 			(at 85.09 180.34 0)
 			(hide yes)
 			(show_name no)

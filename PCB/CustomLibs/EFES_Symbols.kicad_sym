@@ -4173,6 +4173,33 @@
 				)
 			)
 		)
+		(property "Socket PN" "SSK02-FPH-254-A7"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "1"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(symbol "Display_GMT024-10_V2.1_0_1"
 			(rectangle
 				(start -8.89 -1.27)
@@ -6228,6 +6255,33 @@
 				)
 			)
 		)
+		(property "Socket PN" "61300611821"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "1"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 01x06"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(symbol "FLASH_W25Q32_DevBoard_0_1"
 			(rectangle
 				(start 0 1.905)
@@ -7198,6 +7252,33 @@
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket PN" "SSK02-FPH-254-A7"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "2"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
+			(at 0 0 0)
 			(hide yes)
 			(effects
 				(font
@@ -11607,6 +11688,33 @@
 			(at 1.524 -67.818 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket PN" "61302421821"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "2"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 02x12"
+			(at 0 0 0)
 			(hide yes)
 			(effects
 				(font

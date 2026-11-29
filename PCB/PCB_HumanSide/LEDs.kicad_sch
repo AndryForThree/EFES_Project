@@ -4519,8 +4519,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 232.41 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 232.41 109.22 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4603,7 +4614,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 245.11 45.974 0)
 			(hide yes)
 			(show_name no)
@@ -4711,6 +4722,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 245.11 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "34538871-2c42-4a35-ae4f-badf2aa87d69")
 		)
@@ -4785,7 +4807,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 367.03 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 367.03 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -4947,7 +4980,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 185.42 159.004 0)
 			(hide yes)
 			(show_name no)
@@ -5055,6 +5088,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 185.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7b3b3135-d8f9-4d7b-b692-587c78657ad4")
 		)
@@ -5129,7 +5173,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 355.6 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 355.6 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -5211,7 +5266,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 189.23 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 189.23 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -5293,7 +5359,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 179.07 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 179.07 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5375,7 +5452,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 365.76 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 365.76 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -5535,7 +5623,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 177.8 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 177.8 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -5616,7 +5715,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 46.99 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 46.99 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -5698,7 +5808,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 187.96 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 187.96 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -5782,7 +5903,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 363.22 208.534 0)
 			(hide yes)
 			(show_name no)
@@ -5888,6 +6009,17 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "PN" "BSS138"
+			(at 363.22 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -6044,7 +6176,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 243.84 209.804 0)
 			(hide yes)
 			(show_name no)
@@ -6150,6 +6282,17 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "PN" "BSS138"
+			(at 243.84 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -6382,7 +6525,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 236.22 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 236.22 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -6540,8 +6694,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 350.52 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 350.52 57.15 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6622,7 +6787,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 91 Ohm, 1%, 0.125W, 0805"
+			(at 308.61 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0791RL"
 			(at 308.61 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6782,7 +6958,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 246.38 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 246.38 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -6862,8 +7049,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 349.25 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 349.25 170.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6942,8 +7140,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 351.79 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 351.79 109.22 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7024,7 +7233,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 309.88 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 309.88 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -7106,7 +7326,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 306.07 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 306.07 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7419,8 +7650,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 172.72 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 172.72 109.22 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7657,7 +7899,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 295.91 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 295.91 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -7738,7 +7991,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 73.66 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 73.66 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7820,7 +8084,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Red, 20mA, 2V, 0603"
+			(at 308.61 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LR Q976.01-P2R2-1-20-R18"
 			(at 308.61 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7904,7 +8179,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 243.84 159.004 0)
 			(hide yes)
 			(show_name no)
@@ -8010,6 +8285,17 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "PN" "BSS138"
+			(at 243.84 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -8166,7 +8452,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 246.38 98.044 0)
 			(hide yes)
 			(show_name no)
@@ -8274,6 +8560,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 246.38 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5d50bb85-5238-4430-a1b2-ba2581a44dbe")
 		)
@@ -8346,8 +8643,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 349.25 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 349.25 219.71 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8504,8 +8812,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 292.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 292.1 109.22 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8588,7 +8907,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 363.22 159.004 0)
 			(hide yes)
 			(show_name no)
@@ -8696,6 +9015,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 363.22 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bbf2decb-5c04-4e7d-b9b7-c3b6a0d8001b")
 		)
@@ -8770,7 +9100,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Red, 20mA, 2V, 0603"
+			(at 368.3 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LR Q976.01-P2R2-1-20-R18"
 			(at 368.3 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -8852,7 +9193,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Yellow, 20mA, 2V, 0603"
+			(at 189.23 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LY Q976.01-Q1R2-36-1"
 			(at 189.23 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9012,7 +9364,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 91 Ohm, 1%, 0.125W, 0805"
+			(at 246.38 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0791RL"
 			(at 246.38 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -9092,8 +9455,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 231.14 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 231.14 57.15 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9174,7 +9548,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 238.76 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 238.76 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9412,7 +9797,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 365.76 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 365.76 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -9494,7 +9890,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 299.72 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 299.72 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -9576,7 +9983,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 355.6 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9660,7 +10078,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 364.49 45.974 0)
 			(hide yes)
 			(show_name no)
@@ -9768,6 +10186,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 364.49 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e4e009b0-ea4e-4216-bb49-4cda61074eb6")
 		)
@@ -9842,7 +10271,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 91 Ohm, 1%, 0.125W, 0805"
+			(at 304.8 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0791RL"
 			(at 304.8 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -9922,8 +10362,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 172.72 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 172.72 57.15 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10004,7 +10455,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Yellow, 20mA, 2V, 0603"
+			(at 248.92 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LY Q976.01-Q1R2-36-1"
 			(at 248.92 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -10085,7 +10547,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 46.99 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 46.99 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10167,7 +10640,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 177.8 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 177.8 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -10249,7 +10733,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Yellow, 20mA, 2V, 0603"
+			(at 246.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LY Q976.01-Q1R2-36-1"
 			(at 246.38 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10331,7 +10826,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 189.23 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 189.23 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -10413,7 +10919,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 365.76 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 365.76 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10497,7 +11014,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 303.53 45.974 0)
 			(hide yes)
 			(show_name no)
@@ -10603,6 +11120,17 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "PN" "BSS138"
+			(at 303.53 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -10759,7 +11287,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 186.69 45.974 0)
 			(hide yes)
 			(show_name no)
@@ -10867,6 +11395,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 186.69 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7c598385-74ec-444f-97b7-8dbf69462c4d")
 		)
@@ -10939,8 +11478,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 171.45 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 171.45 220.98 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11019,8 +11569,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 288.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 288.29 170.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11101,7 +11662,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 298.45 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 298.45 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -11183,7 +11755,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Red, 20mA, 2V, 0603"
+			(at 304.8 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LR Q976.01-P2R2-1-20-R18"
 			(at 304.8 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -11343,7 +11926,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 356.87 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 356.87 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11501,7 +12095,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 73.66 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 73.66 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -11581,8 +12186,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 229.87 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 229.87 220.98 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11661,8 +12277,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 229.87 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 229.87 170.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11743,7 +12370,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 187.96 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 187.96 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -11902,7 +12540,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 306.07 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 306.07 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12140,7 +12789,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 187.96 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 187.96 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -12379,7 +13039,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 185.42 209.804 0)
 			(hide yes)
 			(show_name no)
@@ -12487,6 +13147,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 185.42 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d8c841dc-2ec3-4025-983d-1636163ce95e")
 		)
@@ -12561,7 +13232,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 237.49 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 237.49 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -12643,7 +13325,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Shift Register, 8 bit"
+			(at 82.55 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "74HC595D"
 			(at 82.55 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -12769,7 +13462,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 365.76 98.044 0)
 			(hide yes)
 			(show_name no)
@@ -12877,6 +13570,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 365.76 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "df2cf3bc-58dd-4deb-bb18-5e28535c97f8")
 		)
@@ -12951,7 +13655,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 91 Ohm, 1%, 0.125W, 0805"
+			(at 368.3 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0791RL"
 			(at 368.3 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13033,7 +13748,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 247.65 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 247.65 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -13115,7 +13841,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 294.64 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 294.64 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13275,7 +14012,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 91 Ohm, 1%, 0.125W, 0805"
+			(at 248.92 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0791RL"
 			(at 248.92 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13357,7 +14105,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 246.38 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 246.38 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -13441,7 +14200,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 186.69 98.044 0)
 			(hide yes)
 			(show_name no)
@@ -13549,6 +14308,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 186.69 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bf9d16f7-2a24-4672-b028-9bd03a8f2f38")
 		)
@@ -13623,7 +14393,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 56Ohm, 1%, 0.125W, 0805"
+			(at 365.76 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0756RL"
 			(at 365.76 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -13785,7 +14566,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 302.26 159.004 0)
 			(hide yes)
 			(show_name no)
@@ -13893,6 +14674,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 302.26 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "babf3efe-0ed5-46c2-b68b-5bfb34384f7f")
 		)
@@ -13967,7 +14759,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 187.96 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 187.96 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -14127,7 +14930,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 247.65 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 247.65 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -14289,7 +15103,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 306.07 98.044 0)
 			(hide yes)
 			(show_name no)
@@ -14395,6 +15209,17 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "PN" "BSS138"
+			(at 306.07 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -14549,7 +15374,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 179.07 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 179.07 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -14711,7 +15547,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 307.34 208.534 0)
 			(hide yes)
 			(show_name no)
@@ -14819,6 +15655,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 307.34 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2aa20bca-98ee-4019-a2ba-9842b002cbdc")
 		)
@@ -14891,8 +15738,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 293.37 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 293.37 219.71 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14972,7 +15830,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Shift Register, 8 bit"
+			(at 80.01 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "74HC595D"
 			(at 80.01 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -15096,7 +15965,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 309.88 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 309.88 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -15254,8 +16134,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 171.45 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 171.45 170.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15334,8 +16225,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 289.56 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 289.56 57.15 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15572,7 +16474,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 236.22 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 236.22 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -15654,7 +16567,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 358.14 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 358.14 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -15736,7 +16660,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Led Green, 20mA, 2.2V, 0603"
+			(at 367.03 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "APT1608SGD3"
 			(at 367.03 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -15818,7 +16753,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 91 Ohm, 1%, 0.125W, 0805"
+			(at 189.23 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0791RL"
 			(at 189.23 96.52 0)
 			(hide yes)
 			(show_name no)

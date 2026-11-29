@@ -1,13 +1,6 @@
 Reference per velocita angolare massima del volante controllato da drivers:
 https://manuals.plus/m/5ce3edc0e3438f2a29177023d7cb16e53d13941355f3b6a05a46ad5be3907463?utm_source=chatgpt.com#google_vignetteTCAN3413DR
 
-ABS Sheet su Aliexpress per fare da base al progetto (si trova a dazi coperti)
-
-DRV8871 Driver da comprare (si trova su aliexpress la schedina gia fatta)
-DRV8876 Driver da comprare (si trova su aliexpress la schedina gia fatta) 
-DRV8874 Driver da comprare (si trova su aliexpress la schedina gia fatta) Probabilmente il migliore (bassa Rds ON)
-
-
 TS02-66-50-BK-100-LCR-D	Pulsante generale
 
 PDB181-E420F-104B	Potenziometro Simulazione Velocita
@@ -16,15 +9,18 @@ PDB181-K420F-103B	Potenziometro Posizione Motore
 9049			Magnete radiale (Digikey)
 BEARING-624ZZ		Cuscinetto (DigiKey)
 
+RA1113112R		Switch relay
+MS4208L4		Switch STLink
 
 CMS-30204-18L200		Speaker
+				
 
-TMUX1219DBVR			ADC MUX (unico prob -> 12 Ohm di mismatch Ron tra diversi package)
-ADS7044IDCUR			ADC Diff. 
-INA500BIDBVR			INA (OpAmp da STrumentazione)
-				
-				
-				
+Socket for uC DevBoard (2x12)			61302421821
+Socket for Flash (1x6)				61300611821
+Socket for the H-Bridge DevBoard (1x7)		801-87-007-10-001101
+Ponticello per header con linguetta superiore	09200-71-BDGB00
+Ponticello per header normale			QPC02SXGN-RC
+
 
 
 Rating Cavi per il report	https://usa.proterial.com/resources-downloads/faqs/what-is-the-current-carrying-capacity-of-copper-conductors/?utm_source=chatgpt.com
@@ -38,13 +34,13 @@ Termorestringente 2:1 (2.54 mm)	Q2-F-3/32-01-SS500FT (per AWG24)
 Solder Lug (per banana, M3)	7328		10 pezzi
 
 Cavo cablaggio Nero	AWG20	C2040ABHR-06-HUA.48.01	3m
-Cavo cablaggio Rosso	AWG20	C2040A.48.03	3m
-Cavo cablaggio Nero	AWG24	C2100A.48.01	4m
-Cavo cablaggio Rosso	AWG24	C2015A.48.03	4m	
-Cavo cablaggio Blu	AWG24	C2015A.48.07	4m	CANH
-Cavo cablaggio Verde	AWG24	C2015A.48.06	4m	CANL
-Cavo cablaggio Viola	AWG24	C2015A.48.19	15m	Segnali Generali
-Cavo cablaggio Giallo	AWG24	C2015A.48.05	8m	Interlock
+Cavo cablaggio Rosso	AWG20	C2040A.48.03		3m
+Cavo cablaggio Nero	AWG24	C2100A.48.01		4m
+Cavo cablaggio Rosso	AWG24	C2015A.48.03		4m	
+Cavo cablaggio Blu	AWG24	C2015A.48.07		4m	CANH
+Cavo cablaggio Verde	AWG24	C2015A.48.06		4m	CANL
+Cavo cablaggio Viola	AWG24	C2015A.48.19		15m	Segnali Generali
+Cavo cablaggio Giallo	AWG24	C2015A.48.05		8m	Interlock
 
 
 Connetore Shrouded
@@ -53,4 +49,5 @@ SBH11-PBPC-D05-RA-BK	10 Pin	Pin	(Lato PCB, Right Angle)		0.47 $
 SBH11-PBPC-D05-ST-BK	10 Pin	Pin	(Lato PCB, Vertical)		0.23 $
 SFH11-PBPC-D07-ST-BK	14 Pin	Socket 	(lato cablaggio)		
 SBH11-PBPC-D07-RA-BK	14 Pin	Pin	(Lato PCB, Right Angle)		
+SBH11-PBPC-D07-ST-BK	14 Pin	Pin	(Lato PCB, Right Angle)	
 

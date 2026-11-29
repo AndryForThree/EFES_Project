@@ -53,6 +53,19 @@
 			)
 		)
 	)
+	(property "Socket PN" "SSK02-FPH-254-A7"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9402c832-3974-4817-9be2-ba67a89ff0f7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect

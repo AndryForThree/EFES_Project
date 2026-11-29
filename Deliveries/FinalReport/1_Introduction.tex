@@ -1,0 +1,9 @@
+\chapter{Introduction}
+
+This report presents the design of the \textbf{Vehicle Steer-by-Wire demonstrator} developed by Andrea Viola for the \textit{Electronics for Embedded Systems} course at Politecnico di Torino. It follows the project proposal and records the design choices, calculations and implementations developed for the demonstrator.
+
+The project explores an automotive application through an embedded system in which the driver's steering input and the road-side steering actuator are mechanically decoupled. The Human-Interaction Subsystem acquires the steering request and communicates with the Road-Side Subsystem through CAN. The Road-Side Subsystem controls the actuator using a local position measurement as feedback.
+
+Within the scope of the academic project, the objective is to demonstrate the design of the electronic acquisition, processing, communication and actuation functions. The demonstrator is a simplified architecture, rather than a production-ready automotive steering system.
+
+The following chapters document the parts of the design as they are established. In particular, the measurement-chain analysis distinguishes the numerical assumptions used for dimensioning from the characteristics of the generated implementation and from system-level performance that has not yet been validated.

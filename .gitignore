@@ -47,6 +47,13 @@ __pycache__/
 .venv/
 venv/
 
+# Local BOM credentials and generated purchasing CSV.
+credentials.json
+token.json
+/BOM/.token.json.*
+/BOM/DigiKey_BOM.csv
+/BOM/.DigiKey_BOM.csv.*
+
 # Keep only font inputs actually used by fonts.json, plus licenses/readmes.
 # Downloaded families contain many unused weights and variable-font versions.
 # When adding a new source to fonts.json, add its exception here too.

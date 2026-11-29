@@ -1,7 +1,7 @@
 # Asset ST7789: PNG/SVG -> C o binario
 
 `generate_assets.py` sostituisce il vecchio convertitore SSD1306. Richiede
-Pillow (CairoSVG per gli SVG, Shapely per i footprint) e legge `assets.json`. Genera `assets_generated.h`
+Pillow (CairoSVG per gli SVG, Shapely e FontTools per i footprint) e legge `assets.json`. Genera `assets_generated.h`
 e `.c` per gli asset interni, file `.bin` per quelli destinati alla Flash esterna. Nessun file
 custom viene cercato o modificato dal Python. Ogni esecuzione rigenera l'intero
 registro. Il Makefile esegue lo stesso comando, senza build del firmware.
@@ -201,20 +201,41 @@ I footprint vengono generati nella libreria esistente `PCB/CustomLibs/EFES_Footp
 
 - `SBW_Logo_20mm`, `SBW_Logo_30mm`, `SBW_Logo_40mm`: logo e scritta.
 - `SBW_Symbol_8mm`, `SBW_Symbol_12mm`, `SBW_Symbol_16mm`: solo simbolo.
+- `PoliTO_Logo_20mm`, `PoliTO_Logo_30mm`, `PoliTO_Logo_40mm`: stemma con scritta.
+- `PoliTO_Symbol_12mm`, `PoliTO_Symbol_16mm`, `PoliTO_Symbol_20mm`: solo stemma.
+
+Le due varianti PoliTO usano un solo master: `source/PolitoLogo.svg`,
+estratto dallo [SVG del sito ufficiale PoliTO](https://www.polito.it/themes/custom/polito_customizations/polito_logo_desktop.svg).
+È stato omesso il gruppo separato della tagline “International University”;
+i tracciati dello stemma e della scritta sono conservati senza ridisegno.
+La versione solo stemma usa `crop` nel JSON. I PNG forniti rimangono come
+riferimenti, ma non alimentano più questi footprint.
+
+Il campo `source` di ciascuna variante sostituisce quello generale della
+sezione `kicad`. Le curve SVG vengono suddivise adattivamente in segmenti
+con tolleranza di 0.02 unità SVG, conservando i fori secondo la regola di
+riempimento del file. Non si passa attraverso una bitmap. Per eventuali
+sorgenti PNG resta disponibile il ricalco della sagoma alpha (soglia 128,
+fondo trasparente), con semplificazione entro 0.35 pixel: la qualità dipende
+dalla risoluzione originale. I colori vengono appiattiti in un solo layer.
+I dettagli architettonici dello stemma possono comunque essere troppo sottili
+nelle misure piccole: controllare le regole di serigrafia del produttore.
 
 Le misure indicano la larghezza della geometria dipinta, centrata sull'origine.
 I footprint contengono poligoni riempiti su F.SilkS, senza pad; i fori sono
 conservati mediante decomposizione in poligoni senza fori. Non esistono versioni
 “nere” e “bianche”: in KiCad il colore dipende dalla visualizzazione del layer.
 Per il retro si può capovolgere il footprint nell'editor.
-L'anteprima comparativa è `generated/preview/SBW_KiCad.png`, con scala grafica
+L'anteprima comparativa è `generated/preview/Logos_KiCad.png`, con scala grafica
 comune per tutte le misure. Non costituisce un render verificato da KiCad.
 
-Il convertitore interpreta i tracciati poligonali assoluti M/L/Z dello SVG
-fornito. Costrutti diversi (curve, trasformazioni, testo, immagini) vengono
-rifiutati: un nuovo SVG deve essere esportato nello stesso formato oppure
-richiederà un'estensione del convertitore. Nessuna forma del logo è definita
-nel Python. La libreria è derivata: non modificarne i file a mano.
+Il convertitore interpreta tracciati SVG con segmenti e curve, poligoni,
+gruppi e semplici classi di stile, con riempimento nonzero oppure evenodd.
+Trasformazioni, stroke, trasparenze, testo e immagini embedded sono rifiutati:
+esportarli come tracciati riempiti senza trasformazioni prima della conversione.
+Nessuna forma del logo è definita nel Python. La libreria è derivata: non
+modificarne i file a mano. L'anteprima usa supersampling e antialiasing;
+questo filtro riguarda solo il PNG di consultazione, non i footprint.
 
 Non sono stati modificati i PCB o le tabelle delle librerie. Per provarli,
 aggiungere questa `.pretty` alle librerie footprint di progetto e posizionare

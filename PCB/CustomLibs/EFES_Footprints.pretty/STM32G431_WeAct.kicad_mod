@@ -54,6 +54,19 @@
 			)
 		)
 	)
+	(property "Socket PN" "61302421821"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "945511e6-b0db-4242-8cbe-3dbf81522726")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_circle

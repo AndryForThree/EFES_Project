@@ -1,0 +1,6 @@
+!vendor/*.step
+!produzione/*.step
+!produzione/*.stl
+!riferimento/*.step
+__pycache__/
+/output/

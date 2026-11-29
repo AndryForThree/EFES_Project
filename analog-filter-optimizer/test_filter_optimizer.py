@@ -9,11 +9,13 @@ import numpy as np
 from scipy.integrate import quad
 
 import filter_optimizer as filters
+import filter_engine as engine
 
 
 class FilterTests(unittest.TestCase):
     cli_inputs = [
         "--FB=100", "--FS=20000", "--BITS=12", "--VREF=3.3", "--SIGNAL_AMPLITUDE=1.65",
+        "--NOISE_RMS=0.005", "--NOISE_FC=30000",
     ]
 
     def test_cutoff_and_dc_gain(self):
@@ -109,12 +111,12 @@ class FilterTests(unittest.TestCase):
             )
             self.assertAlmostEqual(actual, reference, places=12)
 
-    def test_nyquist_metrics_and_unchanged_useful_band_objective(self):
+    def test_metrics_use_the_useful_band_objective(self):
         for order in range(1, 5):
             row = filters.optimize_cutoff(order, 100, 20000)
-            self.assertGreater(row["aliasing_nyquist"], row["aliasing"])
-            self.assertLess(row["snra_nyquist"], row["snra"])
-            self.assertAlmostEqual(row["snra_nyquist"], -20 * math.log10(row["aliasing_nyquist"]))
+            self.assertAlmostEqual(row["aliasing"] ** 2,
+                                   filters.aliasing_power_ratio(order, row["fc"], 100, 20000))
+            self.assertAlmostEqual(row["snra"], -20 * math.log10(row["aliasing"]))
             self.assertEqual(row["total"], row["distortion"] + row["aliasing"])
 
     def test_invalid_integration_bandwidth(self):
@@ -188,22 +190,49 @@ class FilterTests(unittest.TestCase):
                 with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                     filters.main(arguments)
 
-    def test_only_replica_count_has_an_input_default(self):
+    def test_only_replica_count_and_target_have_numeric_input_defaults(self):
         args = filters._parser().parse_args([])
         self.assertEqual(args.max_replicas, 1)
+        self.assertFalse(args.quiet)
+        self.assertEqual(args.target_margin, 20)
         self.assertTrue(all(value is None for name, value in vars(args).items()
-                            if name != "max_replicas"))
+                            if name not in ("max_replicas", "quiet", "target_margin")))
+
+    def test_quiet_output_keeps_the_same_tables_without_explanations(self):
+        outputs = []
+        for options in ([], ["--QUIET"]):
+            with patch("builtins.input", side_effect=AssertionError("unexpected prompt")):
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(filters.main(self.cli_inputs + options), 0)
+            outputs.append(output.getvalue())
+        normal, quiet = outputs
+        self.assertIn("ANALOG FILTER OPTIMIZER", quiet)
+        self.assertIn("01 / Filter search", quiet)
+        self.assertIn("02 / Final SNR", quiet)
+        self.assertNotIn("Assumptions and formulas", quiet)
+        self.assertNotIn("SNRq_Nyquist =", quiet)
+        self.assertNotIn("First order meeting", quiet)
+        self.assertNotIn("SNRn: direct", quiet)
+        for table_title in ("Fc_opt", "SNRtot"):
+            self.assertIn(table_title, quiet)
+        def data_rows(text):
+            return [line.split() for line in text.splitlines()
+                    if line.split() and line.split()[0].isdigit() and len(line.split()) in (5, 8)
+                    and line.split()[1] != "/"]
+        self.assertEqual(data_rows(normal), data_rows(quiet))
+        self.assertNotIn("#", " ".join(" ".join(row) for row in data_rows(quiet)))
+        self.assertTrue(all(len(line) <= filters.OUTPUT_WIDTH for line in quiet.splitlines()))
 
     def test_complete_cli_does_not_prompt(self):
         with patch("builtins.input", side_effect=AssertionError("unexpected prompt")):
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(filters.main(self.cli_inputs), 0)
-        self.assertIn("N=4", output.getvalue())
+        self.assertIn("First order meeting the 20 dB target", output.getvalue())
         self.assertIn("[50, 20000] Hz (fixed at FB/2 and FS)", output.getvalue())
-        self.assertIn("Alias_FB [%]", output.getvalue())
-        self.assertIn("Alias_FS/2 [%]", output.getvalue())
-        self.assertIn("SNRa_FS/2 [dB]", output.getvalue())
-        self.assertIn("Ps = 2*FB*S0", output.getvalue())
+        self.assertIn("Alias", output.getvalue())
+        self.assertNotIn("Alias_FS/2", output.getvalue())
+        self.assertNotIn("SNRa_FS/2", output.getvalue())
+        self.assertIn("Ps = SIGNAL_AMPLITUDE²/2", output.getvalue())
 
     def test_cli_replica_count_override(self):
         with patch("builtins.input", side_effect=AssertionError("unexpected prompt")):
@@ -216,15 +245,15 @@ class FilterTests(unittest.TestCase):
         with patch("builtins.input", side_effect=[item.split("=", 1)[1] for item in self.cli_inputs[1:]]) as prompt:
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(filters.main(["--FB=100"]), 0)
-        self.assertEqual(prompt.call_count, 4)
+        self.assertEqual(prompt.call_count, 6)
         self.assertNotIn("Useful bandwidth", prompt.call_args_list[0].args[0])
-        self.assertIn("N=4", output.getvalue())
+        self.assertIn("First order meeting the 20 dB target", output.getvalue())
 
     def test_no_arguments_requests_all_values(self):
         with patch("builtins.input", side_effect=[item.split("=", 1)[1] for item in self.cli_inputs]) as prompt:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(filters.main([]), 0)
-        self.assertEqual(prompt.call_count, 5)
+        self.assertEqual(prompt.call_count, 7)
 
     def test_missing_or_invalid_prompt_value_is_rejected(self):
         for answer in ("", "abc", EOFError()):
@@ -245,15 +274,15 @@ class FilterTests(unittest.TestCase):
         self.assertGreaterEqual(rows[-1]["margin"], 20)
 
     def test_automatic_search_threshold_is_inclusive(self):
-        with patch.object(filters, "optimize_cutoff", return_value={"snra": 114}) as optimizer:
+        with patch.object(engine, "optimize_cutoff", return_value={"snra": 114}) as optimizer:
             rows = list(filters.optimize_orders(100, 20000, 94, 1))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["margin"], 20)
         optimizer.assert_called_once_with(1, 100, 20000, 50, 20000, 1)
 
     def test_unreachable_target_is_reported_as_failure(self):
-        with patch.object(filters, "MAX_NUMERICAL_ORDER", 3):
-            with patch.object(filters, "optimize_cutoff", return_value={"snra": 100}):
+        with patch.object(engine, "MAX_NUMERICAL_ORDER", 3):
+            with patch.object(engine, "optimize_cutoff", return_value={"snra": 100}):
                 with self.assertRaisesRegex(RuntimeError, "no qualifying order"):
                     list(filters.optimize_orders(100, 20000, 94, 1))
 
@@ -262,10 +291,10 @@ class FilterTests(unittest.TestCase):
             warnings.warn("integration accuracy not achieved", RuntimeWarning)
             return {"snra": 120}
 
-        with patch.object(filters, "optimize_cutoff", side_effect=unreliable):
+        with patch.object(engine, "optimize_cutoff", side_effect=unreliable):
             with self.assertWarns(RuntimeWarning), self.assertRaisesRegex(RuntimeError, "cannot be confirmed"):
                 list(filters.optimize_orders(100, 20000, 94, 1))
-        with patch.object(filters, "optimize_cutoff", return_value={"snra": math.inf}):
+        with patch.object(engine, "optimize_cutoff", return_value={"snra": math.inf}):
             with self.assertRaisesRegex(RuntimeError, "outside numerical precision"):
                 list(filters.optimize_orders(100, 20000, 94, 1))
 

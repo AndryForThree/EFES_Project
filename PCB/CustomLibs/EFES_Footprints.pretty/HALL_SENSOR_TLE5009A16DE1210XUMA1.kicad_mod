@@ -1112,7 +1112,7 @@
 			(xyz 0 0 0)
 		)
 	)
-	(model "${MY_3D_MODELS}/EFES_Assemblaggio_Torre_Mozzo.step"
+	(model "${MY_3D_MODELS}/Supporto_Volante.step"
 		(offset
 			(xyz 0 0 0)
 		)

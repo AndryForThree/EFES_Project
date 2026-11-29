@@ -119,7 +119,7 @@
   "kicad": {
     "source": "source/SBW/pcb.svg",
     "output_dir": "../../../PCB/CustomLibs/EFES_Footprints.pretty",
-    "preview": "generated/preview/SBW_KiCad.png",
+    "preview": "generated/preview/Logos_KiCad.png",
     "variants": [
       {
         "name": "SBW_Logo",
@@ -142,6 +142,17 @@
           12,
           16
         ]
+      },
+      {
+        "name": "PoliTO_Logo",
+        "source": "source/PolitoLogo.svg",
+        "widths_mm": [20, 30, 40]
+      },
+      {
+        "name": "PoliTO_Symbol",
+        "source": "source/PolitoLogo.svg",
+        "crop": [0, 0, 340, 307.33],
+        "widths_mm": [12, 16, 20]
       }
     ]
   }

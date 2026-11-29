@@ -1202,30 +1202,6 @@
 		)
 	)
 	(rectangle
-		(start 49.53 57.15)
-		(end 72.39 77.47)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "1a26c5b1-a244-4358-bf9d-f32fec10d6c8")
-	)
-	(rectangle
-		(start 48.26 201.93)
-		(end 71.12 222.25)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "4f49b5a2-6aa0-4edc-be42-b892ba89d2d9")
-	)
-	(rectangle
 		(start 114.3 44.45)
 		(end 147.32 69.85)
 		(stroke
@@ -1248,54 +1224,6 @@
 			(type none)
 		)
 		(uuid "6c97c25c-f26d-4dde-b769-affa08962044")
-	)
-	(rectangle
-		(start 72.39 162.56)
-		(end 95.25 182.88)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "80acdbd9-7632-4b8c-960f-fe7c5d901e86")
-	)
-	(rectangle
-		(start 73.66 97.79)
-		(end 96.52 118.11)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "b19c347f-f164-4570-a63c-5c86edfab205")
-	)
-	(rectangle
-		(start 73.66 57.15)
-		(end 96.52 77.47)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "b84240b1-0b7c-4c4c-b503-052dca73cc1b")
-	)
-	(rectangle
-		(start 48.26 162.56)
-		(end 71.12 182.88)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "b936296b-b626-48e5-b001-4cbad08ebc22")
 	)
 	(rectangle
 		(start 96.52 194.31)
@@ -1333,30 +1261,6 @@
 		)
 		(uuid "dfcd7e1b-657b-445a-80a7-9497ca9d8d85")
 	)
-	(rectangle
-		(start 49.53 97.79)
-		(end 72.39 118.11)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "e3525479-4b5f-49d4-9832-995ea1ecb712")
-	)
-	(rectangle
-		(start 72.39 201.93)
-		(end 95.25 222.25)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "f4110868-bf16-496e-b27f-b876a488e79d")
-	)
 	(text "\"Fault Simulation Connector\", which just disconnects\none of the Sensor outputs. Stuck-Open and \nStuck-to-GND faults can be simulated by this \nconnector"
 		(exclude_from_sim no)
 		(at 115.57 67.31 0)
@@ -1367,26 +1271,6 @@
 			(justify left)
 		)
 		(uuid "0313aeb3-a471-420a-981a-41cfd9476020")
-	)
-	(text "To be mounted ONLY \nin the case a 2nd order \nfilter is needed\n"
-		(exclude_from_sim no)
-		(at 85.09 53.848 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "07ad6b97-0347-42aa-8010-1c12f9a15c29")
-	)
-	(text "To be mounted ONLY \nin the case a 2nd order \nfilter is needed\n"
-		(exclude_from_sim no)
-		(at 83.82 159.258 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "15e10b2c-f58c-46b1-be54-f45e042ddac9")
 	)
 	(text "CHANNEL 2"
 		(exclude_from_sim no)
@@ -1411,46 +1295,6 @@
 		)
 		(uuid "34965221-41fd-4fca-ae12-44cfc569e2c0")
 	)
-	(text "1st Order Filter"
-		(exclude_from_sim no)
-		(at 59.69 161.29 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "3a6b9dba-59be-47ce-82a7-0746c91e8984")
-	)
-	(text "1st Order Filter"
-		(exclude_from_sim no)
-		(at 60.96 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "4924626b-003e-456d-9167-538dbfb8face")
-	)
-	(text "To be mounted ONLY \nin the case a 2nd order \nfilter is needed\n"
-		(exclude_from_sim no)
-		(at 85.09 94.488 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "4b60898d-45f3-4c23-8eab-9ecd58393bf8")
-	)
-	(text "1st Order Filter"
-		(exclude_from_sim no)
-		(at 59.69 200.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "4cb11350-e025-40c0-8f8c-3f21ed5fc2e1")
-	)
 	(text "Differential Amplifiers"
 		(exclude_from_sim no)
 		(at 223.012 26.162 0)
@@ -1463,15 +1307,16 @@
 		)
 		(uuid "5482e2d1-ac25-4295-aab2-d05e547ab7b4")
 	)
-	(text "1st Order Filter"
+	(text "Following the design explained in detail in the report, the characteristics of the filter are:\n	- Order 2\n	- Cutoff freq. fc = \n\nFollowing these characteristics, the filter can be designed as follows:\n	 "
 		(exclude_from_sim no)
-		(at 60.96 96.52 0)
+		(at 15.494 37.084 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 0.762 0.762)
 			)
+			(justify left)
 		)
-		(uuid "6099138a-7c30-42bb-afe3-f3da9eef0256")
+		(uuid "5c24bf87-95dc-482c-beae-76e823cecb66")
 	)
 	(text "The voltage divider uses fairly high resistance values in order to reduce the\nstatic power consumption of the circuit\n	I = 3.3V / (2 * 47 kOhm) = 35 uA\n	P = 35 uA * 3.3V = 0.115 mW\n\nThe Capacitor is used to filter out noise and ripple on the Supply Line. \nThis noise is likely already very small, because of the LDO usage, but this \nfilter reduces the dependency between the ADC input and \nVref, as expected in the error model used (Vref only influences the Reference \nVoltage of the ADC, but not the Input Voltage)\n\nThe Filter has the following Cutoff frequency (exact frequency is not important, \nbut it must have have a small enough cutoff in order to efficently filter \nhigh frequency noises that can come from other subsystems):\n	Req = 47kOhm / 2 = 23.5 kOhm\n	f_cutoff = 1 / (2*pi*Req*C) = 68 Hz"
 		(exclude_from_sim no)
@@ -1516,16 +1361,6 @@
 			)
 		)
 		(uuid "888d012a-11f4-4346-b680-c538c5ef1216")
-	)
-	(text "To be mounted ONLY \nin the case a 2nd order \nfilter is needed\n"
-		(exclude_from_sim no)
-		(at 83.82 198.628 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "96672cca-5fad-43dd-8dda-2a3e0573218e")
 	)
 	(text "Common Mode filter. \nCommon Mode filter Cap. should be at least 10 times smaller than \nthe Differential Cap. to avoid transforming the Common Mode\nsignal into Differential Signal (basically inducing error in \nthe real measurement) due to the Common Mode Cap. mismatch \n(due to tollerances)"
 		(exclude_from_sim no)
@@ -3653,7 +3488,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 204.47 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -3743,7 +3578,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 78.74 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3868,7 +3703,7 @@
 				)
 			)
 		)
-		(property "Value" "MUX_TMUX1219DBVR"
+		(property "Value" "TMUX1219DBVR"
 			(at 351.79 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3902,7 +3737,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Analog MUX; 2:1, 150mOhm"
 			(at 335.28 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -3913,7 +3748,7 @@
 				)
 			)
 		)
-		(property "PN" "MUX_TMUX1219DBVR"
+		(property "PN" "TMUX1219DBVR"
 			(at 335.28 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -4238,7 +4073,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 77.47 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -4318,7 +4153,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "INA, rail-to-rail, 0.18V/us"
 			(at 252.73 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -4420,7 +4255,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 78.74 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4578,7 +4413,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "OpAmp, 0.7V/us, 1MHz"
 			(at 198.12 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4680,7 +4515,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 102.87 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4837,7 +4672,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "INA, rail-to-rail, 0.18V/us"
 			(at 250.19 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -4939,7 +4774,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 77.47 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -5018,7 +4853,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 54.61 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -5097,7 +4932,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 78.74 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -5333,7 +5168,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 342.9 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -5423,7 +5258,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 77.47 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -5657,7 +5492,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 186.69 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 186.69 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -5705,7 +5551,7 @@
 				)
 			)
 		)
-		(property "Value" "MUX_TMUX1219DBVR"
+		(property "Value" "TMUX1219DBVR"
 			(at 351.79 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5739,7 +5585,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Analog MUX; 2:1, 150mOhm"
 			(at 335.28 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -5750,7 +5596,7 @@
 				)
 			)
 		)
-		(property "PN" "MUX_TMUX1219DBVR"
+		(property "PN" "TMUX1219DBVR"
 			(at 335.28 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -5842,7 +5688,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "INA, rail-to-rail, 0.18V/us"
 			(at 251.46 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -5947,7 +5793,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 86.36 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -6105,7 +5951,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 257.81 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -6273,7 +6119,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 55.88 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -6353,7 +6199,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "OpAmp, 0.7V/us, 1MHz"
 			(at 199.39 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6454,7 +6300,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 177.8 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -6544,7 +6390,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 54.61 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -6626,7 +6472,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 64.77 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -6705,7 +6551,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 78.74 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6787,7 +6633,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 102.87 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6946,7 +6792,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 102.87 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7027,7 +6873,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 203.2 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -7117,7 +6963,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 186.69 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 186.69 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7273,7 +7130,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 55.88 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -7352,7 +7209,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 54.61 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -7433,7 +7290,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 255.27 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -7525,7 +7382,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 176.53 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7695,7 +7552,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 63.5 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -7776,7 +7633,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 256.54 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -7866,7 +7723,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 187.96 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 187.96 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -7948,7 +7816,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 87.63 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8030,7 +7898,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 101.6 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -8189,7 +8057,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 63.5 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8268,7 +8136,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 77.47 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -8428,7 +8296,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 101.6 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -8585,7 +8453,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "INA, rail-to-rail, 0.18V/us"
 			(at 251.46 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -8766,7 +8634,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 256.54 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -8859,7 +8727,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 87.63 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8941,7 +8809,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 102.87 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -9175,7 +9043,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 187.96 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 187.96 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -9488,8 +9367,19 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x03"
 			(at 123.19 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x03"
+			(at 123.19 50.8 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9650,7 +9540,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 101.6 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9731,7 +9621,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
 			(at 342.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -9899,7 +9789,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 55.88 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9981,7 +9871,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 86.36 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -10063,7 +9953,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 64.77 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -10223,7 +10113,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 101.6 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -10302,7 +10192,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 54.61 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -10381,7 +10271,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" ""
 			(at 55.88 104.14 0)
 			(hide yes)
 			(show_name no)

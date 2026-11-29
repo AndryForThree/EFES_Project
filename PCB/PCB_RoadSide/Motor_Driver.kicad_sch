@@ -1453,6 +1453,39 @@
 					)
 				)
 			)
+			(property "Socket PN" "SSK02-FPH-254-A7"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket Qty" "2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(symbol "H-BRIDGE_DRV8874_DevBoard_0_1"
 				(rectangle
 					(start -8.89 0.635)
@@ -3939,8 +3972,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
 			(at 223.52 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
+			(at 223.52 161.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3971,7 +4015,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4098,7 +4142,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 81.28 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 81.28 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -4177,8 +4232,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 60.4Ohm, 1%, 0.125W, 0805"
 			(at 275.59 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0760R4L"
+			(at 275.59 139.7 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4335,7 +4401,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap 680pF, 5%, 25V, X8R, 0805"
+			(at 129.54 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "C0805C681J3HACTU"
 			(at 129.54 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4414,7 +4491,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 107.95 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 107.95 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -4648,8 +4736,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res 1k, 1%, 0.125W, 0805"
 			(at 113.03 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE071KL"
+			(at 113.03 104.14 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4680,7 +4779,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4808,7 +4907,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode, 40V, 200mA, 600mV @ 0.2A"
 			(at 102.87 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -4898,7 +4997,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 168.91 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 168.91 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -5056,7 +5166,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Non-Inverting Buffer, Open Drain out, 1.65-5.5V Supply"
 			(at 106.68 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -5157,7 +5267,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 127 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 127 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -5313,8 +5434,19 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin Header 2.54mm, 01x02"
 			(at 59.69 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_HEADER-01x02"
+			(at 59.69 172.72 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5392,7 +5524,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 123.19 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 123.19 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -5548,7 +5691,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Relay, V_coil = 5V, R_coil = 69Ohm, Imax = 15A, Vmax = 30V"
 			(at 210.82 127 0)
 			(hide yes)
 			(show_name no)
@@ -5644,7 +5787,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 10k, 1%, 0.125W, 0805"
+			(at 148.59 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE1310KL"
 			(at 148.59 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -5723,7 +5877,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 107.95 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 107.95 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -5755,7 +5920,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -5991,7 +6156,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6071,7 +6236,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6200,7 +6365,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 4.7nF, 10%, 50V, X7R, 0805"
+			(at 283.21 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B472KBANNNC"
 			(at 283.21 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6435,7 +6611,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Comparator, Open Drain output, 2.5-5.5V Supply"
+			(at 138.43 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "LMV331X-S5TR"
 			(at 138.43 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -6554,7 +6741,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6681,7 +6868,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode, 40V, 200mA, 600mV @ 0.2A"
 			(at 205.74 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6771,7 +6958,18 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Res. 47k, 1%, 0.125W, 0805"
+			(at 298.45 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0747KL"
 			(at 298.45 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7007,7 +7205,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 231.14 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 231.14 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -7039,7 +7248,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7119,7 +7328,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7250,7 +7459,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description" "B138 Series 50 V 6 Ohms N-Ch Logic Level Enhancement Mode FET - SOT-23-3"
+		(property "Description" "NMOS, Vth=1.6V, RdsON=3Ohm, VgsMAX=20V"
 			(at 176.53 110.744 0)
 			(hide yes)
 			(show_name no)
@@ -7358,6 +7567,17 @@
 				(justify bottom)
 			)
 		)
+		(property "PN" "BSS138"
+			(at 176.53 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4107c05d-3ac6-4e8c-99df-7e0d4073ca41")
 		)
@@ -7431,7 +7651,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 116.84 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 116.84 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -7463,7 +7694,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7512,6 +7743,39 @@
 			)
 		)
 		(property "Description" ""
+			(at 255.27 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket PN" "SSK02-FPH-254-A7"
+			(at 255.27 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket Qty" "2"
+			(at 255.27 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
 			(at 255.27 123.19 0)
 			(hide yes)
 			(show_name no)

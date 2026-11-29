@@ -1,6 +1,6 @@
 (footprint "SBW_Symbol_8mm"
   (version 20240108)
-  (generator "sbw_assets")
+  (generator "graphic_assets")
   (layer "F.Cu")
   (descr "Generated from source/SBW/pcb.svg; do not edit")
   (attr board_only exclude_from_pos_files exclude_from_bom)

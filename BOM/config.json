@@ -1,0 +1,8 @@
+{
+    "spreadsheet_name": "EFES-Steer-By-Wire - Master BOM",
+    "boards": [
+        {"name": "PCB_HumanSide", "path": "../PCB/PCB_HumanSide"},
+        {"name": "PCB_RoadSide", "path": "../PCB/PCB_RoadSide"},
+        {"name": "PCB_Sensor", "path": "../PCB/PCB_Sensor"}
+    ]
+}

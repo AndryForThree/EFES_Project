@@ -86,6 +86,14 @@
           ""
         ],
         [
+          "lib_footprint_mismatch|29200000|7500000|4e9e597b-935a-482e-82ce-0f9248af3a23|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|52825000|11637500|9b9c02a3-b0ac-4828-95e0-2ca555c5fb64|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
           "lib_footprint_mismatch|96350000|53930000|c8046baf-fa15-4c60-8dad-dea1cc716d2f|00000000-0000-0000-0000-000000000000",
           ""
         ],
@@ -118,15 +126,11 @@
           ""
         ],
         [
-          "silk_overlap|40192146|16349518|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|7c00c274-5790-4676-bae6-562575601406",
+          "silk_overlap|40119385|16370383|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|7c00c274-5790-4676-bae6-562575601406",
           ""
         ],
         [
-          "silk_overlap|42612500|16349518|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|a0f30bc0-d5d9-45ae-a80a-12a73dadb998",
-          ""
-        ],
-        [
-          "silk_overlap|42612500|16349518|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|b9c3ab37-4162-465f-992f-9dc43a884218",
+          "silk_overlap|42612500|16370383|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|b9c3ab37-4162-465f-992f-9dc43a884218",
           ""
         ],
         [
@@ -142,7 +146,11 @@
           ""
         ],
         [
-          "silk_overlap|49212018|16349518|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|5d8062c6-285c-497c-8cfc-9078767f776c",
+          "silk_overlap|48171123|16370383|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|a0f30bc0-d5d9-45ae-a80a-12a73dadb998",
+          ""
+        ],
+        [
+          "silk_overlap|48171123|19312920|28f2fa55-a3a4-4981-97d8-e813c2cc92f9|e5a332ef-0ebb-4699-997b-4c10ebc1bff9",
           ""
         ],
         [
@@ -163,14 +171,6 @@
         ],
         [
           "silk_overlap|76405855|22310631|b194b931-e5e2-45f5-8c9d-20870ec4f338|d323e911-bb83-4fde-bb8a-56a8972090ad",
-          ""
-        ],
-        [
-          "silk_overlap|77966836|15792313|37cea26a-b2b5-4b65-a480-2f99d811f98f|3a9553a8-dca8-41d3-a002-af731f031c26",
-          ""
-        ],
-        [
-          "silk_overlap|78025584|15194432|3a9553a8-dca8-41d3-a002-af731f031c26|6d25ff46-2fa1-4565-8790-009ac7296fc2",
           ""
         ],
         [
@@ -394,7 +394,40 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "footprint_link_issues|1320800|939800|880fe1dc-7a82-4aac-a937-14d33bf613d2|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
+      [
+        "lib_symbol_issues|1320800|939800|880fe1dc-7a82-4aac-a937-14d33bf613d2|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
+      [
+        "multiple_net_names|3467100|838200|168e6cdd-7c11-40b3-b71b-5838fac7c0c1|11cda151-06db-43d7-9ef4-da4ebf3ab4f1|/151fd9c4-7f86-469f-9766-2f8f39f568ac|/151fd9c4-7f86-469f-9766-2f8f39f568ac|/151fd9c4-7f86-469f-9766-2f8f39f568ac",
+        ""
+      ],
+      [
+        "power_pin_not_driven|1117600|1041400|5ff47fdc-a48d-4444-b20f-a99776132438|00000000-0000-0000-0000-000000000000|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|1117600|660400|f127e221-aa41-4e29-9bee-176052ea9434|00000000-0000-0000-0000-000000000000|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|1117600|736600|24347520-d2c4-4459-9c1b-ea1e81ec53b3|00000000-0000-0000-0000-000000000000|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|1524000|1041400|c993e269-c614-4f05-96d7-3be8dbd666c8|00000000-0000-0000-0000-000000000000|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|1524000|965200|fc128f82-02f7-4e8f-adc8-6d1b6e47a38b|00000000-0000-0000-0000-000000000000|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|/151fd9c4-7f86-469f-9766-2f8f39f568ac/2538a602-6d24-4786-91e7-e7687b99518d/f65f2abe-2fdc-45cd-9392-016de073207e|",
+        ""
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -709,7 +742,7 @@
           "group_by": true,
           "label": "DNP",
           "name": "${DNP}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
@@ -721,19 +754,133 @@
           "group_by": true,
           "label": "Exclude from Board",
           "name": "${EXCLUDE_FROM_BOARD}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "Exclude from Simulation",
           "name": "${EXCLUDE_FROM_SIM}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "Exclude from Position Files",
           "name": "${EXCLUDE_FROM_POS_FILES}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Datasheet",
+          "name": "Datasheet",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Height",
+          "name": "Height",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MANUFACTURER",
+          "name": "MANUFACTURER",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MAXIMUM_PACKAGE_HEIGHT",
+          "name": "MAXIMUM_PACKAGE_HEIGHT",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MPN",
+          "name": "MPN",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer_Name",
+          "name": "Manufacturer_Name",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer_Part_Number",
+          "name": "Manufacturer_Part_Number",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Mouser Part Number",
+          "name": "Mouser Part Number",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Mouser Price/Stock",
+          "name": "Mouser Price/Stock",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "PARTREV",
+          "name": "PARTREV",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "PN",
+          "name": "PN",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Package",
+          "name": "Package",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "SOURCE_URL",
+          "name": "SOURCE_URL",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "STANDARD",
+          "name": "STANDARD",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "DATASHEET_URL",
+          "name": "DATASHEET_URL",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Arrow Price/Stock",
+          "name": "Arrow Price/Stock",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Arrow Part Number",
+          "name": "Arrow Part Number",
+          "show": false
         },
         {
           "group_by": true,
@@ -743,15 +890,27 @@
         },
         {
           "group_by": false,
-          "label": "Datasheet",
-          "name": "Datasheet",
-          "show": true
+          "label": "Socket PN",
+          "name": "Socket PN",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Socket_Description",
+          "name": "Socket_Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Socket Qty",
+          "name": "Socket Qty",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
-      "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "include_excluded_from_bom": false,
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -796,7 +955,7 @@
         "uuid": "151fd9c4-7f86-469f-9766-2f8f39f568ac"
       }
     ],
-    "used_designators": "#FLG1-7,#PWR1-63,#PWR83-86,#PWR112,#PWR138-145,#PWR147-164,C1-23,C60-61,C63,D1-7,F1-2,FID1-3,H1-3,J1-17,J27-28,J31-32,JP1-4,L1-2,LED1-5,PR1-2,Q1-4,Q17,R1-38,R113-115,R119-125,S1,SB1-32,TP1-22,U1-14,U49-55",
+    "used_designators": "#FLG1-7,#PWR1-63,#PWR83-86,#PWR112,#PWR138-145,#PWR147-164,C1-23,C60-61,C63,D1-7,F1-2,FID1-3,H1-3,J1-21,J27-28,J31-32,JP1-4,L1-2,LED1-5,PR1-2,Q1-4,Q17,R1-38,R113-115,R119-125,S1,SB1-32,TP1-22,U1-14,U49-55",
     "variants": []
   },
   "sheets": [

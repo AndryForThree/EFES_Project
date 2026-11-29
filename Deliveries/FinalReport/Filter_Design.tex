@@ -1,0 +1,174 @@
+% Included by main.tex; bibliography entries are in references.bib.
+\section{Steering Measurement Filtering}
+\label{sec:steering_filter_design}
+
+The steering measurement chain uses two filtering stages with different purposes. An analog low-pass limits noise folding during ADC sampling, while a digital low-pass selects the measurement bandwidth used to generate the steering reference. The analog design preserves a wider band than the initial digital setting, allowing the firmware response to be changed without redesigning the PCB. The analysis concerns voltage-domain measurement errors; it does not assume a measured steering waveform or establish the tracking performance of the motor controller.
+
+\subsection{Design inputs and noise assumptions}
+\label{sec:filter_assumptions}
+
+Table~\ref{tab:filter_inputs} lists the inputs of the analog reference calculation saved as \texttt{sterzo\_60Hz}. The signal level is a sine-wave peak amplitude about its mean, not a peak-to-peak value. All voltage and noise levels are referred to the same point immediately before the added analog filter. The reference signal power is therefore $P_s=A^2/2=\SI{0.5}{\volt\squared}$. It provides a consistent normalization for comparing noise contributions, rather than a claim that the driver's input is sinusoidal.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Inputs used for the analog filter reference calculation.}
+    \label{tab:filter_inputs}
+    \begin{tabular}{lll}
+        \toprule
+        Quantity & Symbol & Value \\
+        \midrule
+        Analog design bandwidth & $B_d$ & \SI{60}{\hertz} \\
+        Sampling frequency per channel & $F_s$ & \SI{10}{\kilo\hertz} \\
+        ADC resolution & $n$ & 10 bits \\
+        ADC full input span & $V_{\mathrm{REF}}$ & \SI{3.3}{\volt} \\
+        Reference signal peak amplitude & $A$ & \SI{1}{\volt} \\
+        Assumed input noise RMS & $\sigma_n$ & \SI{5}{\milli\volt} \\
+        Assumed noise roll-off frequency & $f_n$ & \SI{30}{\kilo\hertz} \\
+        Included sampling replica pairs & $K$ & 5 \\
+        Required aliasing SNR margin & $M$ & \SI{20}{\decibel} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The TLE5x09A16(D) datasheet gives a typical output noise of \SI{5}{\milli\volt} RMS and a typical signal cut-off frequency of \SI{30}{\kilo\hertz}~\cite{efes_sensor_datasheet}. These scalar specifications do not establish the noise spectrum. The calculation therefore explicitly assumes white noise followed by a first-order roll-off, represented by the two-sided power spectral density
+\begin{equation}
+    S_n(f)=\frac{\sigma_n^2}{\pi f_n}
+    \frac{1}{1+(f/f_n)^2},
+    \qquad
+    \int_{-\infty}^{+\infty} S_n(f)\,df=\sigma_n^2.
+    \label{eq:filter_noise_model}
+\end{equation}
+Using \SI{30}{\kilo\hertz} for $f_n$ is a modeling choice, not a guaranteed noise bandwidth inferred from the signal response. Additional electrical interference and mechanical disturbances are not implicitly covered by this spectrum. The calculator also accepts a frequency-dependent noise mask if a different spectrum becomes available. These inputs must be adjusted if gain or other conditioning changes the signal and noise before the filter.
+
+\subsection{Quantization reference}
+
+For an ideal uniform ADC, the sine-wave quantization reference over the Nyquist band is
+\begin{equation}
+    \mathrm{SNR}_{q,\mathrm{Nyquist}}
+    =6.02n+1.76+20\log_{10}\!\left(\frac{2A}{V_{\mathrm{REF}}}\right).
+    \label{eq:filter_snrq_nyquist}
+\end{equation}
+Under the additional assumption of white, uncorrelated quantization error, ideal digital band limiting to $B$ gives
+\begin{equation}
+    \mathrm{SNR}_q(B)=\mathrm{SNR}_{q,\mathrm{Nyquist}}
+    +10\log_{10}\!\left(\frac{F_s}{2B}\right).
+    \label{eq:filter_snrq_band}
+\end{equation}
+The bandwidth term describes removal of noise by filtering; it does not change the ADC voltage step~\cite{efes_quantization_mt001}.
+
+The white-error assumption is conditional~\cite{efes_quantization_widrow}. With a constant noiseless input, repeated conversions can return the same code and retain a static rounding error. Consequently, Equation~\eqref{eq:filter_snrq_band} is not a guarantee of static accuracy or effective resolution for a stationary steering wheel. Here it supplies a deliberately demanding reference for the aliasing requirement: predicted quantization-noise reduction raises the required aliasing SNR. This is a conservative requirement relative to that reference, not a universal worst-case model of the measurement chain.
+
+\subsection{Analog filter search}
+
+The analog model is a unity-DC-gain Butterworth low-pass of order $N_a$ and cut-off frequency $f_a$:
+\begin{equation}
+    |H_a(f)|^2=\frac{1}{1+(f/f_a)^{2N_a}}.
+\end{equation}
+For a retained band $[-B,B]$, the aliased noise power is evaluated as
+\begin{equation}
+    P_a(B)=\int_{-B}^{B}
+    \sum_{\substack{k=-K\\k\ne0}}^{K}
+    S_n(f+kF_s)|H_a(f+kF_s)|^2\,df.
+    \label{eq:filter_alias_power}
+\end{equation}
+The first positive replica therefore collects noise from $F_s-B$ to $F_s+B$, not from all frequencies above $B$. Five positive/negative replica pairs are included in the reported calculation. This finite sum is an explicit approximation, not an integration of infinitely many replicas.
+
+For each order, the search selects $f_a\in[B_d/2,F_s]$ by minimizing
+\begin{align}
+    D_{\max} &= 1-|H_a(B_d)|, \\
+    E_{\mathrm{index}} &= D_{\max}+\sqrt{P_a(B_d)/P_s}.
+    \label{eq:filter_design_index}
+\end{align}
+Both terms are relative amplitude quantities. Their equal-weight sum is an engineering selection index; it is not a total noise power, an SNR, or a bound including phase distortion. Phase is excluded from this analog search.
+
+Orders are tested from one upwards, stopping when the optimum for that order satisfies
+\begin{equation}
+    \mathrm{SNR}_a(B_d)-\mathrm{SNR}_q(B_d)\ge M,
+    \qquad
+    \mathrm{SNR}_a(B) = 10\log_{10}\!\left(\frac{P_s}{P_a(B)}\right).
+\end{equation}
+With $M=\SI{20}{\decibel}$, the included aliased-noise power must be at most one hundredth of the quantization reference. The margin is configurable, including negative values for comparison studies. Importantly, the procedure checks the margin at the minimum of $E_{\mathrm{index}}$: it does not find the minimum order among all cut-offs that could satisfy an aliasing-only constraint.
+
+\subsection{Analog reference result and firmware bandwidth flexibility}
+
+The reference search selects an order-two Butterworth model with $f_a=\SI{1245.05}{\hertz}$. Table~\ref{tab:filter_analog_results} summarizes the saved results. The sensor-noise contribution is the direct, unaliased noise integrated over the retained band after analog filtering. Independent noise powers are added for the combined SNR; attenuation remains separate.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Predicted results at $B_d=\SI{60}{\hertz}$, assuming an ideal final digital low-pass.}
+    \label{tab:filter_analog_results}
+    \begin{tabular}{lr}
+        \toprule
+        Quantity & Value \\
+        \midrule
+        Maximum amplitude attenuation & $0.0002697\,\%$ \\
+        Aliased noise RMS relative to reference signal & $0.0005395\,\%$ \\
+        Aliasing SNR & \SI{105.361}{\decibel} \\
+        Quantization SNR, Nyquist band & \SI{57.610}{\decibel} \\
+        Quantization SNR, retained band & \SI{76.819}{\decibel} \\
+        Aliasing margin over quantization & \SI{28.542}{\decibel} \\
+        Direct sensor-noise SNR & \SI{71.961}{\decibel} \\
+        Combined noise SNR & \SI{70.732}{\decibel} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The selected $f_a$ and $N_a$ are transfer-function parameters; this numerical search does not select a circuit topology, component values or tolerances. In particular, cascaded unbuffered RC stages cannot be assumed to realize an ideal Butterworth response.
+
+A separate bandwidth sweep fixes these analog parameters and changes only the ideal retained digital bandwidth. It checks aliasing margin without reoptimizing the analog filter. At small $B/F_s$, the folded-noise density near baseband is approximately constant, so both $P_a(B)$ and white quantization-noise power are approximately proportional to $B$. Their SNRs then change together, leaving an almost constant margin. This is consistent with the intended firmware flexibility.
+
+The sweep is not a guarantee for arbitrary real digital filters or an amplitude-flatness check. For example, the same analog filter evaluated at \SI{600}{\hertz} still has an aliasing margin of about \SI{28.49}{\decibel}, but its maximum attenuation increases to $2.59\,\%$. Reoptimizing at that wider bandwidth changes the attenuation/aliasing compromise and can therefore select a higher order.
+
+\subsection{Digital reference implementation}
+\label{sec:filter_digital_baseline}
+
+The digital reference implementation considered here is a causal first-order Butterworth low-pass with a \SI{6}{\hertz} cut-off, updated at \SI{10}{\kilo\hertz}. The frequency is motivated by the NHTSA report \emph{An Assessment of Human Driver Steering Capability}, which uses a \SI{6}{\hertz} phaseless Butterworth filter during data post-processing~\cite{efes_steering_nhtsa}. That source is a frequency reference, not a requirement or validation for a real-time steering command. The causal first-order implementation deliberately differs from phaseless post-processing.
+
+The cut-off is the approximately $-\SI{3.01}{\decibel}$ point: amplitude at \SI{6}{\hertz} is about $70.7\,\%$ of its low-frequency value. A \SI{6}{\hertz} cut-off must not be confused with a passband required to remain flat up to \SI{6}{\hertz}.
+
+The bilinear-transform realization is
+\begin{align}
+    t&=\tan\!\left(\pi f_c/F_s\right), & b&=\frac{t}{1+t}, \\
+    y[n]&=y[n-1]+b\bigl(x[n]+x[n-1]-2y[n-1]\bigr).
+    \label{eq:filter_digital_recurrence}
+\end{align}
+The host-side script computes the coefficients using SciPy~\cite{efes_scipy_butter}. It exports portable C code, a configuration header, numerical results and response plots. The firmware interface is independent of the data source and processes one sample per call. Every sample is retained, so this linear digital filtering stage introduces no additional aliasing from a sampling-rate reduction.
+
+For this reference case, the coefficient is stored as
+\begin{equation}
+    B_{Q30}=\operatorname{round}(2^{30}b)=2020150.
+\end{equation}
+For the ADC-code range $[0,1023]$, automatic scaling selects 21 fractional bits in the signed 32-bit output state. Intermediate products use signed 64-bit integers. Rounded shifts implement the update without floating-point operations on the microcontroller. Internal fractions are retained between updates; rounding to an integer output does not discard them from the stored state. Initialization uses the supplied first value to avoid an artificial zero-start transient.
+
+\begin{table}[htbp]
+    \centering
+    \caption{First-order integer reference implementation at \SI{6}{\hertz}.}
+    \label{tab:filter_fixed_results}
+    \begin{tabular}{lr}
+        \toprule
+        Quantity & Value \\
+        \midrule
+        Effective cut-off after coefficient quantization & \SI{5.99999954}{\hertz} \\
+        Cut-off relative error & $-7.683\times10^{-6}\,\%$ \\
+        Maximum group delay (at DC) & \SI{26.526}{\milli\second} \\
+        Calculated output-error bound & 0.500142 input counts \\
+        Maximum error on validation sequences & 0.499909 input counts \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The output-error bound includes coefficient quantization, internal-state rounding and integer-output rounding relative to the unquantized reference filter. It is not an ADC accuracy specification. The C recurrence is checked against a bit-exact Python model, including signed ranges, resets and boundary inputs; compiled tests also check undefined arithmetic behavior. These checks concern the generated library, not its integration or timing on the complete demonstrator.
+
+The exporter supports configurable Butterworth orders. Higher orders use cascaded second-order sections, with a first-order section when needed. Coefficients are checked for stability after quantization, and scaling reserves headroom for internal overshoot and accumulated rounding. Numerical precision is reported for each configuration; higher orders are not assumed to retain the first-order error bound. Unsupported range/order/frequency combinations are rejected. Table~\ref{tab:filter_fixed_results} refers only to the first-order reference case and must be updated if a different order is adopted.
+
+\subsection{Delay, system role and interpretation of results}
+
+The group delay is
+\begin{equation}
+    \tau_g(f)=-\frac{1}{2\pi}\frac{d\arg H_d(f)}{df}.
+\end{equation}
+It is frequency dependent and is not the time required to reach the final value after a step. The first-order case has a monotonic step response without overshoot; its maximum group delay is approximately $1/(2\pi f_c)$ when $F_s\gg f_c$. The reported delay covers the digital filter alone, excluding analog filtering, acquisition, buffering, communication and actuator response.
+
+In the proposed architecture, the filtered steering measurement generates a reference for the position servo, whose feedback comes from a separate potentiometer. The measurement filter is common to the three response modes. Mode-dependent reference generation can then limit commanded velocity and acceleration, while the steering ratio may vary smoothly with vehicle speed. These are architectural choices rather than completed controller tunings. No maximum acceptable end-to-end delay or vehicle-level tracking performance is established by this filter calculation.
+
+Finally, the analog SNR figures in Table~\ref{tab:filter_analog_results} assume an ideal digital low-pass. A real first-order filter passes some noise above its cut-off and attenuates frequencies within the nominal band. To claim a final output-noise SNR, the folded sensor-noise spectrum and quantization spectrum must both be weighted by $|H_d(f)|^2$ over the Nyquist band. That combined real-filter noise calculation has not been performed here. The completed results therefore characterize the analog design under its stated ideal-band assumption and the digital implementation separately; they do not assert an already-verified SNR for the complete real chain.
