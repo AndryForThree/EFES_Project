@@ -249,9 +249,13 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 
 		case HOME_STATUS:
 			if (first || sensors_valid != old_sensors_valid) {
-				ST7789_DrawSymbol(	6, 26,
-									sensors_valid ? ASSET_TICK : ASSET_CROSS,
-									sensors_valid ? HOME_STATUS_OK_COLOR : HOME_STATUS_ERROR_COLOR,
+				GraphicAssetId symbol = ASSET_CROSS;
+				uint16_t color = HOME_STATUS_ERROR_COLOR;
+				if (sensors_valid) {
+					symbol = ASSET_TICK;
+					color = HOME_STATUS_OK_COLOR;
+				}
+				ST7789_DrawSymbol(6, 26, symbol, color,
 									UI_BACKGROUND);
 			}
 			home.step++;
@@ -269,9 +273,14 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 		case HOME_ANGLE:
 			if (first || angle != old->operating.steering_angle_deci_deg) {
 				char number[16];
-				int magnitude = angle < 0 ? -angle : angle;
+				int magnitude = angle;
+			char sign = '+';
+			if (angle < 0) {
+				magnitude = -angle;
+				sign = '-';
+			}
 				snprintf(number, sizeof(number), "%c%d.%d",
-							angle < 0 ? '-' : '+', magnitude / 10, magnitude % 10);
+							sign, magnitude / 10, magnitude % 10);
 				ST7789_WriteNumberField(	121, 80, 132, number,
 											HOME_FONT_ANGLE, HOME_TEXT_COLOR, UI_CARD_BACKGROUND);
 			}
@@ -281,8 +290,13 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 		case HOME_DIRECTION:
 			if (first || (angle > 0) != (old->operating.steering_angle_deci_deg > 0) ||
 				(angle < 0) != (old->operating.steering_angle_deci_deg < 0)) {
-				ST7789_WriteTextField(	269, 98, 47,
-										angle > 0 ? "RIGHT" : (angle < 0 ? "LEFT" : "ZERO"),
+				const char *direction = "ZERO";
+				if (angle > 0) {
+					direction = "RIGHT";
+				} else if (angle < 0) {
+					direction = "LEFT";
+				}
+				ST7789_WriteTextField(269, 98, 47, direction,
 										HOME_FONT_DIRECTION, ST7789_TEXT_LEFT,
 										HOME_TITLE_COLOR, UI_CARD_BACKGROUND);
 			}
@@ -325,9 +339,13 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 
 		case HOME_CAN_STATUS:
 			if (first || state->operating.can_online != old->operating.can_online) {
-				ST7789_DrawSymbol(	130, 26,
-									state->operating.can_online ? ASSET_TICK : ASSET_CROSS,
-									state->operating.can_online ? HOME_STATUS_OK_COLOR : HOME_STATUS_ERROR_COLOR,
+				GraphicAssetId symbol = ASSET_CROSS;
+				uint16_t color = HOME_STATUS_ERROR_COLOR;
+				if (state->operating.can_online) {
+					symbol = ASSET_TICK;
+					color = HOME_STATUS_OK_COLOR;
+				}
+				ST7789_DrawSymbol(130, 26, symbol, color,
 									UI_BACKGROUND);
 			}
 			home.step++;
@@ -335,9 +353,13 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 
 		case HOME_ACTUATOR_STATUS:
 			if (first || state->operating.actuator_ready != old->operating.actuator_ready) {
-				ST7789_DrawSymbol(	230, 26,
-									state->operating.actuator_ready ? ASSET_TICK : ASSET_CROSS,
-									state->operating.actuator_ready ? HOME_STATUS_OK_COLOR : HOME_STATUS_ERROR_COLOR,
+				GraphicAssetId symbol = ASSET_CROSS;
+				uint16_t color = HOME_STATUS_ERROR_COLOR;
+				if (state->operating.actuator_ready) {
+					symbol = ASSET_TICK;
+					color = HOME_STATUS_OK_COLOR;
+				}
+				ST7789_DrawSymbol(230, 26, symbol, color,
 									UI_BACKGROUND);
 			}
 			home.step++;

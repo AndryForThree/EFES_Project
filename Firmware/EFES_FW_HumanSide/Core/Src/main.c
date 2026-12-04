@@ -35,6 +35,7 @@
 #include "UI_module.h"
 #include "App.h"
 #include "button.h"
+#include "music.h"
 
 /* USER CODE END Includes */
 
@@ -196,8 +197,11 @@ static void Demo_Process(void)
 		App_View view;
 		App_GetView(&view);
 		int response_steps = demo_motor_response_steps[view.drive_mode];
-		demo_motor_angle += motor_error >= 0 ? (motor_error + response_steps - 1) / response_steps :
-			(motor_error - response_steps + 1) / response_steps;
+		if (motor_error >= 0) {
+			demo_motor_angle += (motor_error + response_steps - 1) / response_steps;
+		} else {
+			demo_motor_angle += (motor_error - response_steps + 1) / response_steps;
+		}
 		/* Simulate CAN feedback silence from 18 to 20 s; the motor keeps moving. */
 		if (!(phase >= 18000U && phase < 20000U) && !(phase >= 38000U && phase < 39000U)) {
 			demo_road.actual_angle_deci_deg = demo_motor_angle;
@@ -278,6 +282,7 @@ int main(void)
   MX_DAC3_Init();
   MX_TIM16_Init();
   MX_TIM17_Init();
+	MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   if (ST7789_Init() != ST7789_OK) {
     Error_Handler();
@@ -287,6 +292,7 @@ int main(void)
 	Communication_Init();
 	App_Init();
 	Demo_Init();
+	music_init();
 
   /* USER CODE END 2 */
 
@@ -299,6 +305,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 	Demo_Process();
 	App_Process();
+	music_process();
 	ST7789_Process();
 	
 	UI_Process();

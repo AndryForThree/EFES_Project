@@ -1,0 +1,33 @@
+{
+  "attivo": true,
+  "spessore": 3.0,
+  "lastra": [
+    200.0,
+    200.0
+  ],
+  "principale": {
+    "origine_xy": [
+      20,
+      115.0
+    ],
+    "quota_inferiore": 25.0
+  },
+  "ponte_human": {
+    "numero_fori": 11,
+    "fori_fissaggio_abs": [
+      9,
+      11
+    ]
+  },
+  "distanziali_schede": {
+    "filetto": "M2.5",
+    "tipo": "F-F",
+    "disponibili": {
+      "6": 10,
+      "8": 10,
+      "10": 10,
+      "12": 10
+    },
+    "diametro_esterno_indicativo": 5.0
+  }
+}

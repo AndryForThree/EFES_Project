@@ -48,6 +48,10 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/Communication/Communication.c
 	customLibs/App/App.c
 	customLibs/BUTTON/button.c
+	customLibs/SPEAKER/music.c
+	customLibs/SPEAKER/music_sounds.c
+	customLibs/FLASH/flash.c
+	customLibs/SPI/efes_spi.c
     customLibs/ST7789/st7789.c
     customLibs/ST7789/st7789_graphics.c
     customLibs/ST7789/st7789_transport.c
@@ -67,6 +71,11 @@ target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
     $<$<CONFIG:Debug>:-Og>
 )
 
+# Keep the HAL compact enough for 128 KiB of flash in Debug builds.
+target_compile_options(STM32_Drivers PRIVATE
+    $<$<CONFIG:Debug>:-Os>
+)
+
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
@@ -78,6 +87,9 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/UI/UI_page_settings
 	customLibs/App
 	customLibs/BUTTON
+	customLibs/SPEAKER
+	customLibs/FLASH
+	customLibs/SPI
 )
 
 # Add project symbols (macros)

@@ -1,0 +1,20 @@
+# Selettori in diretta di posizione/rotazione con salvataggio nei JSON.
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+doc = App.getDocument('Meccanismo_Sterzo')
+if doc is None or doc.getObject('Dati_Schede') is None:
+    raise ValueError('Eseguire prima Telaio.FCMacro aggiornato.')
+for nome in ('EFES_Posizioni', 'EFES_Sterzo_Movimento'):
+    precedente = Gui.getMainWindow().findChild(QtWidgets.QDockWidget, nome)
+    if precedente is not None and not precedente.close():
+        raise ValueError('Chiudere il pannello precedente prima di continuare.')
+spec = importlib.util.spec_from_file_location('posizioni_cad', Path(__file__).resolve().parent/'lib/posizioni_cad.py')
+modulo = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(modulo)
+pannello = modulo.Pannello(doc, Gui.getMainWindow())
+Gui.getMainWindow().addDockWidget(QtCore.Qt.RightDockWidgetArea, pannello)
+pannello.show()

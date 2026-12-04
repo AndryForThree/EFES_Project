@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Debug Interface Module with FreeCAD's Python and OpenCASCADE."""
 import argparse
+import runpy
 from dataclasses import dataclass
 from itertools import product
 import json
@@ -14,6 +15,7 @@ import MeshPart
 import Part
 
 HERE = Path(__file__).resolve().parent
+CARTELLA_PRODUZIONE = HERE.parent / 'Produzione'
 V = App.Vector
 GRID = 10.0
 # Step datums checked against drawing 11160. Source +Y is the mating direction.
@@ -160,6 +162,8 @@ class Model:
         self.lid_top = e.rim_z + e.lid_thickness
         self.screw_seat_z = self.lid_top-e.lid_counterbore_depth
         self.act_y = e.switch_y - SWITCH_HEIGHT / 2 + .75 + SWITCH_ACTUATOR[1] / 2
+        self.cable_lid_half_width = e.exit_diameter/2 + 1.30
+        self.cable_slot_half_width = self.cable_lid_half_width + .25
         self.cable_anchor_rear = e.rear_x-e.wall+.35
         self.cable_anchor_x = self.cable_anchor_rear-e.cable_anchor_length/2
         self.cable_anchor_front = self.cable_anchor_rear-e.cable_anchor_length
@@ -268,10 +272,10 @@ class Model:
             z+.2,
         ))
         # Lower semicircle plus open top for dropping in a single bundle.
-        exit_radius = e.exit_diameter/2
         cutters.extend([
             self.cable_bore(),
-            box(rear-wall-.2, rear+.2, -exit_radius, exit_radius, e.exit_z, z+.3),
+            box(rear-wall-.2, rear+.2, -self.cable_slot_half_width,
+                self.cable_slot_half_width, e.exit_z, z+.3),
         ])
         tunnel_half = e.cable_anchor_tunnel_width/2
         # The tie can feed out under the adjacent screw pillar.
@@ -287,7 +291,7 @@ class Model:
             cutters.append(cylinder(e.eitech_hole_diameter/2, z+.4, (x, yc, -.2)))
         return shape.cut(Part.makeCompound(cutters)).removeSplitter()
 
-    def lid(self):
+    def lid(self, engravings=True):
         e = self.e
         p = self.p
         x0, x1, y = self.nose_x, e.rear_x, e.half_width
@@ -295,9 +299,8 @@ class Model:
         sx, ay = e.switch_x, self.act_y
         roof = round_box(x0, x1, -y, y, z0, z1, 1.25)
         retaining = [roof]
-        exit_radius = e.exit_diameter/2
-        retaining.append(box(x1-e.wall+.25, x1-.12, -exit_radius+.24, exit_radius-.24,
-                             e.exit_z, z0+.2))
+        retaining.append(box(x1-e.wall+.25, x1-.12, -self.cable_lid_half_width,
+                             self.cable_lid_half_width, e.exit_z, z0+.2))
         lid = united(retaining)
         well_bottom = z1-e.switch_well_depth
         lx = self.case_start+p.led_from_usb_shoulder
@@ -312,7 +315,7 @@ class Model:
             label: printed_legend(label, x, y, z1-depth, depth+.2, e.engraving_stroke_width)
             for label, x, y in (("HUMAN", sx-15, 2.0), ("ROAD", sx+13.85, 2.0),
                                 ("DEBUG INTERFACE", (self.face+x1)/2-4, -6.2))
-        }
+        } if engravings else {}
         self.selector_well = selector_well
         cutouts = [
             self.cable_bore(),
@@ -643,6 +646,13 @@ def write_meshes(components, output_dir, report):
         mesh.write(str(output_dir / "stl" / f"{name.lower()}.stl"))
 
 
+def genera_vista_lavoro(file_parametri):
+    """Coperchio identico nelle aperture; nessuna incisione nella vista del telaio."""
+    config = json.loads(Path(file_parametri).read_text())
+    model = Model(SimpleNamespace(**config['probe']), SimpleNamespace(**config['enclosure']))
+    return {'Coperchio': model.lid(engravings=False)}
+
+
 def export_cad(model, output_dir):
     doc = App.newDocument("Debug_Interface_Module")
     App.ParamGet("User parameter:BaseApp/Preferences/Mod/Part/STEP").SetBool("ExportCompound", False)
@@ -683,6 +693,7 @@ def main(arguments=None):
     parser.add_argument("--gui-colors", action="store_true",
                         help="Use FreeCAD GUI objects for coloured FCStd and STEP")
     parser.add_argument("--no-export", action="store_true", help="Only generate and check geometry")
+    parser.add_argument('--cartella-produzione', type=Path, default=CARTELLA_PRODUZIONE)
     args = parser.parse_args(arguments)
     if args.gui_colors and not App.GuiUp:
         import FreeCADGui
@@ -715,6 +726,12 @@ def main(arguments=None):
         if not check["pass"]:
             print(check)
     print(f"{sum(item['pass'] for item in report['checks'])}/{len(report['checks'])} verifiche superate")
+    if report['passed'] and not args.no_export:
+        produzione = runpy.run_path(str(HERE.parent / 'produzione.py'))
+        produzione['pubblica'](args.cartella_produzione, 'Debug', [
+            (nome, 1, 'Stampa 3D', 'Verificato nel CAD', out / 'step' / (nome + '.step'),
+             out / 'stl' / (nome + '.stl'))
+            for nome in ('base', 'coperchio')])
     return 0 if report["passed"] else 1
 
 

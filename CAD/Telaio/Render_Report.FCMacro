@@ -1,0 +1,108 @@
+# Quattro immagini PNG del documento corrente, con i dettagli della vista render.
+from pathlib import Path
+import json
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtWidgets
+from pivy import coin
+
+CARTELLA = Path(__file__).resolve().parent
+CARTELLA_OUTPUT = CARTELLA/'output'/'render_report'
+LARGHEZZA, ALTEZZA = 3200, 2400
+DETTAGLIO_COMPLETO = True  # Schede e accessori completi, con minuteria, tramite Render.FCMacro.
+
+
+def stato(testo):
+    CARTELLA_OUTPUT.mkdir(parents=True,exist_ok=True)
+    (CARTELLA_OUTPUT/'stato.json').write_text(json.dumps({'stato':testo}))
+    App.Console.PrintMessage(testo+'\n')
+
+
+def esporta_report():
+    doc=App.listDocuments().get('Meccanismo_Sterzo')
+    if doc is None: raise ValueError('Eseguire prima Telaio.FCMacro.')
+    App.setActiveDocument(doc.Name)
+    if DETTAGLIO_COMPLETO:
+        stato('Caricamento dei modelli completi e della minuteria')
+        file=CARTELLA/'Render.FCMacro'
+        exec(compile(file.read_text(),str(file),'exec'),{'__file__':str(file)})
+    view=Gui.activeDocument().activeView()
+    camera=view.getCamera()
+    selezione=Gui.Selection.getSelectionEx()
+    visibili={o.Name:o.ViewObject.Visibility for o in doc.Objects}
+    stili={}
+    pannello=Gui.getMainWindow().findChild(QtWidgets.QDockWidget,'EFES_Sterzo_Movimento')
+    indice=pannello.slider.value() if pannello is not None else None
+    animazione=pannello.timer.isActive() if pannello is not None else False
+    try:
+        if pannello is not None: pannello.centra()
+        Gui.Selection.clearSelection()
+        for o in doc.Objects:
+            if not o.isDerivedFrom('Part::Feature') or o.Shape.isNull() or not o.Shape.Solids: continue
+            v=o.ViewObject
+            stili[o.Name]=(v.DisplayMode,v.Transparency,v.Deviation,v.AngularDeflection)
+            v.DisplayMode='Shaded'
+            v.Transparency=0
+            # Dettaglio moderato: nessuna tessellazione estrema dei fasci.
+            v.Deviation=.2;v.AngularDeflection=20
+        doc.recompute()
+        view.setCameraType('Orthographic')
+        def salva(nome):
+            Gui.updateGui()
+            view.fitAll()
+            rot=view.getCameraOrientation();inv=rot.inverted()
+            punti=[]
+            for o in doc.Objects:
+                if not o.isDerivedFrom('Part::Feature') or not o.ViewObject.isVisible() or o.Shape.isNull(): continue
+                b=o.Shape.BoundBox
+                punti.extend(inv.multVec(App.Vector(x,y,z)) for x in (b.XMin,b.XMax)
+                             for y in (b.YMin,b.YMax) for z in (b.ZMin,b.ZMax))
+            xmin,xmax=min(p.x for p in punti),max(p.x for p in punti)
+            ymin,ymax=min(p.y for p in punti),max(p.y for p in punti)
+            zmin,zmax=min(p.z for p in punti),max(p.z for p in punti)
+            distanza=max(xmax-xmin,ymax-ymin,zmax-zmin)*3
+            centro=rot.multVec(App.Vector((xmin+xmax)/2,(ymin+ymax)/2,(zmin+zmax)/2+distanza))
+            cam=view.getCameraNode()
+            cam.position.setValue(centro.x,centro.y,centro.z)
+            cam.height.setValue(max(ymax-ymin,(xmax-xmin)*ALTEZZA/LARGHEZZA)*1.12)
+            cam.nearDistance.setValue(max(.1,distanza-(zmax-zmin)))
+            cam.farDistance.setValue(distanza+(zmax-zmin)+100)
+            cam.focalDistance.setValue(distanza)
+            Gui.updateGui()
+            view.saveImage(str(CARTELLA_OUTPUT/nome),LARGHEZZA,ALTEZZA,'White')
+            stato('Salvata '+nome)
+        view.viewAxonometric()
+        salva('01_telaio_assonometria.png')
+        orientamento=view.getCameraOrientation()
+        view.setCameraOrientation(App.Rotation(App.Vector(0,0,1),180).multiply(orientamento).Q)
+        salva('02_telaio_assonometria_opposta.png')
+        view.viewTop()
+        salva('03_telaio_cablaggio_alto.png')
+        nomi_motore=('GA25_','Trasmissione_','Manovella_motore','Piattina_diametrale_mozzo',
+                     'Grano_disco_M3','Ruota_conica_','Giunto_assi_D4','Asse_orizzontale_D4','Asse_verticale_D4','Fissaggio_disco_')
+        for o in doc.Objects:
+            if hasattr(o,'Shape') and not o.Shape.isNull():
+                o.ViewObject.Visibility=visibili[o.Name] and o.Name.startswith(nomi_motore)
+        view.viewAxonometric()
+        salva('04_gruppo_motore.png')
+        stato('Completato: quattro render PNG 3200x2400')
+    finally:
+        for nome,visibile in visibili.items():
+            o=doc.getObject(nome)
+            if o is not None: o.ViewObject.Visibility=visibile
+        for nome,valori in stili.items():
+            o=doc.getObject(nome)
+            if o is not None:
+                v=o.ViewObject
+                v.DisplayMode,v.Transparency,v.Deviation,v.AngularDeflection=valori
+        if pannello is not None:
+            pannello.slider.setValue(indice)
+            if animazione: pannello.timer.start()
+        view.setCamera(camera)
+        Gui.Selection.clearSelection()
+        for s in selezione:
+            for sub in s.SubElementNames: Gui.Selection.addSelection(s.DocumentName,s.ObjectName,sub)
+        Gui.updateGui()
+
+
+esporta_report()

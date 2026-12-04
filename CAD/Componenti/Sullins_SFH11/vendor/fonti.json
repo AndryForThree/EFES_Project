@@ -1,0 +1,14 @@
+{
+  "05": {
+    "step": "SFH11-PBPC-D05-ST-BK.step",
+    "sha256": "2eee214156a1d230798435d1b12b9c02d88e7fd6faeff47f9d794316c721a52b",
+    "pagina": "https://www.sullinscorp.com/product/?pn=SFH11-PBPC-D05-ST-BK",
+    "archivio": "https://s3-us-west-1.amazonaws.com/step3dmodels/SFH11-_%20_%20_C-D05-ST-_%20_.zip"
+  },
+  "07": {
+    "step": "SFH11-PBPC-D07-ST-BK.step",
+    "sha256": "8134b0276ce80cb6fb47d6988b0b712b003740b83734f2148f0269673410aea1",
+    "pagina": "https://www.sullinscorp.com/product/?pn=SFH11-PBPC-D07-ST-BK",
+    "archivio": "https://s3-us-west-1.amazonaws.com/step3dmodels/SFH11-_%20_%20_C-D07-ST-_%20_.zip"
+  }
+}

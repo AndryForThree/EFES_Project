@@ -1,0 +1,92 @@
+[
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Supporto_Torre",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Supporto_Torre.step",
+    "STL": "Volante/Supporto_Torre.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Ghiera_Superiore",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Ghiera_Superiore.step",
+    "STL": "Volante/Ghiera_Superiore.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Ghiera_Inferiore",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Ghiera_Inferiore.step",
+    "STL": "Volante/Ghiera_Inferiore.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Mozzo_Magnete",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Mozzo_Magnete.step",
+    "STL": "Volante/Mozzo_Magnete.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Cappellotto_Mozzo_Magnete",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Cappellotto_Mozzo_Magnete.step",
+    "STL": "Volante/Cappellotto_Mozzo_Magnete.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Volante_Tre_Razze",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Volante_Tre_Razze.step",
+    "STL": "Volante/Volante_Tre_Razze.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Collare_Assiale_Inferiore",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Collare_Assiale_Inferiore.step",
+    "STL": "Volante/Collare_Assiale_Inferiore.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Collare_Assiale_Superiore",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Collare_Assiale_Superiore.step",
+    "STL": "Volante/Collare_Assiale_Superiore.stl"
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Finecorsa_Piastra",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio · usare STEP",
+    "STEP": "Volante/Finecorsa_Piastra.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Volante",
+    "Pezzo": "Finecorsa_Battuta",
+    "Quantita": 2,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Volante/Finecorsa_Battuta.step",
+    "STL": "Volante/Finecorsa_Battuta.stl"
+  }
+]

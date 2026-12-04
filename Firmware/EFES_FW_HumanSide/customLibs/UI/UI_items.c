@@ -5,7 +5,10 @@
 
 uint16_t UI_SensorDeviation(const Sensor_State *state) {
 	int32_t difference = (int32_t)state->channel_a_angle_deci_deg - state->channel_b_angle_deci_deg;
-	return (uint16_t)(difference < 0 ? -difference : difference);
+	if (difference < 0) {
+		difference = -difference;
+	}
+	return (uint16_t)difference;
 }
 
 // =======================================================================
@@ -79,12 +82,18 @@ bool UI_Header_render(UI_Header *header) {
 			header->step++;
 			break;
 			
-		case 3:
+		case 3: {
 			// Draw the header dots
+			uint16_t radius = HEADER_DOT_RADIUS;
+			uint16_t dot_color = HEADER_DOT_INACTIVE_COLOR;
+			if (header->dot == header->page) {
+				radius = HEADER_DOT_ACTIVE_RADIUS;
+				dot_color = HEADER_DOT_ACTIVE_COLOR;
+			}
 			ST7789_DrawFilledCircle(	ST7789_WIDTH - HEADER_DOT_RIGHT_MARGIN - ((header->count - 1 - header->dot) * HEADER_DOT_SPACING),
 										HEADER_DOT_Y,
-										header->dot == header->page ? HEADER_DOT_ACTIVE_RADIUS : HEADER_DOT_RADIUS,
-										header->dot == header->page ? HEADER_DOT_ACTIVE_COLOR : HEADER_DOT_INACTIVE_COLOR,
+										radius,
+										dot_color,
 										HEADER_BACKGROUND_COLOR);
 			header->dot++;
 			// Advance to the next step only when all the Circles are drawn
@@ -92,6 +101,7 @@ bool UI_Header_render(UI_Header *header) {
 				header->step++;
 			}
 			return false;
+		}
 
 		default:
 			header->drawn = true;

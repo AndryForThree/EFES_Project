@@ -1,0 +1,69 @@
+﻿Modulo,Categoria,Voce,Quantita,Nota
+Barra LED,Minuteria,"Dado M2,5 ISO4032",2,
+Barra LED,Minuteria,"Rondella piana M2,5 Ø6 × 0,5 mm",4,
+Barra LED,Minuteria,"Vite M2,5×12 ISO4762",2,
+Debug,Minuteria,Dado M3 autobloccante DIN985,1,Ancoraggio del ponte alla lastra ABS
+Debug,Minuteria,"Dado M3 esagonale h 2,4 mm",2,
+Debug,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",4,
+Debug,Minuteria,Vite M3×25 ISO4762,1,Ancoraggio del ponte alla lastra ABS
+Debug,Minuteria,"Vite M3×30 a croce testa bassa Ø5,4 × 1,95 mm",1,Scatola al ponte EiTech
+Debug,Minuteria,"Vite M3×40 a croce testa bassa Ø5,4 × 1,95 mm",1,Scatola al punto di fissaggio diretto
+Fissaggio interlock al telaio,Minuteria,Dado M3 autobloccante DIN985,1,
+Fissaggio interlock al telaio,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",2,
+Fissaggio interlock al telaio,Minuteria,Vite M3×12 ISO4762,1,
+Gruppo motore,Minuteria,Albero Ø4 mm orizzontale,1,Taglio a misura dal CAD
+Gruppo motore,Minuteria,Albero Ø4 mm verticale,1,Taglio a misura dal CAD
+Gruppo motore,Minuteria,Collare asse Ø4 mm,2,Include i due collari assiali del castelletto
+Gruppo motore,Minuteria,Cuscinetto 624ZZ 4×13×5 mm,2,Quote sedi da verificare
+Gruppo motore,Minuteria,"Dado M3 esagonale h 2,4 mm",30,
+Gruppo motore,Minuteria,Grani del giunto flessibile,4,"Inclusi nel giunto, quantità modellata"
+Gruppo motore,Minuteria,Grano M3×3 per collare,2,
+Gruppo motore,Minuteria,Grano M3×4 per disco,1,
+Gruppo motore,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",56,
+Gruppo motore,Minuteria,Spessore assiale tornito,2,"Due quote, vedere STEP del gruppo"
+Gruppo motore,Minuteria,Vite M3×10 ISO4762,4,
+Gruppo motore,Minuteria,Vite M3×12 ISO4762,6,
+Gruppo motore,Minuteria,Vite M3×16 ISO4762,12,
+Gruppo motore,Minuteria,Vite M3×20 ISO4762,8,
+Gruppo motore,Minuteria,Vite M3×6 ISO4762,2,
+Interlock,Minuteria,"Dado M3 esagonale h 2,4 mm",2,
+Interlock,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",2,
+Interlock,Minuteria,"Vite M3×30 a croce testa bassa Ø5,4 × 1,95 mm",2,
+Montaggio PCB,Minuteria,"Distanziale M2,5 F-F 10 mm",1,
+Montaggio PCB,Minuteria,"Distanziale M2,5 F-F 12 mm",9,
+Montaggio PCB,Minuteria,"Distanziale M2,5 F-F 8 mm",2,
+Speaker,Minuteria,Dado M3 autobloccante DIN985,6,
+Speaker,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",12,
+Speaker,Minuteria,Vite M3×16 ISO4762,2,
+Speaker,Minuteria,Vite M3×25 ISO4762,4,
+Telaio,Minuteria,Asse ruota Ø4 mm,2,Lunghezza da misurare sul montaggio
+Telaio,Minuteria,Perno di sterzo,2,"Ingombro CAD, supporto da chiudere"
+Telaio e montaggio PCB,Minuteria,Dado M3 autobloccante DIN985,24,
+Telaio e montaggio PCB,Minuteria,"Rondella piana M2,5",24,
+Telaio e montaggio PCB,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",53,
+Telaio e montaggio PCB,Minuteria,"Spessore M2,5 h 0.80 mm",4,Rondella o spessore a misura
+Telaio e montaggio PCB,Minuteria,"Spessore M2,5 h 1.00 mm",1,Rondella o spessore a misura
+Telaio e montaggio PCB,Minuteria,Spessore M3 h 1.00 mm,4,Rondella o spessore a misura
+Telaio e montaggio PCB,Minuteria,Spessore M3 h 1.55 mm,2,Rondella o spessore a misura
+Telaio e montaggio PCB,Minuteria,Spessore M3 h 2.00 mm,2,Rondella o spessore a misura
+Telaio e montaggio PCB,Minuteria,"Tubetto giunto T Ø6 foro Ø3,5 × 53.60 mm",1,Tagliare e sbavare da tubo di metallo
+Telaio e montaggio PCB,Minuteria,"Vite M2,5×6 testa Ø4,5 × 2,5 mm",20,
+Telaio e montaggio PCB,Minuteria,"Vite M2,5×8 testa Ø4,5 × 2,5 mm",4,
+Telaio e montaggio PCB,Minuteria,Vite M3×12 ISO4762,21,
+Telaio e montaggio PCB,Minuteria,Vite M3×16 ISO4762,2,
+Telaio e montaggio PCB,Minuteria,Vite M3×70 ISO4762,1,
+Velocità simulata,Minuteria,"Dado M3 esagonale h 2,4 mm",2,
+Velocità simulata,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",2,
+Velocità simulata,Minuteria,"Vite M3×30 a croce testa bassa Ø5,4 × 1,95 mm",2,
+Volante,Minuteria,Albero Ø4 mm volante,1,Taglio a misura dal CAD
+Volante,Minuteria,Cuscinetto 624ZZ 4×13×5 mm,2,
+Volante,Minuteria,Dado M3 autobloccante DIN985,17,
+Volante,Minuteria,Dado M3 autobloccante DIN985,1,Ferramenta per montare entrambe le battute a corsa ridotta
+Volante,Minuteria,Perno liscio Ø3 mm,1,"Rimovibile, per lo zero meccanico"
+Volante,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",34,
+Volante,Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",2,Ferramenta per montare entrambe le battute a corsa ridotta
+Volante,Minuteria,Vite M3×12 ISO4762,4,
+Volante,Minuteria,Vite M3×14 ISO4762,6,
+Volante,Minuteria,Vite M3×16 ISO4762,6,
+Volante,Minuteria,Vite M3×25 ISO4762,1,
+Volante,Minuteria,Vite M3×25 ISO4762,1,Ferramenta per montare entrambe le battute a corsa ridotta

@@ -43,7 +43,7 @@
     "exit_diameter": 10.0,
     "bundle_diameter": 6.0,
     "cable_anchor_width": 9,
-    "cable_anchor_length": 6.5,
+    "cable_anchor_length": 8.0,
     "cable_anchor_height": 4.5,
     "cable_anchor_saddle_depth": 0.6,
     "cable_anchor_tunnel_width": 3.8,

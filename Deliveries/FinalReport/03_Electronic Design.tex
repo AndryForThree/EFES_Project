@@ -1,0 +1,261 @@
+
+
+\chapter{Electronic Design}
+\draftspace
+\section{Analog Acquisition}
+
+The analog acquisition circuits provide the digital system with measurements of the physical quantities required for its operation. Each acquisition chain must provide adequate measurement performance while minimizing circuit complexity and cost.
+
+The design phases followed for each of the analog acquisition chains are illustrated in Figure~\ref{fig:acquisition-design-flow}.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        block/.style={draw=black!80, fill=blue!5, rounded corners=3pt,
+            minimum height=13mm, minimum width=27mm, align=center,
+            font=\sffamily\small\bfseries, inner sep=4pt},
+        decision/.style={diamond, aspect=1.65, draw=black!80, fill=blue!5,
+            align=center, font=\sffamily\small\bfseries, inner sep=2pt},
+        arrow/.style={-{Latex[length=2.2mm]}, thick, draw=black!80},
+        node distance=8mm
+    ]
+        \node[block] (req) {Requirements};
+        \node[block,right=of req] (ideal) {Ideal\\Measurement\\Chain Design};
+        \node[block,right=of ideal] (real) {Real\\Measurement\\Chain Design};
+        \node[decision,right=of real] (verify) {Verification};
+        \node[block,right=12mm of verify] (final) {Final Design};
+        \draw[arrow] (req) -- (ideal);
+        \draw[arrow] (ideal) -- (real);
+        \draw[arrow] (real) -- (verify);
+        \draw[arrow] (verify) -- node[above,font=\sffamily\small] {Yes} (final);
+        \draw[arrow,rounded corners=3pt] (verify.south) -- ++(0,-6mm)
+            -| node[pos=0.25,below,font=\sffamily\small] {No} (real.south);
+    \end{tikzpicture}%
+    }
+    \caption{Analog acquisition chain design procedure.}
+    \label{fig:acquisition-design-flow}
+\end{figure}
+
+
+\begin{itemize}
+	\item \textbf{Requirements: } Although sometimes underestimated, the definition of requirements is a fundamental part of the design process, as it can heavily influence design choices and the range of suitable solutions. For this reason, it should be addressed as early as possible.
+	In a real automotive project, these requirements would be derived from a detailed system-level analysis involving different engineering disciplines. However, since such an analysis is beyond both the scope of this course and the author's current expertise, simplified requirements have been defined for each acquisition chain based on reasonable engineering assumptions.
+	The rationale behind these requirements will be discussed where relevant. The intention is to avoid treating the electronics design as an isolated problem and instead try to understand the characteristics and needs of the embedded system in which the electronics will operate.
+	
+	\item \textbf{Ideal Measurement Chain Design:} During this phase, an ideal model of the acquisition chain is used to evaluate its performance. The goal is to translate the general measurement requirements into more specific electronic design targets for the ADC, the anti-aliasing filter and the signal conditioning circuitry, without being initially limited by their actual circuit implementation.
+	
+	\item \textbf{Real Measurement Chain Design: } During this phase, the actual circuit is designed, taking into account component availability, circuit non-idealities and practical implementation constraints. The goal is to approach the performance targets obtained during the ideal design phase while avoiding unnecessary circuit complexity and cost.
+	
+	\item \textbf{Verification: } Finally, the resulting design is evaluated against the initial requirements. Its performance, complexity and cost are assessed to determine whether the adopted solution is satisfactory or further design iterations are needed.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Ideal Measurement Chain Design}
+\label{sec:ideal-measurement-chain}
+
+The first step in designing the electronics is to understand what performance can be achieved with different ADC and filter configurations, before choosing a specific circuit. The analysis considers signal attenuation, analog noise, aliasing and quantization noise. These contributions are evaluated together, so that the ADC and the anti-aliasing filter can be dimensioned according to the actual needs of the measurement rather than independently of each other.
+
+\paragraph{Measurement Chain Model}
+
+The ideal measurement chain consists of a sensor, an analog conditioning stage represented by its transfer function $H(f)$, and an ideal ADC. For this preliminary analysis, the signal and noise levels are referred to the input of the modeled filter, with any intended nominal scaling already accounted for. The filter has unity DC gain unless a different gain is explicitly included.
+
+The signal is characterized by its peak amplitude $A$, the frequency $f_{\mathrm{sig}}$ used to evaluate signal attenuation, and the measurement bandwidth $f_b$. The sensor noise is described by its one-sided power spectral density $S_n(f)$, in $\mathrm{V^2/Hz}$. The ADC is defined by its resolution $N$, sampling frequency $f_s$ and input full-scale voltage range $V_{\mathrm{FS}}$. For the unipolar ADC model used here, $V_{\mathrm{FS}}=V_{\mathrm{ref}}$. The analysis assumes $f_b < f_s/2$.
+
+For the initial design, a Butterworth low-pass response is used because it provides a simple reference that can be described by only two parameters: the filter order $n$ and the cutoff frequency $f_c$.
+
+\begin{equation}
+    |H(f)|^2 = \frac{1}{1+(f/f_c)^{2n}}
+    \label{eq:butterworth-response}
+\end{equation}
+
+This choice does not impose a Butterworth implementation on the final circuit. The response can be replaced by that of the actual analog front-end during the following design phase.
+
+\paragraph{Performance Evaluation}
+
+The performance is evaluated within the measurement bandwidth, since noise outside this band is not directly relevant to the measurement unless it is folded into it by sampling. An ideal digital selection of the measurement band is assumed for this calculation.
+
+\textbf{Signal power}
+
+For a sinusoidal signal of peak amplitude $A$ at frequency $f_{\mathrm{sig}}$, the signal power at the ADC input, expressed as mean-square voltage, is:
+
+\begin{equation}
+    P_s = \frac{A^2}{2}|H(f_{\mathrm{sig}})|^2
+    \label{eq:signal-power}
+\end{equation}
+
+Evaluating the signal at the upper edge of the measurement band is a useful conservative choice for a monotonically decreasing low-pass response.
+
+\textbf{In-band analog noise}
+
+The noise already present within the measurement bandwidth is calculated by integrating the sensor noise PSD after applying the analog filter response:
+
+\begin{equation}
+    P_n = \int_0^{f_b} S_n(f)|H(f)|^2\,df
+    \label{eq:in-band-noise}
+\end{equation}
+
+For example, when a first-order low-pass noise model is used, the PSD can be defined from the total RMS noise voltage $\sigma_n$ and the noise cutoff frequency $f_n$:
+
+\begin{equation}
+    S_n(f)=\frac{2\sigma_n^2}{\pi f_n}\frac{1}{1+(f/f_n)^2}
+    \label{eq:first-order-noise-psd}
+\end{equation}
+
+The PSD is normalized so that its integral from zero to infinity is $\sigma_n^2$. Other noise spectra can be used without changing the rest of the calculation.
+
+\textbf{Aliasing noise}
+
+The analog filter must also attenuate noise at frequencies that are folded into the measurement band during sampling. With a one-sided PSD, the contribution around each positive multiple of the sampling frequency is obtained by integrating the filtered noise over the corresponding frequency interval:
+
+\begin{equation}
+    P_a = \sum_{k=1}^{K}\int_{kf_s-f_b}^{kf_s+f_b} S_n(f)|H(f)|^2\,df
+    \label{eq:aliasing-noise}
+\end{equation}
+
+$K$ is the number of spectral replicas included in the numerical calculation. The sum is truncated for practical reasons, so $K$ must be large enough for the remaining contribution to be negligible. This calculation allows the aliasing contribution to be evaluated directly instead of defining the anti-aliasing filter only from its cutoff relative to the Nyquist frequency.
+
+\textbf{Quantization noise}
+
+For an ideal $N$-bit ADC, the quantization step is:
+
+\begin{equation}
+    \Delta = \frac{V_{\mathrm{FS}}}{2^N}
+    \label{eq:quantization-step}
+\end{equation}
+
+Assuming a uniformly distributed quantization error and an approximately white quantization noise spectrum, the noise power within the measurement bandwidth is:
+
+\begin{equation}
+    P_q = \frac{\Delta^2}{12}\frac{2f_b}{f_s}
+    \label{eq:quantization-noise}
+\end{equation}
+
+The factor $2f_b/f_s$ accounts for the fraction of quantization noise within the measurement bandwidth. It represents the benefit of oversampling under the assumed noise model and band selection.
+
+\textbf{Total SNR}
+
+Assuming that the noise contributions are uncorrelated, their powers can be added to obtain the total noise power and the corresponding SNR:
+
+\begin{equation}
+    P_{\mathrm{tot}} = P_n+P_a+P_q
+    \label{eq:total-noise}
+\end{equation}
+
+\begin{equation}
+    \mathrm{SNR}_{\mathrm{tot}} = 10\log_{10}\left(\frac{P_s}{P_n+P_a+P_q}\right)
+    \label{eq:total-snr}
+\end{equation}
+
+The individual contributions are also expressed as SNR values, using the same signal power:
+
+\begin{equation}
+    \mathrm{SNR}_i=10\log_{10}\left(\frac{P_s}{P_i}\right),
+    \qquad i\in\{n,a,q\}
+    \label{eq:individual-snr}
+\end{equation}
+
+Keeping the contributions separate is useful for the design: it makes it possible to identify which part of the acquisition chain actually limits the performance, and therefore whether improving the ADC or the analog filter would provide a meaningful benefit.
+
+\paragraph{Design Trade-offs}
+
+Increasing ADC resolution reduces quantization noise, but provides little benefit once analog noise becomes dominant. Increasing the sampling frequency can reduce both in-band quantization noise and aliasing, at the expense of a higher data rate and processing load. Reducing the filter cutoff reduces noise, but also attenuates the useful signal. Increasing the filter order improves selectivity, but can make its circuit implementation more complex.
+
+The goal is therefore not to obtain the highest possible SNR regardless of cost, but to achieve the required measurement performance with a reasonably simple acquisition chain.
+
+\paragraph{Optimization Methodology}
+
+For a given sensor model, measurement bandwidth and ADC configuration, different filter orders and cutoff frequencies are evaluated using the previous equations. For each filter order, the cutoff frequency that maximizes the total SNR can be identified numerically:
+
+\begin{equation}
+    f_{c,\mathrm{opt}}(n)=\operatorname*{arg\,max}_{f_c>0}\mathrm{SNR}_{\mathrm{tot}}(n,f_c)
+    \label{eq:optimal-cutoff}
+\end{equation}
+
+In addition to the total SNR, a separate requirement is introduced for the aliasing contribution. The idea is to keep aliasing sufficiently below quantization noise, so that aliasing does not become a significant limitation of the selected ADC configuration.
+
+\begin{equation}
+    M_a=\mathrm{SNR}_a-\mathrm{SNR}_q=10\log_{10}\left(\frac{P_q}{P_a}\right)
+    \label{eq:aliasing-margin}
+\end{equation}
+
+\begin{equation}
+    M_a\ge M_{\mathrm{target}}
+    \quad\Longleftrightarrow\quad
+    P_a\le P_q\,10^{-M_{\mathrm{target}}/10}
+    \label{eq:aliasing-constraint}
+\end{equation}
+
+For example, a margin of 20 dB means that aliasing contributes at most 1\% of the in-band quantization noise power. The margin is a configurable design target, not a universal requirement. A low filter order is preferred whenever the resulting configuration satisfies the measurement requirements and the aliasing target.
+
+The same analysis can be repeated for different ADC resolutions and sampling frequencies. Comparing the individual noise contributions helps identify a reasonable ADC specification without selecting a higher resolution or sampling frequency than the application actually needs.
+
+The resulting ADC parameters, filter characteristics and expected SNR provide the targets for the real measurement chain design. These values represent ideal-model predictions; they must be recalculated once the actual components, gain and frequency response of the analog front-end have been defined.
+
+\subsubsection{Steering Angle Acquisition}
+\draftspace
+\paragraph{Acquisition Requirements}
+\draftspace
+\paragraph{Preliminary Acquisition Design}
+\draftspace
+\paragraph{Analog Front-End Architecture}
+\draftspace
+\paragraph{Resistive Design Constraints}
+\draftspace
+\paragraph{Passive Filter Design}
+\draftspace
+\paragraph{Final Design Verification}
+\draftspace
+
+\subsubsection{Road-Side Position Acquisition}
+\draftspace
+\subsubsection{Other Analog Measurements}
+\draftspace
+
+\subsection{Power Supply}
+\draftspace
+\subsubsection{Power Budget}
+\draftspace
+\subsubsection{Human-Side Power Supply}
+\draftspace
+\subsubsection{Road-Side Power Supply}
+\draftspace
+\subsection{Motor Driving}
+\draftspace
+\subsection{Digital Interfaces}
+\draftspace
+\subsection{Communication Interfaces}
+\draftspace
+\subsection{Protection Circuits}
+\draftspace
+
+\section{Mechanical Design}
+\draftspace
+\section{Hardware Implementation}
+\draftspace
+\subsection{Human-Side PCB}
+\draftspace
+\subsection{Road-Side PCB}
+\draftspace
+\subsection{Wiring and Assembly}
+\draftspace
+
+\section{Digital System and Firmware Design}
+\draftspace
+\section{System Integration}
+\draftspace
+\section{Testing and Validation}
+\draftspace
+\section{Conclusions}
+\draftspace
+\section{References}
+\draftspace

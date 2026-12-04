@@ -4,19 +4,24 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=24mm]{geometry}
 \usepackage{graphicx}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{siunitx}
 \usepackage{caption}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
-\usepackage{hyperref}
-\hypersetup{hidelinks}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
 
 \captionsetup{labelfont=bf,textfont=bf}
+\newcommand{\draftspace}{\par\medskip}
 \renewcommand{\arraystretch}{1.3}
 \setlength{\emergencystretch}{2em}
 \titleformat{\chapter}{\normalfont\Huge\bfseries}{Chapter \thechapter.}{0.5em}{}
@@ -27,7 +32,7 @@
 \newcommand{\DocumentSubtitle}{System Design Report}
 \newcommand{\DocumentVersion}{v1.0}
 \newcommand{\DocumentDate}{28 November 2026}
-\newcommand{\AcademicYear}{2025/2026}
+\newcommand{\AcademicYear}{2026/2027}
 
 % Use the proposal's bibliography style when available; the fallback also
 % builds on a minimal TeX installation without biblatex/biber.
@@ -72,6 +77,7 @@
     \centering
     \vspace*{0.5cm}
     \includegraphics[width=0.45\linewidth]{figures/Logo_PoliTo_dal_2021_blu.png}
+
     \vspace{1cm}
 
     {\Large\textbf{Politecnico di Torino}\par}
@@ -114,9 +120,13 @@
 \clearpage
 \pagenumbering{arabic}
 \include{1_Introduction}
+\include{02_System_Overview}
 
-\chapter{Measurement Chain}
-\input{Filter_Design}
+%\chapter{Measurement Chain}
+%\input{01_Filter_Design}
 
-\ReportBibliography
+\input{03_Electronic Design}
+
+% Enable once the included sections contain citations.
+%\ReportBibliography
 \end{document}

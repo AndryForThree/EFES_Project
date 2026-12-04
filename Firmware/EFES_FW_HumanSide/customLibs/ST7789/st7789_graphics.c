@@ -61,9 +61,24 @@ static volatile uint8_t window_active;
 static uint8_t initialized, prepare_index, send_index;
 static uint32_t remaining_pixels, total_pixels, completed_pixels, source_offset;
 
-static int32_t Min(int32_t a, int32_t b) { return a < b ? a : b; }
-static int32_t Max(int32_t a, int32_t b) { return a > b ? a : b; }
-static int32_t Abs(int32_t x) { return x < 0 ? -x : x; }
+static int32_t Min(int32_t a, int32_t b) {
+	if (a < b) {
+		return a;
+	}
+	return b;
+}
+static int32_t Max(int32_t a, int32_t b) {
+	if (a > b) {
+		return a;
+	}
+	return b;
+}
+static int32_t Abs(int32_t x) {
+	if (x < 0) {
+		return -x;
+	}
+	return x;
+}
 
 ST7789_State ST7789_GetState(void) { return drawing_state; }
 void ST7789_GraphicsReady(void)
@@ -148,7 +163,10 @@ static void InitLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
 	line->dx = x1 - x0;
 	line->dy = Abs(y1 - y0);
 	line->error = line->dx / 2;
-	line->y_step = y0 < y1 ? 1 : -1;
+	line->y_step = -1;
+	if (y0 < y1) {
+		line->y_step = 1;
+	}
 }
 
 /* Windows are contiguous pixels only. Clipping never changes the background. */
@@ -181,8 +199,10 @@ static uint8_t NextLineWindow(void)
 			line->error += line->dx;
 		}
 	} while (line->x <= line->end && line->y == minor);
-	return line->steep ? SolidWindow(minor, start, minor, line->x - 1) :
-							SolidWindow(start, minor, line->x - 1, minor);
+	if (line->steep) {
+		return SolidWindow(minor, start, minor, line->x - 1);
+	}
+	return SolidWindow(start, minor, line->x - 1, minor);
 }
 
 static int32_t FloorDivide(int32_t numerator, int32_t denominator)
@@ -217,11 +237,23 @@ static int NextFilledTriangleWindow(void)
 			continue;
 		}
 		/* Horizontal edges contribute both endpoints on their own row. */
-		uint8_t samples = ya == yb ? 2 : 1;
+		uint8_t samples = 1;
+		if (ya == yb) {
+			samples = 2;
+		}
 		for (uint8_t sample = 0; sample < samples; sample++) {
-			int32_t d = ya == yb ? 1 : yb - ya;
-			int32_t n = ya == yb ? (sample == 0 ? xa : xb) :
-						xa * d + (y - ya) * (xb - xa);
+			int32_t d;
+			int32_t n;
+			if (ya == yb) {
+				d = 1;
+				n = xa;
+				if (sample != 0) {
+					n = xb;
+				}
+			} else {
+				d = yb - ya;
+				n = xa * d + (y - ya) * (xb - xa);
+			}
 			if (!found || n * low_d < low_n * d) {
 				low_n = n; low_d = d;
 			}
@@ -234,8 +266,11 @@ static int NextFilledTriangleWindow(void)
 	if (!found) {
 		return -1;
 	}
-	return SolidWindow(CeilDivide(low_n, low_d), y,
-						FloorDivide(high_n, high_d), y) ? 1 : -1;
+	if (SolidWindow(CeilDivide(low_n, low_d), y,
+						FloorDivide(high_n, high_d), y)) {
+		return 1;
+	}
+	return -1;
 }
 
 typedef struct {
@@ -284,7 +319,10 @@ ST7789_Result ST7789_MeasureText(const char *text, FontId font, ST7789_TextSize 
 	const FontInfo *info = &Fonts[font];
 	TextLine line = {0};
 	size->width = 0;
-	size->height = *text != '\0' ? info->height : 0;
+	size->height = 0;
+	if (*text != '\0') {
+		size->height = info->height;
+	}
 	for (const char *p = text; *p != '\0'; p++) {
 		unsigned char ch = (unsigned char)*p;
 		if (ch == '\n') {
@@ -365,7 +403,10 @@ static int NextTextWindow(void)
 	job.line_end = end;
 	window.x0 = job.text_x;
 	window.y0 = job.text_y;
-	job.text = *end == '\n' ? end + 1 : end;
+	job.text = end;
+	if (*end == '\n') {
+		job.text = end + 1;
+	}
 	job.text_x = 0;
 	job.text_y += job.font->height;
 	if (width == 0) {
@@ -464,7 +505,10 @@ static int NextWindow(void)
 static uint16_t GradientColor(uint32_t position)
 {
 	uint32_t x = position % ST7789_WIDTH;
-	uint32_t distance = x < ST7789_WIDTH - 1U - x ? x : ST7789_WIDTH - 1U - x;
+	uint32_t distance = ST7789_WIDTH - 1U - x;
+	if (x < distance) {
+		distance = x;
+	}
 	const uint32_t middle = (ST7789_WIDTH - 1U) / 2U;
 	uint32_t edge_weight = middle - distance;
 	/* Interpolate the RGB565 components independently, rounding to nearest.
@@ -526,7 +570,10 @@ static uint16_t AssetPixel(int32_t x, int32_t y)
 	if (alpha == 0) {
 		return job.background;
 	}
-	uint16_t color = job.asset_tinted ? job.color : asset->palette[pixel >> 4];
+	uint16_t color = job.color;
+	if (!job.asset_tinted) {
+		color = asset->palette[pixel >> 4];
+	}
 	if (alpha == 15) {
 		return color;
 	}
@@ -638,8 +685,14 @@ static uint32_t RoundedCoverage(int32_t x, int32_t y, int32_t w,
 		(y >= radius && y < h - radius)) {
 		return 16;
 	}
-	int32_t cx = x < radius ? radius * 8 : (w - radius) * 8;
-	int32_t cy = y < radius ? radius * 8 : (h - radius) * 8;
+	int32_t cx = (w - radius) * 8;
+	if (x < radius) {
+		cx = radius * 8;
+	}
+	int32_t cy = (h - radius) * 8;
+	if (y < radius) {
+		cy = radius * 8;
+	}
 	return DiskCoverage(x * 8 + 4 - cx, y * 8 + 4 - cy, radius * 8);
 }
 
@@ -716,7 +769,10 @@ static void PrepareTextPixels(uint8_t *data, uint16_t pixels)
 				uint32_t column = x - gx;
 				uint32_t offset = glyph->offset + (y - gy) * stride + column / 2U;
 				uint8_t packed = job.font->data[offset];
-				uint8_t coverage = (column & 1U) ? packed & 0x0FU : packed >> 4;
+				uint8_t coverage = packed >> 4;
+				if ((column & 1U) != 0) {
+					coverage = packed & 0x0FU;
+				}
 				uint32_t i = y * width + x - source_offset;
 				if (coverage > data[2U * i]) {
 					data[2U * i] = coverage;
@@ -847,8 +903,10 @@ void ST7789_Process(void)
 		return;
 	}
 	PixelBuffer *buffer = &buffers[prepare_index];
-	uint16_t pixels = remaining_pixels > ST7789_BUFFER_PIXELS ?
-						ST7789_BUFFER_PIXELS : (uint16_t)remaining_pixels;
+	uint16_t pixels = ST7789_BUFFER_PIXELS;
+	if (remaining_pixels <= ST7789_BUFFER_PIXELS) {
+		pixels = (uint16_t)remaining_pixels;
+	}
 	buffer->state = FILLING;
 	unlock(mask);
 

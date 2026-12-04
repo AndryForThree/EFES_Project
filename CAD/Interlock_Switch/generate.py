@@ -1,6 +1,7 @@
 """Generate the EFES interlock rocker enclosure with FreeCAD Python."""
 
 import argparse
+import runpy
 import os
 import sys
 from math import cos, pi, sin, sqrt
@@ -15,6 +16,7 @@ import Part
 
 
 HERE = Path(__file__).resolve().parent
+CARTELLA_PRODUZIONE = HERE.parent / 'Produzione'
 SWITCH_STEP = HERE.parents[1] / "PCB/CustomLibs/3D/SWITCH_RA1113112R.stp"
 V = App.Vector
 
@@ -287,11 +289,17 @@ def export(base, lid, switch, hardware, directory):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=HERE)
+    parser.add_argument('--cartella-produzione', type=Path, default=CARTELLA_PRODUZIONE)
     args = parser.parse_args(argv)
     base, lid, switch, cable_spans = build()
     hardware = mounting_hardware()
     verify(base, lid, switch, cable_spans, hardware)
     export(base, lid, switch, hardware, args.output)
+    produzione = runpy.run_path(str(HERE.parent / 'produzione.py'))
+    locale = args.output / 'produzione'
+    produzione['pubblica'](args.cartella_produzione, 'Interlock', [
+        (nome, 1, 'Stampa 3D', 'Verifica montaggio sul telaio', locale / (nome + '.step'), locale / (nome + '.stl'))
+        for nome in ('base', 'coperchio')])
 
 
 if __name__ == "__main__":

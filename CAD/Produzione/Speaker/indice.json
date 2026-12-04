@@ -1,0 +1,47 @@
+[
+  {
+    "Modulo": "Speaker",
+    "Pezzo": "Culla_Rialzata",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Speaker/Culla_Rialzata.step",
+    "STL": "Speaker/Culla_Rialzata.stl"
+  },
+  {
+    "Modulo": "Speaker",
+    "Pezzo": "Cornice_Ritenuta",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Speaker/Cornice_Ritenuta.step",
+    "STL": "Speaker/Cornice_Ritenuta.stl"
+  },
+  {
+    "Modulo": "Speaker",
+    "Pezzo": "Distanziale_ABS",
+    "Quantita": 4,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Speaker/Distanziale_ABS.step",
+    "STL": "Speaker/Distanziale_ABS.stl"
+  },
+  {
+    "Modulo": "Speaker",
+    "Pezzo": "Guarnizione_Inferiore",
+    "Quantita": 1,
+    "Lavorazione": "Taglio guarnizione",
+    "Stato": "Spessore in opera nel CAD",
+    "STEP": "Speaker/Guarnizione_Inferiore.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Speaker",
+    "Pezzo": "Guarnizione_Superiore",
+    "Quantita": 1,
+    "Lavorazione": "Taglio guarnizione",
+    "Stato": "Spessore in opera nel CAD",
+    "STEP": "Speaker/Guarnizione_Superiore.step",
+    "STL": ""
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Debug_Distanziale_Diretto",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Telaio/Debug_Distanziale_Diretto.step",
+    "STL": "Telaio/Debug_Distanziale_Diretto.stl"
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Debug_Distanziale_Ponte",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Telaio/Debug_Distanziale_Ponte.step",
+    "STL": "Telaio/Debug_Distanziale_Ponte.stl"
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Lastra_ABS",
+    "Quantita": 1,
+    "Lavorazione": "Foratura ABS",
+    "Stato": "Foratura parziale: attacchi al telaio da definire",
+    "STEP": "Telaio/Lastra_ABS.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Braccio_SX",
+    "Quantita": 1,
+    "Lavorazione": "Lavorazione piattina EiTech",
+    "Stato": "Verificare quote e fissaggi reali",
+    "STEP": "Telaio/Braccio_SX.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Braccio_DX",
+    "Quantita": 1,
+    "Lavorazione": "Lavorazione piattina EiTech",
+    "Stato": "Verificare quote e fissaggi reali",
+    "STEP": "Telaio/Braccio_DX.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Tirante",
+    "Quantita": 1,
+    "Lavorazione": "Lavorazione piattina EiTech",
+    "Stato": "Verificare quote e fissaggi reali",
+    "STEP": "Telaio/Tirante.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Biella_motore",
+    "Quantita": 1,
+    "Lavorazione": "Lavorazione piattina EiTech",
+    "Stato": "Verificare quote e fissaggi reali",
+    "STEP": "Telaio/Biella_motore.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Telaio",
+    "Pezzo": "Piattina_diametrale_mozzo",
+    "Quantita": 1,
+    "Lavorazione": "Lavorazione piattina EiTech",
+    "Stato": "Verificare quote e fissaggi reali",
+    "STEP": "Telaio/Piattina_diametrale_mozzo.step",
+    "STL": ""
+  }
+]

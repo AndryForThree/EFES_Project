@@ -1,0 +1,20 @@
+[
+  {
+    "Modulo": "Interlock",
+    "Pezzo": "base",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio sul telaio",
+    "STEP": "Interlock/base.step",
+    "STL": "Interlock/base.stl"
+  },
+  {
+    "Modulo": "Interlock",
+    "Pezzo": "coperchio",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio sul telaio",
+    "STEP": "Interlock/coperchio.step",
+    "STL": "Interlock/coperchio.stl"
+  }
+]

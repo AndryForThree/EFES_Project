@@ -837,7 +837,7 @@
       "netlist": "",
       "plot": "Output/",
       "specctra_dsn": "",
-      "step": "3D/PCB_HumanSide.step",
+      "step": "3D/PCB_HumanSide_Simple.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

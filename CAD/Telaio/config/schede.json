@@ -1,0 +1,90 @@
+{
+  "_nota": "Percorsi relativi alla cartella della macro. Attiva una scheda dopo avere scelto i fissaggi. Rotazione antioraria vista dall'alto, in gradi; altezza dal lato superiore del pezzo alla faccia inferiore del PCB. Origine STEP espressa nelle coordinate KiCad usate all'esportazione: non cambiarla senza riesportare il modello. Vista lavoro: step_lavoro; vista render: step. Le due viste devono avere la stessa origine. posa_libera e una disposizione provvisoria, senza fissaggi al telaio. In posa_libera rotazione e [Rx,Ry,Rz] in gradi; quota_inferiore indica la quota del foro di riferimento (piano inferiore PCB prima della rotazione). Le coordinate griglia libere ammettono frazioni per regolazioni fini.",
+  "dettaglio_schede": "completo",
+  "libreria": {
+    "RoadSide": {
+      "pcb": "../../PCB/PCB_RoadSide/PCB_RoadSide.kicad_pcb",
+      "step": "../../PCB/PCB_RoadSide/3D/PCB_RoadSide.step",
+      "origine_step_kicad": [
+        0,
+        0
+      ],
+      "step_lavoro": "../../PCB/PCB_RoadSide/3D/PCB_RoadSide_Simple.step"
+    },
+    "HumanSide": {
+      "pcb": "../../PCB/PCB_HumanSide/PCB_HumanSide.kicad_pcb",
+      "step": "../../PCB/PCB_HumanSide/3D/PCB_HumanSide.step",
+      "origine_step_kicad": [
+        70,
+        35
+      ],
+      "step_lavoro": "../../PCB/PCB_HumanSide/3D/PCB_HumanSide_Simple.step"
+    },
+    "Sensor": {
+      "pcb": "../../PCB/PCB_Sensor/PCB_Sensor.kicad_pcb",
+      "step": "../../PCB/PCB_Sensor/3D/PCB_Sensor.step",
+      "step_lavoro": "../../PCB/PCB_Sensor/3D/PCB_Sensor_Simple.step",
+      "origine_step_kicad": [
+        0,
+        0
+      ]
+    }
+  },
+  "schede": [
+    {
+      "nome": "RoadSide",
+      "tipo": "RoadSide",
+      "attiva": true,
+      "posa_libera": {
+        "foro_pcb": "H3",
+        "griglia": [
+          14.0,
+          18.0
+        ],
+        "quota_inferiore": 36.0,
+        "rotazione": [
+          0.0,
+          0.0,
+          360.0
+        ]
+      }
+    },
+    {
+      "nome": "HumanSide",
+      "tipo": "HumanSide",
+      "attiva": true,
+      "posa_libera": {
+        "foro_pcb": "H3",
+        "griglia": [
+          -5.0,
+          30.0
+        ],
+        "quota_inferiore": 40.0,
+        "rotazione": [
+          0.0,
+          0.0,
+          360.0
+        ]
+      }
+    },
+    {
+      "nome": "Sensor",
+      "tipo": "Sensor",
+      "attiva": true,
+      "posa_libera": {
+        "foro_pcb": "H1",
+        "griglia": [
+          8.0,
+          21.0
+        ],
+        "quota_inferiore": 40.0,
+        "rotazione": [
+          0.0,
+          0.0,
+          360.0
+        ]
+      }
+    }
+  ],
+  "vista_schede": "lavoro"
+}

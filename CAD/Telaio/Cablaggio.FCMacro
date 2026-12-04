@@ -1,0 +1,13 @@
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+from PySide import QtWidgets
+import FreeCADGui as Gui
+
+doc=App.listDocuments().get('Meccanismo_Sterzo')
+if doc is None: raise ValueError('Eseguire prima Telaio.FCMacro.')
+p=Gui.getMainWindow().findChild(QtWidgets.QDockWidget,'EFES_Sterzo_Movimento')
+if p is not None:p.close()
+spec=importlib.util.spec_from_file_location('cablaggio_cad',Path(__file__).resolve().parent/'lib/cablaggio_cad.py')
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+m.genera(doc)

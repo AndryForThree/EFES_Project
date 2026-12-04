@@ -20,12 +20,20 @@
     const tol = Math.max(p.pivot_spacing, t, r, p.left.arm_length)*1e-10;
     if (!Number.isFinite(theta) || Math.min(r, t, p.left.arm_length, p.pivot_spacing) <= tol)
       return {status: 'degenerate'};
-    if (h <= tol) return {status: Math.abs(r-t) <= tol ? 'coincident' : 'concentric'};
+    if (h <= tol) {
+		if (Math.abs(r-t) <= tol) {
+			return {status: 'coincident'};
+		}
+		return {status: 'concentric'};
+	}
     const margin = Math.min(r+t-h, h-Math.abs(r-t));
     if (margin < -tol) return {status: 'impossible'};
     const tangent = Math.abs(margin) <= tol;
     const a = (h*h+(r-t)*(r+t))/(2*h), e = mul(delta, 1/h);
-    const q = tangent ? 0 : Math.sqrt(Math.max(0, (r+t+h)*(r+t-h)*(h+r-t)*(h-r+t)/(4*h*h)));
+    let q = 0;
+	if (!tangent) {
+		q = Math.sqrt(Math.max(0, (r+t+h)*(r+t-h)*(h+r-t)*(h-r+t)/(4*h*h)));
+	}
     const br = add(add(ar, mul(e, a)), mul(perp(e), p.branch*q));
     const tr = reference + wrap(Math.atan2(br[1]-ar[1], br[0]-ar[0])-p.right.arm_angle-reference);
     const rod = sub(br, bl), vl = perp(sub(bl, al)), vr = perp(sub(br, ar));
@@ -33,13 +41,21 @@
     const inputSine = Math.abs(numerator)/(t*p.left.arm_length), outputSine = Math.abs(denominator)/(t*r);
     const nearInput = inputSine <= Math.max(0.05, 1e-9);
     const nearOutput = tangent || outputSine <= Math.max(0.05, 1e-9);
-    return {status: tangent ? 'tangent' : 'valid', theta_left: theta, theta_right: tr,
+    let status = 'valid';
+	let ratio = null;
+	if (tangent) {
+		status = 'tangent';
+	}
+	if (!nearOutput) {
+		ratio = numerator / denominator;
+	}
+	return {status, theta_left: theta, theta_right: tr,
       a_left: al, a_right: ar, b_left: bl, b_right: br,
       c_left: add(al, rotate([p.left.axle_x, p.left.axle_y], theta)),
       c_right: add(ar, rotate([p.right.axle_x, p.right.axle_y], tr)),
       heading_left: theta+p.left.heading_offset, heading_right: tr+p.right.heading_offset,
       point: add(bl, mul(rod, p.actuation_fraction)), closure_error: Math.abs(norm(rod)-t),
-      ratio: nearOutput ? null : numerator/denominator, nearInput, nearOutput, radial_margin: margin};
+      ratio, nearInput, nearOutput, radial_margin: margin};
   }
   function crossesBoundary(from, to, boundaries) {
     if (Math.abs(from-to) <= 1e-12) return false;
@@ -64,7 +80,11 @@
       || (requested >= limits.upper && limits.upperGeometric);
     // A fixed angle reference makes the displayed solution independent of history.
     const result = solve(p, angle, 0);
-    return {angle, limited, pose: result.b_right ? result : null, status: result.status};
+    let pose = null;
+	if (result.b_right) {
+		pose = result;
+	}
+	return {angle, limited, pose, status: result.status};
   }
   function resolveSteering(p, requested, limit, geometric) {
     const angle = Math.max(-limit, Math.min(limit, requested));
@@ -76,8 +96,11 @@
       return {angle,limited:true,pose:null,status:'impossible'};
     const delta=Math.asin(Math.max(-1,Math.min(1,sine)))-(p.left.arm_angle-Math.PI/2);
     const result=solve(p,angle+delta,angle-delta);
-    return {angle,limited:geometric && Math.abs(requested)>=limit-1e-12,
-      pose:result.b_right ? result : null,status:result.status};
+    let pose = null;
+	if (result.b_right) {
+		pose = result;
+	}
+	return {angle,limited:geometric && Math.abs(requested)>=limit-1e-12,pose,status:result.status};
   }
   function motorAtSteering(p, mean, reference = 0) {
     const pose=resolveSteering(p,mean,Math.PI/2,false).pose;
@@ -89,7 +112,12 @@
     const margin=Math.min(r+t-h,h-Math.abs(r-t));
     if(margin < -tol)return null;
     const a=(h*h+(r-t)*(r+t))/(2*h),e=mul(delta,1/h);
-    const q=Math.abs(margin)<=tol?0:Math.sqrt(Math.max(0,(r+t+h)*(r+t-h)*(h+r-t)*(h-r+t)/(4*h*h)));
+	let q;
+	if (Math.abs(margin) <= tol) {
+		q = 0;
+	} else {
+		q = Math.sqrt(Math.max(0,(r+t+h)*(r+t-h)*(h+r-t)*(h-r+t)/(4*h*h)));
+	}
     const pin=add(add(center,mul(e,a)),mul(perp(e),motor.assembly*q));
     const phi=reference+wrap(Math.atan2(pin[1]-center[1],pin[0]-center[0])-reference);
     const d=p.pivot_spacing,length=p.left.arm_length,beta=p.left.arm_angle-Math.PI/2;
@@ -99,12 +127,22 @@
       const disc=p.tie_length**2-d*d*Math.sin(mean)**2;
       if(disc>Math.max(d,p.tie_length,length)**2*1e-10){
         const root=Math.sqrt(disc),u=-d*Math.cos(mean)+root,c=Math.sqrt(Math.max(0,1-(u/(2*length))**2));
-        deltaPrime=c>1e-10?(d*Math.sin(mean)-d*d*Math.sin(mean)*Math.cos(mean)/root)/(2*length*c):NaN;
+        if (c > 1e-10) {
+			deltaPrime = (d*Math.sin(mean)-d*d*Math.sin(mean)*Math.cos(mean)/root)/(2*length*c);
+		} else {
+			deltaPrime = NaN;
+		}
       }else deltaPrime=NaN;
     }
     if(Number.isFinite(deltaPrime))velocity=add(mul(perp(sub(pose.b_left,pose.a_left)),(1-p.actuation_fraction)*(1+deltaPrime)),mul(perp(sub(pose.b_right,pose.a_right)),p.actuation_fraction*(1-deltaPrime)));
-    const rod=sub(pose.point,pin),numerator=dot(rod,perp(sub(pin,center))),denominator=velocity?dot(rod,velocity):NaN;
-    const sensitivity=Number.isFinite(denominator)&&Math.abs(denominator)/(t*Math.max(p.left.arm_length,p.right.arm_length))>1e-8?numerator/denominator:null;
+    const rod = sub(pose.point,pin), numerator = dot(rod,perp(sub(pin,center)));
+	let sensitivity = null;
+	if (velocity) {
+		const denominator = dot(rod,velocity);
+		if (Number.isFinite(denominator) && Math.abs(denominator)/(t*Math.max(p.left.arm_length,p.right.arm_length)) > 1e-8) {
+			sensitivity = numerator / denominator;
+		}
+	}
     return {pose,steering:mean,phi,pin,sensitivity,margin,closure_error:Math.abs(norm(rod)-t)};
   }
   function resolveMotor(p, requested, range) {
@@ -125,7 +163,11 @@
       }
       actuator=motorAtSteering(p,(lo+hi)/2,range.neutral_phi);
     }
-    return {pose:actuator?.pose??null,actuator,angle,limited:requested<=minPhi+1e-12||requested>=maxPhi-1e-12,status:actuator?'valid':'motor_invalid'};
+    let status = 'motor_invalid';
+	if (actuator) {
+		status = 'valid';
+	}
+	return {pose:actuator?.pose??null,actuator,angle,limited:requested<=minPhi+1e-12||requested>=maxPhi-1e-12,status};
   }
   const api = {solve, crossesBoundary, motionLimits, resolveMotion, resolveSteering, motorAtSteering, resolveMotor, add, sub, mul, norm, rotate, wrap};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

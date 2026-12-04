@@ -1,0 +1,38 @@
+\chapter{System Overview}
+\label{chap:system-overview}
+
+The demonstrator is organised as a distributed embedded system with two mechanically decoupled sides. The \textit{Human Side} interprets the driver's input and manages the dashboard, with a separate Sensor PCB to measure the steering wheel angle. The \textit{Road Side} controls the actuator.
+
+The two control nodes are designed to exchange steering requests and feedback over CAN, a common automotive choice for communication between physically separated controllers. This division lets the Human Side determine the requested steering position while the Road Side uses its own position measurement to control how the mechanism reaches it.
+
+\section{Human Side}
+
+One of the main architectural choices on the Human Side is the use of an FPGA between the steering angle sensor and the main microcontroller, as shown in the original block diagram in Figure~\ref{fig:human-side-architecture}. The Sensor PCB handles the acquisition of the analogue sine and cosine signals, and the FPGA is intended to process the digitised measurements and make the steering angle and diagnostic information available through a register-based SPI interface. From the microcontroller's point of view, the complete sensing subsystem can then be treated as a digital smart sensor, with the measurement processing kept close to the acquisition hardware.
+
+The steering angle sensor uses two sensing elements in the same package, with a separate analogue acquisition path for each channel. This gives the FPGA two measurements to compare for plausibility, so a disagreement can indicate a fault in one of the sensing or acquisition paths. The two paths share the FPGA and the main microcontroller, so the redundancy applies to the sensing chain.
+
+The Human Side microcontroller handles the higher-level steering logic, exchanges data with the Road Side and manages the dashboard. The dashboard combines buttons, a display, LED indicators and an audio output, with the microcontroller's DAC providing the analogue signal for the speaker amplifier. A separate SPI flash device makes persistent data storage an explicit part of the design, with space intended for settings, calibration and diagnostics.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.93\linewidth]{../IntroReport/figures/Human Side Block Diagram.jpg}
+    \caption{Human Side architecture from the project proposal.}
+    \label{fig:human-side-architecture}
+\end{figure}
+
+\section{Road Side}
+
+The Road Side is designed as a closed-loop servo system made up of a brushed DC motor, an H-bridge and a position sensor coupled to the steering mechanism, as shown in Figure~\ref{fig:road-side-architecture}. The local microcontroller compares the target received over CAN with the measured position and uses the difference to command the motor through the H-bridge. A hardware interlock is designed to disable the motor drive independently of the firmware when the interlock loop opens.
+
+Vehicle speed would normally be provided by another system on the vehicle network. The demonstrator uses a potentiometer connected to the Road Side to represent that input, so it can be sent to the Human Side as vehicle-state information and used to explore how the steering request can depend on speed.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.59\linewidth]{../IntroReport/figures/Road Side Block Diagram.jpg}
+    \caption{Road Side architecture from the project proposal.}
+    \label{fig:road-side-architecture}
+\end{figure}
+
+\section{Power Distribution}
+
+The Human Side and Road Side boards are designed for a 12~V input and generate the supply rails required by their local circuits. The Sensor PCB is supplied from the Human Side and uses local linear regulation for its analogue circuitry, since noise on that supply can affect the steering measurements. The Electronic Design chapter explains how these circuits and the other blocks are dimensioned.

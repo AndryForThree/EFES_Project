@@ -1,0 +1,64 @@
+{
+  "attivo": true,
+  "diametro_calza": 6.0,
+  "raggio_curve": 12.0,
+  "punti_xy_simulatore": [
+    [
+      30.0,
+      315.0
+    ],
+    [
+      60.0,
+      315.0
+    ],
+    [
+      60.0,
+      190.0
+    ],
+    [
+      155.0,
+      190.0
+    ]
+  ],
+  "fermacavi_xy_simulatore": [
+    [
+      60.0,
+      290.0
+    ],
+    [
+      60.0,
+      250.0
+    ],
+    [
+      60.0,
+      215.0
+    ],
+    [
+      105.0,
+      190.0
+    ],
+    [
+      140.0,
+      190.0
+    ]
+  ],
+  "scheda_origine": "HumanSide",
+  "ramo_motore_relay": {
+    "attivo": true,
+    "punti_dopo_innesto_xy_simulatore": [
+      [
+        228,
+        190
+      ],
+      [
+        228,
+        119
+      ],
+      [
+        120,
+        119
+      ]
+    ],
+    "raggio_curve": 12
+  }
+}

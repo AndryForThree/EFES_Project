@@ -1,0 +1,20 @@
+[
+  {
+    "Modulo": "Supporto_Motore_Esempio",
+    "Pezzo": "Base_Motore",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Variante di studio",
+    "STEP": "Supporto_Motore_Esempio/Base_Motore.step",
+    "STL": "Supporto_Motore_Esempio/Base_Motore.stl"
+  },
+  {
+    "Modulo": "Supporto_Motore_Esempio",
+    "Pezzo": "Slitta_Motore",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Variante di studio",
+    "STEP": "Supporto_Motore_Esempio/Slitta_Motore.step",
+    "STL": "Supporto_Motore_Esempio/Slitta_Motore.stl"
+  }
+]

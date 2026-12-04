@@ -91,9 +91,14 @@ static void PrepareRender(void)
 
 static ST7789_Result WriteAngle(uint16_t x, int angle, uint16_t color)
 {
-	int magnitude = angle < 0 ? -angle : angle;
+	int magnitude = angle;
+	char sign = '+';
+	if (angle < 0) {
+		magnitude = -angle;
+		sign = '-';
+	}
 	snprintf(response.number, sizeof(response.number), "%c%d.%d",
-				angle < 0 ? '-' : '+', magnitude / 10, magnitude % 10);
+				sign, magnitude / 10, magnitude % 10);
 	return ST7789_WriteNumberField(x, 47, 132, response.number,
 									STEERING_FONT_VALUE, color, UI_CARD_BACKGROUND);
 }
@@ -150,9 +155,21 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 	}
 	bool status_changed = first || response.status != response.drawn_status;
 	bool fault = response.status == FEEDBACK_FAULT;
-	uint16_t status_color = fault ? STEERING_FAULT_COLOR :
-		(response.status == FEEDBACK_STALE ? STEERING_STALE_COLOR : STEERING_LIVE_COLOR);
-	uint16_t actual_color = response.status == FEEDBACK_LIVE ? STEERING_ACTUAL_COLOR : status_color;
+	uint16_t status_color = STEERING_LIVE_COLOR;
+	uint16_t actual_color = STEERING_ACTUAL_COLOR;
+	const char *status_text = "LIVE";
+	const char *unit = "\xB0";
+	if (fault) {
+		status_color = STEERING_FAULT_COLOR;
+		status_text = "FAULT";
+		unit = "";
+	} else if (response.status == FEEDBACK_STALE) {
+		status_color = STEERING_STALE_COLOR;
+		status_text = "STALE";
+	}
+	if (response.status != FEEDBACK_LIVE) {
+		actual_color = status_color;
+	}
 
 	switch (response.step) {
 		case RESPONSE_PANELS:
@@ -190,7 +207,7 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 			break;
 		case RESPONSE_ACTUAL_UNIT:
 			if (status_changed) {
-				result = ST7789_WriteTextField(301, 47, 10, fault ? "" : "\xB0", STEERING_FONT_LABEL,
+				result = ST7789_WriteTextField(301, 47, 10, unit, STEERING_FONT_LABEL,
 							ST7789_TEXT_LEFT, actual_color, UI_CARD_BACKGROUND);
 			}
 			break;
@@ -202,7 +219,7 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 		case RESPONSE_STATUS_TEXT:
 			if (status_changed) {
 				result = ST7789_WriteTextField(266, 90, 41,
-							fault ? "FAULT" : (response.status == FEEDBACK_STALE ? "STALE" : "LIVE"),
+							status_text,
 							STEERING_FONT_STATUS, ST7789_TEXT_RIGHT, status_color, UI_CARD_BACKGROUND);
 			}
 			break;

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Prima proposta supporto CMS-30204-18X, montaggio su griglia 10 mm.
-Due pezzi stampabili: Culla_Rialzata e Cornice_Ritenuta.
+Culla e cornice stampate, con quattro distanziali per la posa sul telaio.
 Speaker e due guarnizioni sono riferimenti di montaggio, NON pezzi da stampare.
-Z=0 sul piano della lastra ABS; griglia acustica rivolta verso +Z.
+Z=0 sul piano di appoggio della culla; griglia acustica rivolta verso +Z.
 Dal datasheet: corpo 30x20, totale 4, telaio 2.5, magnete diametro 12.7 mm.
 Il bordo disponibile per trattenere il telaio non e' quotato: da verificare
 sul campione. Appoggi morbidi sopra/sotto indipendenti, quote indicate DOPO compressione.
@@ -20,12 +20,14 @@ import ImportGui
 
 # --- Fissaggio alla lastra: centri su una griglia da 10 mm ---
 passo_griglia = 10.0
-interasse_fissaggi = 40.0       # Quadrato 40x40; multiplo del passo.
+interasse_fissaggi_x = 20.0     # Gambe parallele all asse lungo della sede.
+interasse_fissaggi_y = 40.0     # Impronta stretta e allungata, griglia 10 mm.
 foro_m3 = 3.4
 sede_rondella = 8.0            # Sedi sempre cilindriche, anche lato dado.
 
 # --- Base, raccordi e ferramenta ---
 spessore_lastra_abs = 3.0       # Ipotesi di montaggio; impostare lo spessore reale.
+distacco_culla_abs = 11.2      # Mantiene la culla sopra la calza nel telaio EFES.
 raggio_raccordi_base = 1.0
 mostra_ferramenta = True
 mostra_lastra_abs = True        # Porzione illustrativa, non da stampare.
@@ -47,10 +49,11 @@ telaio_spessore = 2.5
 magnete_diametro = 12.7
 
 V = App.Vector
-doc = App.newDocument('Supporto_Speaker_CMS30204')
+doc = (DOCUMENTO_DESTINAZIONE if 'DOCUMENTO_DESTINAZIONE' in globals()
+       else App.newDocument('Supporto_Speaker_CMS30204'))
 pezzi = []
-assert abs(interasse_fissaggi/passo_griglia-round(interasse_fissaggi/passo_griglia)) < 1e-6
-assert interasse_fissaggi >= 40 and luce_sotto_speaker >= 6
+assert all(abs(i/passo_griglia-round(i/passo_griglia)) < 1e-6 for i in (interasse_fissaggi_x, interasse_fissaggi_y))
+assert interasse_fissaggi_x >= 20 and interasse_fissaggi_y >= 40 and luce_sotto_speaker >= 6
 assert 0.2 <= gioco_per_lato <= 1.0
 assert spessore_lastra_abs > 0 and 0 < raggio_raccordi_base <= 1.2
 assert 0.5 <= spugna_sotto_in_opera <= 2.5, 'Spugna sotto: intervallo previsto 0.5..2.5 mm in opera.'
@@ -120,8 +123,9 @@ gioco_chiusura_cornice = z_cornice_mobile-z_cornice
 larghezza_esterna = speaker_larghezza+6.0
 lunghezza_esterna = speaker_lunghezza+6.0
 # Bordino della cornice: 1.5 mm di parete, gioco speaker 0.5 mm per lato.
-# Lunghezza 3.5 = spugna superiore massima 2.5 + 1 mm di guida sul corpo.
-guida_profondita = 3.5
+# A 2.5 mm di spugna compressa restano 0.7 mm di guida sul corpo.
+guida_profondita = 3.2
+guida_raggio_invito = 0.15
 guida_larghezza_interna = speaker_larghezza+2*gioco_per_lato
 guida_lunghezza_interna = speaker_lunghezza+2*gioco_per_lato
 guida_larghezza_esterna = guida_larghezza_interna+3.0
@@ -129,13 +133,14 @@ guida_lunghezza_esterna = guida_lunghezza_interna+3.0
 # Tasca di scorrimento nella culla: 0.5 mm per lato rispetto al bordino.
 guida_tasca_esterna_x = guida_larghezza_esterna+1.0
 guida_tasca_esterna_y = guida_lunghezza_esterna+1.0
-z_fondo_tasca_guida = z_appoggio-0.3
+z_fondo_tasca_guida = z_appoggio
+z_inizio_rinforzo_tasca = z_appoggio-0.3
+spessore_sede_rondella_cornice = 1.25
 
 # Presa nominale di 1 mm sul bordo del telaio; area centrale aperta.
 apertura_x = speaker_larghezza-2.0
 apertura_y = speaker_lunghezza-2.0
-mezzo_interasse = interasse_fissaggi/2
-centri_base = [(sx*mezzo_interasse, sy*mezzo_interasse) for sx in (-1, 1) for sy in (-1, 1)]
+centri_base = [(sx*interasse_fissaggi_x/2, sy*interasse_fissaggi_y/2) for sx in (-1, 1) for sy in (-1, 1)]
 centri_cornice = [(-16., 0.), (16., 0.)]
 # Passaggio fili verso +Y: accesso a piazzole o cavetti della variante L200.
 passaggio_fili = Part.makeBox(5., 12., 20., V(-2.5, 12., z_fondo-1.))
@@ -166,7 +171,7 @@ culla = culla.cut(capsula(speaker_larghezza+2*gioco_per_lato,
 culla = culla.cut(passaggio_fili)
 
 # Base continua a quattro attacchi: bracci larghi 8 mm, piedi maggiorati
-# sotto i montanti. Quote della sede speaker e griglia 40x40 conservate.
+# sotto i montanti. Gambe parallele a Y; montanti e sede speaker invariati.
 base = None
 for x, y in centri_base:
     px, py = math.copysign(10., x), math.copysign(10., y)
@@ -195,22 +200,22 @@ for x, y in centri_base:
     culla = culla.cut(Part.makeCylinder(foro_m3/2, 4., V(x, y, -0.1)))
     culla = culla.cut(Part.makeCylinder(sede_rondella/2, 1.3, V(x, y, 2.3)))
 
-# Orecchie per due viti M3 della cornice. Sedi inferiori aperte/accessibili.
+# Orecchie per due viti M3 della cornice. Le rondelle appoggiano sul fondo
+# piano: una lamatura qui assottiglierebbe l'incrocio con la tasca della guida.
 for x, y in centri_cornice:
     culla = culla.fuse(Part.makeCylinder(6., z_cornice-z_fondo, V(x, y, z_fondo)))
     culla = culla.cut(Part.makeCylinder(foro_m3/2, 20., V(x, y, z_fondo-0.1)))
-    culla = culla.cut(Part.makeCylinder(sede_rondella/2, 1.0, V(x, y, z_fondo-0.1)))
 # Rinforzo esterno solo attorno alla tasca: conserva 1.5 mm di parete
 # senza cambiare i raccordi esistenti tra culla e montanti.
 rinforzo_tasca = capsula(larghezza_esterna+2.0, lunghezza_esterna+2.0,
-                         z_fondo_tasca_guida, z_cornice-z_fondo_tasca_guida)
+                         z_inizio_rinforzo_tasca, z_cornice-z_inizio_rinforzo_tasca)
 rinforzo_tasca = rinforzo_tasca.cut(capsula(larghezza_esterna-0.4, lunghezza_esterna-0.4,
-    z_fondo_tasca_guida-0.1, z_cornice-z_fondo_tasca_guida+0.2))
+    z_inizio_rinforzo_tasca-0.1, z_cornice-z_inizio_rinforzo_tasca+0.2))
 rinforzo_tasca = rinforzo_tasca.cut(passaggio_fili)
 culla = culla.fuse(rinforzo_tasca).removeSplitter()
 
 # Tasca anulare, dopo le orecchie: non lascia materiale in conflitto con la guida.
-# Il fondo residuo resta 0.9 mm; l'appoggio sotto lo speaker rimane continuo.
+# Il fondo è spesso 1.2 mm e termina a filo dell'appoggio dello speaker.
 tasca_guida = capsula(guida_tasca_esterna_x, guida_tasca_esterna_y, z_fondo_tasca_guida, 20.)
 tasca_guida = tasca_guida.cut(capsula(speaker_larghezza, speaker_lunghezza,
                                      z_fondo_tasca_guida-0.1, 20.2))
@@ -219,7 +224,7 @@ obj_culla = aggiungi('Culla_Rialzata', culla, (0.23, 0.42, 0.60), 'DA STAMPARE -
 obj_culla.addProperty('App::PropertyStringList', 'RaccordiEseguiti', 'Montaggio')
 obj_culla.RaccordiEseguiti = raccordi_eseguiti
 obj_culla.addProperty('App::PropertyStringList', 'NoteMontaggio', 'Montaggio')
-obj_culla.NoteMontaggio = ['4 fissaggi M3 su quadrato %.0fx%.0f mm' % (interasse_fissaggi, interasse_fissaggi),
+obj_culla.NoteMontaggio = ['4 fissaggi M3 su rettangolo %.0fx%.0f mm' % (interasse_fissaggi_x, interasse_fissaggi_y),
     'Fori M3 %.1f mm; sedi rondella cilindriche diametro %.1f mm' % (foro_m3, sede_rondella),
     'Cornice: 2 M3x16 dal basso, rondelle e dadi DIN985 superiori; stessa ferramenta per tutto l intervallo',
     'Viti lastra: scelta automatica secondo spessore ABS %.1f mm, rondelle e dadi DIN985' % spessore_lastra_abs,
@@ -238,7 +243,8 @@ cornice = cornice.cut(capsula(apertura_x, apertura_y, z_cornice_mobile-0.1, 3.))
 cornice = cornice.cut(passaggio_fili)
 for x, y in centri_cornice:
     cornice = cornice.cut(Part.makeCylinder(foro_m3/2, 3., V(x, y, z_cornice_mobile-0.1)))
-    cornice = cornice.cut(Part.makeCylinder(sede_rondella/2, 1.1, V(x, y, z_cornice_mobile+1.5)))
+    cornice = cornice.cut(Part.makeCylinder(sede_rondella/2, 1.4,
+        V(x, y, z_cornice_mobile+spessore_sede_rondella_cornice)))
 # Guida che abbraccia il telaio esterno, lasciando libera la griglia.
 z_bordo_guida = z_cornice_mobile-guida_profondita
 bordino = capsula(guida_larghezza_esterna, guida_lunghezza_esterna, z_bordo_guida, guida_profondita+0.1)
@@ -249,7 +255,7 @@ bordino = bordino.cut(Part.makeBox(7., 12., guida_profondita+0.4,
                                  V(-3.5, 12., z_bordo_guida-0.1)))
 bordi = [e for e in bordino.Edges if e.BoundBox.ZLength < 1e-6
          and abs(e.CenterOfMass.z-z_bordo_guida) < 1e-6]
-bordino = raccorda(bordino, bordi, 0.2, 'Invito bordo guida superiore')
+bordino = raccorda(bordino, bordi, guida_raggio_invito, 'Invito bordo guida superiore')
 cornice = cornice.fuse(bordino).removeSplitter()
 obj_cornice = aggiungi('Cornice_Ritenuta', cornice, (0.92, 0.57, 0.15), 'DA STAMPARE - Cornice flottante')
 obj_cornice.addProperty('App::PropertyLength', 'GuidaSottoCornice', 'Montaggio')
@@ -312,14 +318,29 @@ def ferramenta_m3(lunghezza, pacco):
     return [('Vite', vite), ('Rondella_Testa', rondella), ('Rondella_Dado', rondella_dado), ('Dado', dado)]
 
 
+def etichetta_ferramenta(tipo,nome,lunghezza):
+    if tipo=='Vite': return 'VITE M3x%d ISO4762 - %s' % (lunghezza,nome)
+    if tipo=='Dado': return 'DADO M3 DIN985 - '+nome
+    lato='Testa' if tipo=='Rondella_Testa' else 'Dado'
+    return 'RONDELLA M3 ISO7089 diametro 7 - %s - %s' % (lato,nome)
+
+
 # Piccola porzione di lastra per rendere leggibile il montaggio delle quattro viti.
+distanziali = []
+for i, (x, y) in enumerate(centri_base, 1):
+    p = V(x, y, -distacco_culla_abs)
+    forma = Part.makeCylinder(3.5, distacco_culla_abs, p).cut(
+        Part.makeCylinder(foro_m3 / 2, distacco_culla_abs, p))
+    distanziali.append(aggiungi(f'Distanziale_ABS_{i}', forma, (0.25, 0.41, 0.56),
+                              f'DA STAMPARE - Distanziale ABS {i}'))
+
 if mostra_lastra_abs:
-    lato = interasse_fissaggi+16.
-    lastra = Part.makeBox(lato, lato, spessore_lastra_abs,
-                         V(-lato/2, -lato/2, -spessore_lastra_abs))
+    lato_x, lato_y = interasse_fissaggi_x+16., interasse_fissaggi_y+16.
+    lastra = Part.makeBox(lato_x, lato_y, spessore_lastra_abs,
+                         V(-lato_x/2, -lato_y/2, -spessore_lastra_abs-distacco_culla_abs))
     for x, y in centri_base:
         lastra = lastra.cut(Part.makeCylinder(foro_m3/2, spessore_lastra_abs+0.2,
-                                              V(x, y, -spessore_lastra_abs-0.1)))
+                                              V(x, y, -spessore_lastra_abs-distacco_culla_abs-0.1)))
     obj_lastra = aggiungi('Lastra_ABS_Riferimento', lastra, (0.45, 0.46, 0.48),
                           'RIFERIMENTO - Lastra ABS, spessore ipotizzato %.1f mm' % spessore_lastra_abs)
     obj_lastra.ViewObject.Transparency = 85
@@ -331,9 +352,10 @@ if mostra_ferramenta:
     gruppo.Standard = 'M3x0.5 ISO4762; dadi DIN985 AF5.5 H4; rondelle ISO7089 diametro 7, foro 3.2, spessore 0.5 mm'
     gruppo.addProperty('App::PropertyString', 'Criterio', 'Ferramenta')
     gruppo.Criterio = 'Due rondelle 0.5 mm, dado alto 4 mm, almeno 1 mm (due filetti) oltre dado. Filetti rappresentati lisci.'
-    fissaggi = [('Base_%d' % (i+1), x, y, 2.3, -spessore_lastra_abs, -1)
+    fissaggi = [('Base_%d' % (i+1), x, y, 2.3, -spessore_lastra_abs-distacco_culla_abs, -1)
                 for i, (x, y) in enumerate(centri_base)]
-    fissaggi += [('Cornice_%d' % (i+1), x, y, z_fondo+0.9, z_cornice_mobile+1.5, 1)
+    fissaggi += [('Cornice_%d' % (i+1), x, y, z_fondo,
+                  z_cornice_mobile+spessore_sede_rondella_cornice, 1)
                   for i, (x, y) in enumerate(centri_cornice)]
     distinta, verifiche = {}, []
     ferramenta_oggetti = []
@@ -355,9 +377,7 @@ if mostra_ferramenta:
         posa = App.Placement(V(x, y, z_testa), App.Rotation(V(0, 0, 1), V(0, 0, verso)))
         for tipo, forma in ferramenta_m3(lunghezza, pacco):
             forma.Placement = posa.multiply(forma.Placement)
-            label = ('VITE M3x%d ISO4762' % lunghezza if tipo=='Vite' else
-                     'DADO M3 DIN985' if tipo=='Dado' else 'RONDELLA M3 ISO7089 diametro 7')
-            obj = aggiungi(tipo+'_'+nome, forma, (0.68, 0.71, 0.74), label+' - '+nome)
+            obj = aggiungi(tipo+'_'+nome, forma, (0.68, 0.71, 0.74), etichetta_ferramenta(tipo,nome,lunghezza))
             obj.addProperty('App::PropertyBool', 'ComponenteCommerciale', 'Ferramenta')
             obj.ComponenteCommerciale = True
             fissaggio.addObject(obj)
@@ -376,15 +396,26 @@ for esito in raccordi_eseguiti:
 # STEP di assieme per visualizzare il montaggio; oggetti separati nel documento.
 doc.recompute()
 file_step = cartella/'Supporto_Speaker_CMS30204.step'
-ImportGui.export(pezzi, str(file_step))
-Gui.activeDocument().activeView().viewAxonometric()
-Gui.activeDocument().activeView().fitAll()
-App.Console.PrintMessage('Supporto speaker: STEP assieme in %s\n' % file_step)
-App.Console.PrintMessage('Da stampare: solo Culla_Rialzata e Cornice_Ritenuta. Speaker e guarnizioni sono riferimenti.\n')
-App.Console.PrintMessage('Fori su griglia %.0f mm: quadrato %.0fx%.0f. Fondo magnete a %.1f mm dalla lastra.\n' %
-    (passo_griglia, interasse_fissaggi, interasse_fissaggi, z_speaker_riferimento))
+if globals().get('ESPORTA_STEP', True):
+    ImportGui.export(pezzi, str(file_step))
+    import runpy
+    produzione_efes = runpy.run_path(str(cartella.parent / 'produzione.py'))
+    CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', produzione_efes['RADICE'])
+    produzione_efes['esporta_parti'](cartella / 'produzione', CARTELLA_PRODUZIONE, 'Speaker',
+        [(obj.Name, obj.Shape, 1) for obj in (obj_culla, obj_cornice)]
+        + [('Distanziale_ABS', distanziali[0].Shape, len(distanziali))],
+        lavorazioni=[(nome, doc.getObject(nome).Shape, 1, 'Taglio guarnizione', 'Spessore in opera nel CAD')
+                      for nome in ('Guarnizione_Inferiore', 'Guarnizione_Superiore')
+                      if doc.getObject(nome) is not None])
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+    App.Console.PrintMessage('Supporto speaker: STEP assieme in %s\n' % file_step)
+App.Console.PrintMessage('Da stampare: Culla_Rialzata, Cornice_Ritenuta e quattro distanziali ABS.\n')
+App.Console.PrintMessage('Fori su griglia %.0f mm: rettangolo %.0fx%.0f. Fondo magnete a %.1f mm dalla lastra.\n' %
+    (passo_griglia, interasse_fissaggi_x, interasse_fissaggi_y, z_speaker_riferimento+distacco_culla_abs))
 App.Console.PrintMessage('Speaker dettagliato L200 caricato: griglia metallica, telaio ABS, membrana, retro, magnete e terminali.\n')
 App.Console.PrintMessage('Cavi mostrati per 25 mm; lunghezza reale 200 mm. Supporto ancora preliminare: appoggi da verificare.\n')
 App.Console.PrintMessage('Cornice flottante: gioco %.1f mm; spugna sotto %.1f e sopra %.1f mm in opera.\n' % (gioco_chiusura_cornice, spugna_sotto_in_opera, spugna_sopra_in_opera))
 App.Console.PrintMessage('Regolazione prevista: 0.5..2.5 mm compressi per ciascun lato, base invariata. Cornice: due M3x16 dal basso, dadi sopra.\n')
-App.Console.PrintMessage('Guida superiore %.1f mm: almeno 1 mm nominale di sovrapposizione sul telaio con spugna superiore 2.5 mm; gioco laterale %.1f mm per lato.\n' % (guida_profondita, gioco_per_lato))
+App.Console.PrintMessage('Guida superiore %.1f mm: almeno %.1f mm nominali di sovrapposizione sul telaio con spugna superiore 2.5 mm; gioco laterale %.1f mm per lato.\n' %
+                         (guida_profondita, guida_profondita-2.5, gioco_per_lato))

@@ -1,0 +1,3 @@
+﻿Modulo,Pezzo,Quantita,Lavorazione,Stato,STEP,STL
+Supporto_Motore_Esempio,Base_Motore,1,Stampa 3D,Variante di studio,Supporto_Motore_Esempio/Base_Motore.step,Supporto_Motore_Esempio/Base_Motore.stl
+Supporto_Motore_Esempio,Slitta_Motore,1,Stampa 3D,Variante di studio,Supporto_Motore_Esempio/Slitta_Motore.step,Supporto_Motore_Esempio/Slitta_Motore.stl

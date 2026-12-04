@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "EFES") (type "KiCad") (uri "${KIPRJMOD}/EFES.kicad_sym") (options "") (descr "EFES system-level connection blocks"))
+  (lib (name "EFES_Cablaggio") (type "KiCad") (uri "${KIPRJMOD}/EFES_Cablaggio.kicad_sym") (options "") (descr "Simboli per il cablaggio EFES"))
+)

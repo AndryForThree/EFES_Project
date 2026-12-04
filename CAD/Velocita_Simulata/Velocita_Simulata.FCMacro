@@ -1,0 +1,5 @@
+from pathlib import Path
+import runpy
+
+file = Path(__file__).resolve().with_name('generate.py')
+runpy.run_path(str(file))['main']([])

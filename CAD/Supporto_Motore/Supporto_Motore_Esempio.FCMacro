@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""Esempio autonomo della basetta: la geometria condivisa e in motore_slitta.py."""
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+
+# Per vedere le due estremita della corsa, usare -5 oppure +5 e rieseguire.
+spostamento_slitta = 0.0
+passaggi_fascette = True
+larghezza_fascetta = 2.5
+spessore_fascetta = 1.0
+corsa_utile = 10.0
+alleggerisci = True
+spessore_tetto_base = 4.0  # Materiale continuo sotto il piano di scorrimento.
+# Giochi TOTALI rispetto al dado M3 nominale: 0.05 mm per faccia dell'esagono.
+gioco_chiave_dado = 0.10
+gioco_altezza_dado = 0.20
+gioco_radiale_culle = 0.10
+sovrapposizione_culla_parete = 0.6  # Giunzione piena, senza il precedente spazio da 3 mm.
+raggio_angoli_piastrine = 2.0
+raggio_bordi = 0.4
+raggio_raccordi_piede = 1.2
+mostra_motore = True
+mostra_ferramenta = True
+mostra_piastra = True
+trasparenza_base = 55
+trasparenza_slitta = 25
+
+
+cartella = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('motore_slitta', cartella/'motore_slitta.py')
+modello = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(modello)
+doc = App.newDocument('Supporto_Motore_Esempio')
+parametri = {
+    'passaggi_fascette': passaggi_fascette,
+    'larghezza_fascetta': larghezza_fascetta,
+    'spessore_fascetta': spessore_fascetta,
+    'spostamento_slitta': spostamento_slitta,
+    'corsa_utile': corsa_utile,
+    'alleggerisci': alleggerisci,
+    'spessore_tetto_base': spessore_tetto_base,
+    'gioco_chiave_dado': gioco_chiave_dado,
+    'gioco_altezza_dado': gioco_altezza_dado,
+    'gioco_radiale_culle': gioco_radiale_culle,
+    'sovrapposizione_culla_parete': sovrapposizione_culla_parete,
+    'raggio_angoli_piastrine': raggio_angoli_piastrine,
+    'raggio_bordi': raggio_bordi,
+    'raggio_raccordi_piede': raggio_raccordi_piede,
+    'mostra_motore': mostra_motore,
+    'mostra_ferramenta': mostra_ferramenta,
+    'mostra_piastra': mostra_piastra,
+    'trasparenza_base': trasparenza_base,
+    'trasparenza_slitta': trasparenza_slitta,
+}
+risultato = modello.genera(doc, parametri)
+ImportGui.export(risultato['oggetti'], str(cartella/'Supporto_Motore_Esempio.step'))
+produzione = cartella/'produzione'
+produzione.mkdir(exist_ok=True)
+ImportGui.export([risultato['base']], str(produzione/'Base_Motore.step'))
+ImportGui.export([risultato['slitta']], str(produzione/'Slitta_Motore.step'))
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+App.Console.PrintMessage('STEP separati nella cartella produzione.\n')
+
+# L'esempio resta disponibile separatamente dal gruppo motore installato.
+import runpy
+produzione_efes = runpy.run_path(str(cartella.parent / 'produzione.py'))
+CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', produzione_efes['RADICE'] / 'Varianti')
+produzione_efes['esporta_parti'](produzione, CARTELLA_PRODUZIONE, 'Supporto_Motore_Esempio',
+    [('Base_Motore', risultato['base'].Shape, 1), ('Slitta_Motore', risultato['slitta'].Shape, 1)],
+    stato='Variante di studio')

@@ -4250,7 +4250,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 154.94) (xy 217.17 154.94)
+			(xy 184.15 154.94) (xy 217.17 154.94)
 		)
 		(stroke
 			(width 0)
@@ -4290,7 +4290,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 152.4) (xy 217.17 152.4)
+			(xy 184.15 152.4) (xy 217.17 152.4)
 		)
 		(stroke
 			(width 0)
@@ -4730,7 +4730,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 162.56) (xy 214.63 162.56)
+			(xy 184.15 162.56) (xy 214.63 162.56)
 		)
 		(stroke
 			(width 0)
@@ -5150,7 +5150,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 165.1) (xy 217.17 165.1)
+			(xy 184.15 165.1) (xy 217.17 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5300,7 +5300,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 157.48) (xy 217.17 157.48)
+			(xy 184.15 157.48) (xy 217.17 157.48)
 		)
 		(stroke
 			(width 0)
@@ -5429,7 +5429,7 @@
 		(uuid "11001806-8a4e-4b22-8754-f036917cbb83")
 	)
 	(label "SENSOR_SPI_CLK"
-		(at 212.09 165.1 180)
+		(at 184.15 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5769,7 +5769,7 @@
 		(uuid "8ae20bec-bb8c-4f44-83f0-cea2ed3375bf")
 	)
 	(label "SENSOR_SPI_MOSI"
-		(at 212.09 157.48 180)
+		(at 184.15 157.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5899,7 +5899,7 @@
 		(uuid "adf895a6-a8d0-4129-bc6d-392ccac2c878")
 	)
 	(label "SENSOR_SPI_CS"
-		(at 212.09 162.56 180)
+		(at 184.15 162.56 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6009,7 +6009,7 @@
 		(uuid "ce50a8a1-79cd-4e11-8303-87dc648a7346")
 	)
 	(label "CH1_VDIAG_GPIO"
-		(at 212.09 152.4 180)
+		(at 184.15 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6099,7 +6099,7 @@
 		(uuid "e7b32824-b63a-4aa1-9573-cbfa97137a34")
 	)
 	(label "3V3_Digital"
-		(at 212.09 154.94 180)
+		(at 184.15 154.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6171,7 +6171,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 100k, 1%, 0.125W, 0805"
 			(at 214.63 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -6182,7 +6182,7 @@
 				)
 			)
 		)
-		(property "PN" ""
+		(property "PN" "RT0805FRE07100KL"
 			(at 214.63 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -9151,7 +9151,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 100k, 1%, 0.125W, 0805"
 			(at 63.5 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -9162,7 +9162,7 @@
 				)
 			)
 		)
-		(property "PN" ""
+		(property "PN" "RT0805FRE07100KL"
 			(at 63.5 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -9955,11 +9955,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 289.56 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 289.56 35.56 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10229,11 +10238,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 189.23 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 189.23 160.02 270)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11013,7 +11031,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 100k, 1%, 0.125W, 0805"
 			(at 247.65 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -11024,7 +11042,7 @@
 				)
 			)
 		)
-		(property "PN" ""
+		(property "PN" "RT0805FRE07100KL"
 			(at 247.65 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -11275,11 +11293,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 289.56 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 289.56 91.44 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12992,7 +13019,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 100k, 1%, 0.125W, 0805"
 			(at 245.11 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -13003,7 +13030,7 @@
 				)
 			)
 		)
-		(property "PN" ""
+		(property "PN" "RT0805FRE07100KL"
 			(at 245.11 146.05 0)
 			(hide yes)
 			(show_name no)

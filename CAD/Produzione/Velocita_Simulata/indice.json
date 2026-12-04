@@ -1,0 +1,29 @@
+[
+  {
+    "Modulo": "Velocita_Simulata",
+    "Pezzo": "base",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio e cablaggio",
+    "STEP": "Velocita_Simulata/base.step",
+    "STL": "Velocita_Simulata/base.stl"
+  },
+  {
+    "Modulo": "Velocita_Simulata",
+    "Pezzo": "coperchio",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio e cablaggio",
+    "STEP": "Velocita_Simulata/coperchio.step",
+    "STL": "Velocita_Simulata/coperchio.stl"
+  },
+  {
+    "Modulo": "Velocita_Simulata",
+    "Pezzo": "manopola",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio e cablaggio",
+    "STEP": "Velocita_Simulata/manopola.step",
+    "STL": "Velocita_Simulata/manopola.stl"
+  }
+]

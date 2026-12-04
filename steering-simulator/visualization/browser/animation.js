@@ -10,14 +10,30 @@ let lastTime = 0, frame = 0, warning = '', samples = [], zoom = 1, pan = [0, 0],
 let width = 1, height = 500, scale = 1, origin = [0, 0], baseScale = 1, baseOrigin = [0, 0];
 let reportedHeight = 0;
 function degreesLabel(angle, digits = 2) {
-  const value=angle*deg;
-  return (Math.abs(value)<.5*10**(-digits)?0:value).toFixed(digits)+'°';
+  let value = angle * deg;
+	if (Math.abs(value) < .5 * 10**(-digits)) {
+		value = 0;
+	}
+	return value.toFixed(digits)+'°';
 }
 const colors = {blue:'#3976c4', orange:'#df8628', green:'#138777', ink:'#243548'};
 function send(type, extra = {}) { window.parent.postMessage({isStreamlitMessage:true, type, ...extra}, '*'); }
 function snapshot() {
-  send('streamlit:setComponentValue', {dataType:'json', value:{signature, angle:pose ? pose.theta_left : null,
-    mode:motorMode()?'motor':'steering',speed:Number($('speed').value),steering_angle:appliedAngle, motor_angle:actuator ? actuator.phi-motorRange.neutral_phi : null, applied_angle:commandAngle, requested_angle:requested, sequence:Date.now()}});
+  let angle = null;
+	let mode = 'steering';
+	let motorAngle = null;
+	if (pose) {
+		angle = pose.theta_left;
+	}
+	if (motorMode()) {
+		mode = 'motor';
+	}
+	if (actuator) {
+		motorAngle = actuator.phi - motorRange.neutral_phi;
+	}
+	send('streamlit:setComponentValue', {dataType:'json', value:{signature, angle,
+		mode, speed:Number($('speed').value), steering_angle:appliedAngle, motor_angle:motorAngle,
+		applied_angle:commandAngle, requested_angle:requested, sequence:Date.now()}});
 }
 function resizeHeight() {
   const height = document.body.scrollHeight+8;
@@ -25,14 +41,24 @@ function resizeHeight() {
 }
 function setPlaying(value) {
   playing = value; lastTime = 0;
-  $('play').textContent = playing ? 'Ⅱ Pausa' : '▶ Avvia';
+  if (playing) {
+		$('play').textContent = 'Ⅱ Pausa';
+	} else {
+		$('play').textContent = '▶ Avvia';
+	}
   schedule();
 }
 function motorMode(){return $('control').value==='motor';}
 function updateControl(){
-  $('angle').min=(motorMode()?Math.min(motorRange.phi_at_lower,motorRange.phi_at_upper):-p.display_range)*deg;
-  $('angle').max=(motorMode()?Math.max(motorRange.phi_at_lower,motorRange.phi_at_upper):p.display_range)*deg;
-  $('angle-label').textContent=motorMode()?'Angolo motore · ° rispetto alla posa centrale':'Angolo di sterzata · ° (media delle due ruote)';
+  if (motorMode()) {
+		$('angle').min = Math.min(motorRange.phi_at_lower,motorRange.phi_at_upper) * deg;
+		$('angle').max = Math.max(motorRange.phi_at_lower,motorRange.phi_at_upper) * deg;
+		$('angle-label').textContent = 'Angolo motore · ° rispetto alla posa centrale';
+	} else {
+		$('angle').min = -p.display_range * deg;
+		$('angle').max = p.display_range * deg;
+		$('angle-label').textContent = 'Angolo di sterzata · ° (media delle due ruote)';
+	}
   $('ratio-label').textContent='Sensibilità sterzo / motore';
   recomputeSamples();
 }
@@ -41,19 +67,35 @@ function move(angle) {
   if(motorMode()){
     const result=K.resolveMotor(p,angle,motorRange);
     pose=result.pose;actuator=result.actuator;commandAngle=result.angle;
-    appliedAngle=actuator ? actuator.steering : 0;
+    appliedAngle = 0;
+		if (actuator) {
+			appliedAngle = actuator.steering;
+		}
     if(!pose){warning=motorRange.reason||'Il collegamento motore non ammette questa posa.';return false;}
     if(result.limited)warning='Limite del collegamento motore: visualizzata la posa limite calcolata.';
     else if(actuator.sensitivity===null)warning='Prossimità a un punto morto della trasmissione motore–sterzo.';
     return !result.limited;
   }
   const result=K.resolveSteering(p,angle,steeringLimit,geometricLimit);
-  pose=result.pose;appliedAngle=pose?(pose.heading_left+pose.heading_right)/2:result.angle;commandAngle=appliedAngle;
-  actuator=!steeringOnly&&motorRange.valid&&appliedAngle>=motorRange.mean_lower-1e-12&&appliedAngle<=motorRange.mean_upper+1e-12
-    ?K.motorAtSteering(p,appliedAngle,motorRange.neutral_phi):null;
+  pose = result.pose;
+	appliedAngle = result.angle;
+	if (pose) {
+		appliedAngle = (pose.heading_left + pose.heading_right) / 2;
+	}
+	commandAngle = appliedAngle;
+	actuator = null;
+	if (!steeringOnly && motorRange.valid && appliedAngle >= motorRange.mean_lower - 1e-12 &&
+		appliedAngle <= motorRange.mean_upper + 1e-12) {
+		actuator = K.motorAtSteering(p,appliedAngle,motorRange.neutral_phi);
+	}
   if(!pose){warning='Limite geometrico: nessuna posa univoca da disegnare.';return false;}
   if(result.limited)warning='Limite geometrico raggiunto: visualizzata la posa limite calcolata.';
-  else if(!actuator&&!steeringOnly)warning=motorRange.valid?'Sterzata fuori dalla corsa del collegamento motore: astina non rappresentata.':motorRange.reason;
+  else if (!actuator && !steeringOnly) {
+		warning = motorRange.reason;
+		if (motorRange.valid) {
+			warning = 'Sterzata fuori dalla corsa del collegamento motore: astina non rappresentata.';
+		}
+	}
   else if(pose.nearInput||pose.nearOutput)warning='Allarme: prossimità a un punto morto dello sterzo.';
   return !result.limited;
 }
@@ -62,7 +104,10 @@ function tick(time) {
   frame = 0;
   if (!p) return;
   if (playing) {
-    const dt = lastTime ? Math.min((time-lastTime)/1000, .05) : 0;
+    let dt = 0;
+		if (lastTime) {
+			dt = Math.min((time-lastTime)/1000, .05);
+		}
     lastTime = time;
     if(dt>0){
       let next=commandAngle+direction*Number($('speed').value)*rad*dt;
@@ -101,9 +146,13 @@ function strip(a,b,w,margin,color,fill) {
 }
 function recomputeSamples() {
   samples=[];
-  for(let i=0;i<=180;i++) {
-    const lower=motorMode()&&motorRange.valid?motorRange.mean_lower:-steeringLimit;
-    const upper=motorMode()&&motorRange.valid?motorRange.mean_upper:steeringLimit;
+  let lower = -steeringLimit;
+	let upper = steeringLimit;
+	if (motorMode() && motorRange.valid) {
+		lower = motorRange.mean_lower;
+		upper = motorRange.mean_upper;
+	}
+	for(let i=0;i<=180;i++) {
     const angle=lower+(upper-lower)*i/180;
     const s=K.resolveSteering(p,angle,steeringLimit,geometricLimit).pose;
     samples.push(s);
@@ -113,9 +162,17 @@ function fit() {
   const f=p.physical;
   const reach=Math.max(p.left.arm_length+f.q_joint_diameter/2,p.right.arm_length+f.q_joint_diameter/2,Math.hypot(p.left.axle_x,p.left.axle_y),Math.hypot(p.right.axle_x,p.right.axle_y),p.left.arm_length,p.right.arm_length)+Math.hypot(f.wheel_width,f.wheel_diameter)/2+22;
   const motorReach=Math.max(p.motor.crank_radius+25,(visuals.motor_axis_radius||0)+10);
-  const left=steeringOnly?-p.pivot_spacing/2-reach:Math.min(-p.pivot_spacing/2-reach,p.motor.x-motorReach);
-  const right=steeringOnly?p.pivot_spacing/2+reach:Math.max(p.pivot_spacing/2+reach,p.motor.x+motorReach);
-  const half=(right-left)/2, front=steeringOnly?reach+15:Math.max(reach+15,-p.motor.y+motorReach),rear=steeringOnly?reach+15:Math.max(reach+15,p.motor.y+motorReach);
+  let left = -p.pivot_spacing / 2 - reach;
+	let right = p.pivot_spacing / 2 + reach;
+	let front = reach + 15;
+	let rear = reach + 15;
+	if (!steeringOnly) {
+		left = Math.min(left,p.motor.x-motorReach);
+		right = Math.max(right,p.motor.x+motorReach);
+		front = Math.max(front,-p.motor.y+motorReach);
+		rear = Math.max(rear,p.motor.y+motorReach);
+	}
+	const half = (right - left) / 2;
   baseScale=Math.min((width-45)/(2*half),(height-45)/(front+rear));
   baseOrigin=[width/2-(left+right)*baseScale/2,height/2+(front-rear)*baseScale/2];
 }
@@ -129,16 +186,28 @@ function draw() {
   ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='#718096';
   for(let gx=Math.ceil((xmin+offset)/grid)*grid;gx<xmax+offset;gx+=grid){
     const x=gx-offset;
-    path([[x,ymin],[x,ymax]],gx===0?'#96aabd':'#e8edf1',null,[],gx===0?1.5:1);
+    if (gx === 0) {
+			path([[x,ymin],[x,ymax]],'#96aabd',null,[],1.5);
+		} else {
+			path([[x,ymin],[x,ymax]],'#e8edf1',null,[],1);
+		}
     if(Math.round(gx/grid)%2===0){const q=transform([x,0]);ctx.fillText(String(Math.round(gx)),q[0],Math.max(28,Math.min(height-25,q[1]+14)));}
   }
   for(let y=Math.ceil(ymin/grid)*grid;y<ymax;y+=grid){
-    path([[xmin,y],[xmax,y]],y===0?'#96aabd':'#e8edf1',null,[],y===0?1.5:1);
+    if (y === 0) {
+			path([[xmin,y],[xmax,y]],'#96aabd',null,[],1.5);
+		} else {
+			path([[xmin,y],[xmax,y]],'#e8edf1',null,[],1);
+		}
     if(y!==0 && Math.round(y/grid)%2===0){const q=transform([-offset,y]);ctx.fillText(String(Math.round(y)),Math.max(14,Math.min(width-20,q[0]-14)),q[1]+3);}
   }
   if($('envelope').checked) samples.forEach((s,i)=>{if(s && i%3===0) for(const side of ['left','right']) path(rectangle(s['c_'+side],f.wheel_width,f.wheel_diameter,s['heading_'+side]),'rgba(57,118,196,.13)','rgba(57,118,196,.015)',[],.8);});
   if($('trajectories').checked) for(const attr of ['c_left','c_right','point']) {
-    let segment=[];const color=attr==='point'?colors.green:colors.blue;
+    let segment = [];
+		let color = colors.blue;
+		if (attr === 'point') {
+			color = colors.green;
+		}
     for(const s of [...samples,null]) {if(s)segment.push(s[attr]);else{path(segment,color,null,[3,3],1);segment=[];}}
   }
   const al=[-p.pivot_spacing/2,0],ar=[p.pivot_spacing/2,0];
@@ -191,14 +260,33 @@ function draw() {
   ctx.textAlign='left';ctx.fillText('Origine A SX (0,0) · X → destra · Y ↓ retro · mm',12,height-12);
   $('angle').value=commandAngle*deg;
   $('reading').textContent=degreesLabel(commandAngle);
-  $('mean').textContent=pose?degreesLabel(appliedAngle):'—';
-  $('left').textContent=pose ? degreesLabel(pose.heading_left) : '—';
-  $('right').textContent=pose ? degreesLabel(pose.heading_right) : '—';
-  $('difference').textContent=pose ? degreesLabel(K.wrap(pose.heading_right-pose.heading_left),3) : '—';
-  $('ratio').textContent=actuator && actuator.sensitivity!==null ? actuator.sensitivity.toFixed(4) : '—';
+  if (pose) {
+		$('mean').textContent = degreesLabel(appliedAngle);
+		$('left').textContent = degreesLabel(pose.heading_left);
+		$('right').textContent = degreesLabel(pose.heading_right);
+		$('difference').textContent = degreesLabel(K.wrap(pose.heading_right-pose.heading_left),3);
+	} else {
+		for (const id of ['mean', 'left', 'right', 'difference']) {
+			$(id).textContent = '—';
+		}
+	}
+	if (actuator && actuator.sensitivity !== null) {
+		$('ratio').textContent = actuator.sensitivity.toFixed(4);
+	} else {
+		$('ratio').textContent = '—';
+	}
   const stoppedMismatch=Math.abs(commandAngle-requested)>1e-10;
-  const message=warning+(stoppedMismatch?' Richiesta '+(requested*deg).toFixed(2)+'°; limite mostrato '+(commandAngle*deg).toFixed(2)+'°.':'');
-  const status=message || `Vincolo chiuso · ramo ${p.branch>0?'+':''}${p.branch} · T (${(pose.point[0]+p.pivot_spacing/2).toFixed(2)}, ${pose.point[1].toFixed(2)}) mm`;
+  let status = warning;
+	if (stoppedMismatch) {
+		status += ' Richiesta '+(requested*deg).toFixed(2)+'°; limite mostrato '+(commandAngle*deg).toFixed(2)+'°.';
+	}
+	if (!status) {
+		let sign = '';
+		if (p.branch > 0) {
+			sign = '+';
+		}
+		status = `Vincolo chiuso · ramo ${sign}${p.branch} · T (${(pose.point[0]+p.pivot_spacing/2).toFixed(2)}, ${pose.point[1].toFixed(2)}) mm`;
+	}
   if($('notice').textContent!==status)$('notice').textContent=status;
   $('notice').classList.toggle('warning',!!warning);
 }
@@ -231,11 +319,15 @@ window.addEventListener('message',event=>{
   signature=args.signature;p=args.parameters;visuals=args.display_dimensions;
   steeringLimit=args.steering_limit;geometricLimit=args.geometric_limit;motorRange=args.motor_range;
   steeringOnly=Boolean(args.steering_only);
-  $('control').parentElement.style.display=steeringOnly?'none':'';
-  $('ratio').parentElement.style.display=steeringOnly?'none':'';
-  $('drawing-legend').textContent=steeringOnly
-    ?'Blu: staffe e bracci · Arancio: tirante · Tratteggio: posa zero. '
-    :'Blu: staffe e bracci · Arancio: tirante · Verde: motore, levetta e astina · Tratteggio: posa zero. ';
+  let controlDisplay = '';
+	let legend = 'Blu: staffe e bracci · Arancio: tirante · Verde: motore, levetta e astina · Tratteggio: posa zero. ';
+	if (steeringOnly) {
+		controlDisplay = 'none';
+		legend = 'Blu: staffe e bracci · Arancio: tirante · Tratteggio: posa zero. ';
+	}
+	$('control').parentElement.style.display = controlDisplay;
+	$('ratio').parentElement.style.display = controlDisplay;
+	$('drawing-legend').textContent = legend;
   $('control').options[0].disabled=steeringOnly||!motorRange.valid;
   const saved=args.initial_state||{};
   if(saved.mode==='motor' && motorRange.valid && !steeringOnly)$('control').value='motor';
@@ -243,7 +335,13 @@ window.addEventListener('message',event=>{
   if([1,2,5,10,20].includes(saved.speed))$('speed').value=String(saved.speed);
   setPlaying(false);pose=null;requested=0;direction=1;zoom=1;pan=[0,0];
   updateControl();
-  const restored=motorMode()?saved.motor_angle:saved.steering_angle;
-  move(Number.isFinite(restored)?restored:0);fit();schedule();resizeHeight();
+  let restored = saved.steering_angle;
+	if (motorMode()) {
+		restored = saved.motor_angle;
+	}
+	if (!Number.isFinite(restored)) {
+		restored = 0;
+	}
+	move(restored);fit();schedule();resizeHeight();
 });
 send('streamlit:componentReady',{apiVersion:1});resizeHeight();

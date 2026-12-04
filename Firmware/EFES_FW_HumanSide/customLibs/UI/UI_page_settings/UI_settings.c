@@ -61,14 +61,23 @@ static bool ProcessList(const App_View *view)
 
 	const App_MenuItem *item = &view->menu->items[index];
 	bool selected = index == view->selected_item;
-	uint16_t background = selected ? UI_SELECTION_COLOR : UI_CARD_BACKGROUND;
+	uint16_t background = UI_CARD_BACKGROUND;
+	if (selected) {
+		background = UI_SELECTION_COLOR;
+	}
+	uint16_t border = UI_BORDER_COLOR;
+	uint16_t hint_color = UI_MUTED_COLOR;
+	if (selected) {
+		border = UI_ACCENT_COLOR;
+		hint_color = UI_ACCENT_COLOR;
+	}
 	uint16_t y = 52 + settings.row * SETTINGS_ROW_HEIGHT;
 	ST7789_Result result = ST7789_OK;
 
 	switch (settings.row_step) {
 		case 0:
 			result = ST7789_DrawRoundedRectangle(12, y, 296, 30, 5,
-				selected ? UI_ACCENT_COLOR : UI_BORDER_COLOR, background, UI_BACKGROUND);
+				border, background, UI_BACKGROUND);
 			break;
 		case 1:
 			if (selected) {
@@ -90,11 +99,14 @@ static bool ProcessList(const App_View *view)
 				hint = "EDIT";
 			}
 			if (item->type == APP_ITEM_ACTION) {
-				hint = item->action != NULL ? "RUN" : "";
+				hint = "";
+				if (item->action != NULL) {
+					hint = "RUN";
+				}
 			}
 			result = ST7789_WriteTextField(248, y + 9, 48, hint,
 				FONT_INTER_MEDIUM_10, ST7789_TEXT_RIGHT,
-				selected ? UI_ACCENT_COLOR : UI_MUTED_COLOR, background);
+				hint_color, background);
 			break;
 		}
 		default:
@@ -221,7 +233,13 @@ bool UI_Settings_Process(const App_View *current, bool draw)
 			break;
 		case 5:
 			if (!list) {
-				result = WritePanelLine(65, closed ? menu->title : item->label,
+				const char *title;
+				if (closed) {
+					title = menu->title;
+				} else {
+					title = item->label;
+				}
+				result = WritePanelLine(65, title,
 					FONT_INTER_BOLD_14, UI_ACCENT_COLOR);
 			}
 			break;
@@ -265,30 +283,54 @@ bool UI_Settings_Process(const App_View *current, bool draw)
 			break;
 		case 10:
 			if (view->menu_mode == APP_MENU_CONFIRM) {
+				uint16_t background = UI_CARD_BACKGROUND;
+				uint16_t color = UI_BORDER_COLOR;
+				if (!view->confirm_ok) {
+					background = UI_SELECTION_COLOR;
+					color = UI_ACCENT_COLOR;
+				}
 				result = ST7789_DrawRoundedRectangle(28, 145, 124, 30, 5,
-					view->confirm_ok ? UI_BORDER_COLOR : UI_ACCENT_COLOR,
-					view->confirm_ok ? UI_CARD_BACKGROUND : UI_SELECTION_COLOR, UI_CARD_BACKGROUND);
+					color,
+					background, UI_CARD_BACKGROUND);
 			}
 			break;
 		case 11:
 			if (view->menu_mode == APP_MENU_CONFIRM) {
+				uint16_t background = UI_CARD_BACKGROUND;
+				uint16_t color = UI_MUTED_COLOR;
+				if (!view->confirm_ok) {
+					background = UI_SELECTION_COLOR;
+					color = UI_TEXT_COLOR;
+				}
 				result = ST7789_WriteTextField(36, 152, 108, "CANCEL", FONT_INTER_MEDIUM_12,
-					ST7789_TEXT_CENTER, view->confirm_ok ? UI_MUTED_COLOR : UI_TEXT_COLOR,
-					view->confirm_ok ? UI_CARD_BACKGROUND : UI_SELECTION_COLOR);
+					ST7789_TEXT_CENTER, color,
+					background);
 			}
 			break;
 		case 12:
 			if (view->menu_mode == APP_MENU_CONFIRM) {
+				uint16_t background = UI_CARD_BACKGROUND;
+				uint16_t color = UI_BORDER_COLOR;
+				if (view->confirm_ok) {
+					background = UI_SELECTION_COLOR;
+					color = UI_ACCENT_COLOR;
+				}
 				result = ST7789_DrawRoundedRectangle(168, 145, 124, 30, 5,
-					view->confirm_ok ? UI_ACCENT_COLOR : UI_BORDER_COLOR,
-					view->confirm_ok ? UI_SELECTION_COLOR : UI_CARD_BACKGROUND, UI_CARD_BACKGROUND);
+					color,
+					background, UI_CARD_BACKGROUND);
 			}
 			break;
 		case 13:
 			if (view->menu_mode == APP_MENU_CONFIRM) {
+				uint16_t background = UI_CARD_BACKGROUND;
+				uint16_t color = UI_MUTED_COLOR;
+				if (view->confirm_ok) {
+					background = UI_SELECTION_COLOR;
+					color = UI_TEXT_COLOR;
+				}
 				result = ST7789_WriteTextField(176, 152, 108, "OK", FONT_INTER_MEDIUM_12,
-					ST7789_TEXT_CENTER, view->confirm_ok ? UI_TEXT_COLOR : UI_MUTED_COLOR,
-					view->confirm_ok ? UI_SELECTION_COLOR : UI_CARD_BACKGROUND);
+					ST7789_TEXT_CENTER, color,
+					background);
 			}
 			break;
 		case 14:

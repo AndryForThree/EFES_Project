@@ -62,7 +62,10 @@ void ST7789_TransportData(const uint8_t *data, size_t bytes)
 	HAL_GPIO_WritePin(ST7789_DC_PORT, ST7789_DC_PIN, GPIO_PIN_SET);
 	/* Controller parameters only; pixel transfers have their own transaction. */
 	while (bytes != 0) {
-		uint16_t chunk = bytes > 65535U ? 65535U : (uint16_t)bytes;
+		uint16_t chunk = 65535U;
+		if (bytes <= 65535U) {
+			chunk = (uint16_t)bytes;
+		}
 		HAL_StatusTypeDef result = HAL_SPI_Transmit(&ST7789_SPI_PORT, data, chunk,
 								  ST7789_SPI_TIMEOUT_MS);
 		if (result != HAL_OK) {

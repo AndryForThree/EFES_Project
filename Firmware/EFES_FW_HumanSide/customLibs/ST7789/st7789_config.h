@@ -7,8 +7,8 @@
 #define ST7789_SPI_PORT hspi1
 extern SPI_HandleTypeDef ST7789_SPI_PORT;
 
-#define ST7789_CS_PORT SPI1_CS_GPIO_Port
-#define ST7789_CS_PIN  SPI1_CS_Pin
+#define ST7789_CS_PORT PERIPH_SPI_nCS_DISPLAY_GPIO_Port
+#define ST7789_CS_PIN  PERIPH_SPI_nCS_DISPLAY_Pin
 #define ST7789_DC_PORT Display_DC_GPIO_Port
 #define ST7789_DC_PIN  Display_DC_Pin
 

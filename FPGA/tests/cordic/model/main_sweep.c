@@ -366,6 +366,10 @@ int main(void)
 				// Print Results
 				// ================================================================================
 
+				const char *result = "FAIL";
+				if (meets_target) {
+					result = "PASS";
+				}
 				printf(
 					"N=%2u  Fxy=%2u  Fz=%2u  Max=%10.6f deg  RMS=%10.6f deg  %s\n",
 					iterations,
@@ -373,7 +377,7 @@ int main(void)
 					angle_frac_bits,
 					max_abs_error_deg,
 					rms_error_deg,
-					meets_target ? "PASS" : "FAIL"
+					result
 				);
 
 

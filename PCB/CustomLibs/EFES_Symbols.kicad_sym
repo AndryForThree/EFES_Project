@@ -4173,8 +4173,19 @@
 				)
 			)
 		)
+		(property "PN" "PN-MY-STOCK_Display_GMT024-10_V2.1"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Socket PN" "SSK02-FPH-254-A7"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -4184,6 +4195,8 @@
 		)
 		(property "Socket Qty" "1"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -4193,6 +4206,8 @@
 		)
 		(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -6255,8 +6270,19 @@
 				)
 			)
 		)
+		(property "PN" "PN-MY-STOCK_FLASH_W25Q32_DevBoard"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Socket PN" "61300611821"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -6266,6 +6292,8 @@
 		)
 		(property "Socket Qty" "1"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -6275,6 +6303,8 @@
 		)
 		(property "Socket_Description" "Pin Socket 2.54mm, 01x06"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -7259,8 +7289,19 @@
 				)
 			)
 		)
+		(property "PN" "PN-MY-STOCK_H-BRIDGE_DRV8874_DevBoard"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Socket PN" "SSK02-FPH-254-A7"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -7270,6 +7311,8 @@
 		)
 		(property "Socket Qty" "2"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -7279,6 +7322,8 @@
 		)
 		(property "Socket_Description" "Pin Socket 2.54mm, 01x07"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -11695,8 +11740,21 @@
 				)
 			)
 		)
+		(property "PN" "PN-MY-STOCK_STM32G431_WeAct"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Socket PN" "61302421821"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -11706,6 +11764,8 @@
 		)
 		(property "Socket Qty" "2"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -11715,6 +11775,8 @@
 		)
 		(property "Socket_Description" "Pin Socket 2.54mm, 02x12"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font

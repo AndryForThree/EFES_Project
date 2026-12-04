@@ -4741,6 +4741,17 @@
 					)
 				)
 			)
+			(property "PN" "PN-MY-STOCK_STM32G431_WeAct"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(property "Socket PN" "61302421821"
 				(at 0 0 0)
 				(show_name no)
@@ -17418,7 +17429,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pin Socket 2.54mm, 01x04"
 			(at 91.44 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -20055,7 +20066,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pin Socket 2.54mm, 01x12"
 			(at 120.65 254 0)
 			(hide yes)
 			(show_name no)
@@ -21868,7 +21879,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -21918,6 +21929,17 @@
 		)
 		(property "Description" "STM32G431 Dev Board"
 			(at 94.234 273.558 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "PN-MY-STOCK_STM32G431_WeAct"
+			(at 92.71 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23101,7 +23123,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pin Socket 2.54mm, 01x12"
 			(at 63.5 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -23401,7 +23423,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pin Socket 2.54mm, 01x12"
 			(at 120.65 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -25985,7 +26007,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pin Socket 2.54mm, 01x12"
 			(at 63.5 256.54 0)
 			(hide yes)
 			(show_name no)

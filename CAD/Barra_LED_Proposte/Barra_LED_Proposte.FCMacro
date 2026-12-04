@@ -250,6 +250,13 @@ for file_step in dict.fromkeys((file_step_locale, file_step_pcb)):
     ImportGui.export(parti_export,str(file_step))
 Gui.activeDocument().activeView().viewAxonometric()
 Gui.activeDocument().activeView().fitAll()
+import runpy
+produzione_efes = runpy.run_path(str(cartella.parent / 'produzione.py'))
+CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', produzione_efes['RADICE'])
+produzione_efes['esporta_parti'](cartella / 'produzione', CARTELLA_PRODUZIONE, 'Barra_LED',
+    [(nome, doc.getObject(nome).Shape, 1) for nome in ('Cornice_Diagonale_Stampata', 'Mascherina_Superiore_Nera')],
+    lavorazioni=[('Diffusore_Unico_Rettangolare', doc.Diffusore_Unico_Rettangolare.Shape, 1,
+                  'Taglio diffusore', 'Scegliere il foglio effettivo')])
 App.Console.PrintMessage(cornice.Ingombro+'\n')
 App.Console.PrintMessage('Diffusore unico %.1f x %.1f x %.1f mm: trattenuto dalla mascherina superiore.\n' % (diff_x,diff_y,spessore_diffusore))
 App.Console.PrintMessage(cornice.Distinta+'\n')

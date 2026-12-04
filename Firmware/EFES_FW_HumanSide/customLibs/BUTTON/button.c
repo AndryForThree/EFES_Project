@@ -31,10 +31,10 @@ typedef struct {
 
 // CubeMX owns GPIO configuration. Every button needs its own EXTI line.
 static const button_config_t button_config[BUTTON_ID_COUNT] = {
-	[BUTTON_OK] = {OK_Button_GPIO_Port, OK_Button_Pin},
-	[BUTTON_UP] = {UP_Button_GPIO_Port, UP_Button_Pin},
-	[BUTTON_DOWN] = {DOWN_Button_GPIO_Port, DOWN_Button_Pin},
-	[BUTTON_MODE] = {MODE_Button_GPIO_Port, MODE_Button_Pin}
+	[BUTTON_OK] = {BUTTON_OK_GPIO_Port, BUTTON_OK_Pin},
+	[BUTTON_UP] = {BUTTON_UP_GPIO_Port, BUTTON_UP_Pin},
+	[BUTTON_DOWN] = {BUTTON_DOWN_GPIO_Port, BUTTON_DOWN_Pin},
+	[BUTTON_MODE] = {BUTTON_MODE_GPIO_Port, BUTTON_MODE_Pin}
 };
 
 // Internal Variables that store the current state of each button

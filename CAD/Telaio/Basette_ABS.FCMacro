@@ -1,0 +1,14 @@
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+
+doc=App.listDocuments().get('Meccanismo_Sterzo')
+if doc is None: raise ValueError('Eseguire prima Telaio.FCMacro.')
+spec=importlib.util.spec_from_file_location('basette_abs',Path(__file__).resolve().parent/'lib/basette_abs.py')
+modulo=importlib.util.module_from_spec(spec);spec.loader.exec_module(modulo)
+modulo.genera(doc)
+
+import runpy
+cartella = Path(__file__).resolve().parent
+CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', cartella.parent / 'Produzione')
+runpy.run_path(str(cartella / 'lib' / 'produzione_telaio.py'))['esporta'](doc, CARTELLA_PRODUZIONE)

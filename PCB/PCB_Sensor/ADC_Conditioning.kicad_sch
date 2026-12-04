@@ -3578,11 +3578,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 78.74 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 78.74 114.3 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4073,11 +4082,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 77.47 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 77.47 208.28 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4255,11 +4273,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 78.74 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 78.74 63.5 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4774,11 +4801,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 77.47 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 77.47 179.07 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4932,11 +4968,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 78.74 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 78.74 104.14 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5258,11 +5303,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 77.47 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 77.47 168.91 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6551,11 +6605,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 78.74 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 78.74 73.66 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8136,11 +8199,20 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res 0Ohm, 0.125W, 0805"
 			(at 77.47 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RMCF0805ZT0R00"
+			(at 77.47 218.44 90)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -1,0 +1,29 @@
+[
+  {
+    "Modulo": "Barra_LED",
+    "Pezzo": "Cornice_Diagonale_Stampata",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Barra_LED/Cornice_Diagonale_Stampata.step",
+    "STL": "Barra_LED/Cornice_Diagonale_Stampata.stl"
+  },
+  {
+    "Modulo": "Barra_LED",
+    "Pezzo": "Mascherina_Superiore_Nera",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica montaggio",
+    "STEP": "Barra_LED/Mascherina_Superiore_Nera.step",
+    "STL": "Barra_LED/Mascherina_Superiore_Nera.stl"
+  },
+  {
+    "Modulo": "Barra_LED",
+    "Pezzo": "Diffusore_Unico_Rettangolare",
+    "Quantita": 1,
+    "Lavorazione": "Taglio diffusore",
+    "Stato": "Scegliere il foglio effettivo",
+    "STEP": "Barra_LED/Diffusore_Unico_Rettangolare.step",
+    "STL": ""
+  }
+]

@@ -1,0 +1,35 @@
+"""Rigenera STEP/STL del dimostratore e aggiorna le due distinte."""
+
+from pathlib import Path
+import runpy
+
+import FreeCAD as App
+
+CAD = Path(__file__).resolve().parent
+CARTELLA_PRODUZIONE = Path(globals().get('CARTELLA_PRODUZIONE', CAD / 'Produzione')).expanduser()
+MACRO = (
+    ('Volante', 'Supporto_Volante/EFES_assemblaggio_torre_mozzo_v01.FCMacro'),
+    ('Gruppo_Motore', 'Gruppo_Motore/Gruppo_Motore.FCMacro'),
+    ('Barra_LED', 'Barra_LED_Proposte/Barra_LED_Proposte.FCMacro'),
+    ('Banana', 'Supporto_Banana/Supporto_Banana.FCMacro'),
+    ('Speaker', 'Supporto_Speaker_CMS30204/Supporto_Speaker_CMS30204.FCMacro'),
+    ('Interlock', 'Interlock_Switch/generate.py'),
+    ('Velocita_Simulata', 'Velocita_Simulata/generate.py'),
+    ('Debug', 'Debug_Interface_Module/generate.py'),
+    ('Telaio', 'Telaio/Telaio.FCMacro'),
+)
+documenti = {}
+for modulo, percorso in MACRO:
+    file = CAD / percorso
+    App.Console.PrintMessage(f'Produzione EFES · {percorso}\n')
+    if file.suffix == '.py':
+        esito = runpy.run_path(str(file))['main'](['--cartella-produzione', str(CARTELLA_PRODUZIONE)])
+        if esito:
+            raise RuntimeError(f'Verifica di produzione fallita: {modulo}')
+    else:
+        exec(compile(file.read_text(), str(file), 'exec'),
+             dict(__file__=str(file), CARTELLA_PRODUZIONE=CARTELLA_PRODUZIONE, FERRAMENTA_SCHEDE=True))
+    documenti[modulo] = App.ActiveDocument
+
+runpy.run_path(str(CAD / 'distinta_produzione.py'))['genera'](CARTELLA_PRODUZIONE, documenti)
+App.Console.PrintMessage(f'Export e distinte aggiornati in {CARTELLA_PRODUZIONE}\n')

@@ -113,7 +113,7 @@ def save_dialog():
         st.error(f'Impossibile salvare: {exc}')
     with st.expander('Meccanismo FreeCAD'):
         st.caption('Esporta la configurazione attiva e le pose del settore motore continuo. Salva il file nella cartella '
-                   'CAD/Telaio_Modulare come sterzo_cad.json, poi esegui Sterzo.FCMacro e Sterzo_Movimento.FCMacro.')
+                   'CAD/Telaio/config come sterzo_cad.json, poi esegui Telaio.FCMacro e Movimento.FCMacro.')
         try:
             st.download_button('Scarica meccanismo FreeCAD',freecad_json(st.session_state.configuration),
                                'sterzo_cad.json','application/json',on_click='ignore')

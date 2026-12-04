@@ -170,14 +170,22 @@ ST7789_Result ST7789_Init(void)
 ST7789_Result ST7789_InvertColors(uint8_t invert)
 {
 	ST7789_GraphicsReady();
-	ST7789_WriteCommand(invert ? ST7789_INVON : ST7789_INVOFF);
+	if (invert) {
+		ST7789_WriteCommand(ST7789_INVON);
+	} else {
+		ST7789_WriteCommand(ST7789_INVOFF);
+	}
 	return ST7789_OK;
 }
 
 ST7789_Result ST7789_TearEffect(uint8_t tear)
 {
 	ST7789_GraphicsReady();
-	ST7789_WriteCommand(tear ? 0x35 /* TEON */ : 0x34 /* TEOFF */);
+	if (tear) {
+		ST7789_WriteCommand(0x35); // TEON
+	} else {
+		ST7789_WriteCommand(0x34); // TEOFF
+	}
 	return ST7789_OK;
 }
 

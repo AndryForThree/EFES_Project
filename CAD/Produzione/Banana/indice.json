@@ -1,0 +1,11 @@
+[
+  {
+    "Modulo": "Banana",
+    "Pezzo": "Basetta_Banana",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verifica boccole reali",
+    "STEP": "Banana/Basetta_Banana.step",
+    "STL": "Banana/Basetta_Banana.stl"
+  }
+]

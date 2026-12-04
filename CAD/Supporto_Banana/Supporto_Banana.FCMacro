@@ -1,0 +1,27 @@
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+import MeshPart
+
+cartella=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('supporto_banana',cartella/'supporto_banana.py')
+modello=importlib.util.module_from_spec(spec);spec.loader.exec_module(modello)
+doc=App.newDocument('Supporto_Banana')
+oggetti=modello.genera(doc)
+doc.recompute()
+doc.saveAs(str(cartella/'Supporto_Banana.FCStd'))
+ImportGui.export(oggetti,str(cartella/'Supporto_Banana.step'))
+ImportGui.export([oggetti[0]],str(cartella/'Basetta_Banana.step'))
+mesh=MeshPart.meshFromShape(Shape=oggetti[0].Shape,LinearDeflection=.05,AngularDeflection=.2,Relative=False)
+mesh.write(str(cartella/'Basetta_Banana.stl'))
+import runpy
+produzione_efes = runpy.run_path(str(cartella.parent / 'produzione.py'))
+CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', produzione_efes['RADICE'])
+produzione_efes['pubblica'](CARTELLA_PRODUZIONE, 'Banana',
+    [('Basetta_Banana', 1, 'Stampa 3D', 'Verifica boccole reali',
+      cartella / 'Basetta_Banana.step', cartella / 'Basetta_Banana.stl')])
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+App.Console.PrintMessage('Basetta banana: ingombro base 48x22, pannello 38x22x2.5, altezza25, fori M3 interasse40. Quote boccole riprese dal modello 09740, da verificare sul pezzo.\n')

@@ -694,7 +694,7 @@
       "netlist": "",
       "plot": "Outputs/",
       "specctra_dsn": "",
-      "step": "3D/PCB_RoadSide.step",
+      "step": "3D/PCB_RoadSide_Simple.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

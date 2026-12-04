@@ -1,0 +1,536 @@
+{
+  "_nota": "XY/griglia posiziona il primo foro di fissaggio indicato da origine_griglia (coordinate locali del modello); quota resta il fondo dell'ingombro completo. Rotazioni XYZ attorno al riferimento dei fori, lavoro e render coerenti. Griglia in passi da 10 mm, frazioni per regolazioni fini. La geometria dei componenti e invariata. FPGA: interassi 81x44 mm, richiede carrier; un solo foro viene allineato alla griglia.",
+  "libreria": {
+    "supporto_speaker": {
+      "step": "../Supporto_Speaker_CMS30204/Supporto_Speaker_CMS30204.step",
+      "lavoro": {
+        "sorgente": "../Supporto_Speaker_CMS30204/Supporto_Speaker_CMS30204.FCMacro",
+        "parti": [
+          {
+            "etichetta": "DA STAMPARE - Distanziale ABS 1"
+          },
+          {
+            "etichetta": "DA STAMPARE - Distanziale ABS 2"
+          },
+          {
+            "etichetta": "DA STAMPARE - Distanziale ABS 3"
+          },
+          {
+            "etichetta": "DA STAMPARE - Distanziale ABS 4"
+          },
+          {
+            "etichetta": "DA STAMPARE - Culla rialzata"
+          },
+          {
+            "etichetta": "DA STAMPARE - Cornice flottante"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Telaio ABS"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Griglia Frontale Metallica"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Gruppo Magnetico Bordo"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Gruppo Magnetico Faccia"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Supporto Terminali"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Piazzola Positiva"
+          },
+          {
+            "etichetta": "RIFERIMENTO - Piazzola Negativa"
+          },
+          {
+            "etichetta": "VITE M3x25 ISO4762 - Base_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "DADO M3 DIN985 - Base_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Testa - Base_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Dado - Base_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "VITE M3x25 ISO4762 - Base_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "DADO M3 DIN985 - Base_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Testa - Base_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Dado - Base_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "VITE M3x25 ISO4762 - Base_3",
+            "commerciale": true
+          },
+          {
+            "etichetta": "DADO M3 DIN985 - Base_3",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Testa - Base_3",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Dado - Base_3",
+            "commerciale": true
+          },
+          {
+            "etichetta": "VITE M3x25 ISO4762 - Base_4",
+            "commerciale": true
+          },
+          {
+            "etichetta": "DADO M3 DIN985 - Base_4",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Testa - Base_4",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Dado - Base_4",
+            "commerciale": true
+          },
+          {
+            "etichetta": "VITE M3x16 ISO4762 - Cornice_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "DADO M3 DIN985 - Cornice_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Testa - Cornice_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Dado - Cornice_1",
+            "commerciale": true
+          },
+          {
+            "etichetta": "VITE M3x16 ISO4762 - Cornice_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "DADO M3 DIN985 - Cornice_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Testa - Cornice_2",
+            "commerciale": true
+          },
+          {
+            "etichetta": "RONDELLA M3 ISO7089 diametro 7 - Dado - Cornice_2",
+            "commerciale": true
+          }
+        ]
+      },
+      "origine_griglia": [
+        -10,
+        -20,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          -10,
+          -20,
+          0
+        ],
+        [
+          -10,
+          20,
+          0
+        ],
+        [
+          10,
+          -20,
+          0
+        ],
+        [
+          10,
+          20,
+          0
+        ]
+      ],
+      "generatore": "../Supporto_Speaker_CMS30204/Supporto_Speaker_CMS30204.FCMacro",
+      "dipendenze": [
+        "../Componenti/Speaker_CMS30204/Speaker_CMS30204.FCMacro"
+      ],
+      "escludi_cablaggio": [
+        "RIFERIMENTO - Filo Rosso Positivo",
+        "RIFERIMENTO - Filo Nero Negativo",
+        "RIFERIMENTO - Filo Rosso Positivo Conduttore",
+        "RIFERIMENTO - Filo Nero Negativo Conduttore"
+      ],
+      "uscite_cavi": [
+        0.9,
+        14.2,
+        8.3,
+        -0.9,
+        14.2,
+        8.3
+      ]
+    },
+    "interlock": {
+      "step": "../Interlock_Switch/assieme.step",
+      "spostamenti_parti": {
+        "Rondella piana M3 (2)": [0, 0, -1.55],
+        "Dado esagonale M3 (2)": [0, 0, -1.55]
+      },
+      "lavoro": {
+        "sorgente": "../Interlock_Switch/assieme.FCStd",
+        "parti": [
+          {
+            "etichetta": "Base"
+          },
+          {
+            "etichetta": "Coperchio"
+          },
+          {
+            "etichetta": "Switch RA1113112R",
+            "taglio_sopra": "Coperchio"
+          },
+          {
+            "etichetta": "Vite M3\u00d730 (1)"
+          },
+          {
+            "etichetta": "Rondella piana M3 (1)"
+          },
+          {
+            "etichetta": "Dado esagonale M3 (1)"
+          },
+          {
+            "etichetta": "Vite M3\u00d730 (2)"
+          },
+          {
+            "etichetta": "Rondella piana M3 (2)"
+          },
+          {
+            "etichetta": "Dado esagonale M3 (2)"
+          }
+        ]
+      },
+      "origine_griglia": [
+        -15,
+        -5,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          -15,
+          -5,
+          0
+        ],
+        [
+          15,
+          5,
+          0
+        ]
+      ]
+    },
+    "debug_interface": {
+      "step": "../Debug_Interface_Module/riferimento/assieme.step",
+      "lavoro": {
+        "sorgente": "../Debug_Interface_Module/riferimento/assieme.FCStd",
+        "parti": [
+          {
+            "etichetta": "Base"
+          },
+          {
+            "etichetta": "Coperchio"
+          },
+          {
+            "etichetta": "SFH11_PBPC_D05_ST_BK"
+          },
+          {
+            "etichetta": "USB_A_shell"
+          },
+          {
+            "etichetta": "USB_A_tongue"
+          },
+          {
+            "etichetta": "MS4208L4_actuator"
+          },
+          {
+            "etichetta": "LED_1"
+          },
+          {
+            "etichetta": "LED_2"
+          },
+          {
+            "etichetta": "M3x30_1"
+          },
+          {
+            "etichetta": "Dado_M3_1"
+          },
+          {
+            "etichetta": "M3x30_2"
+          },
+          {
+            "etichetta": "Dado_M3_2"
+          }
+        ],
+        "geometria": {
+          "generatore": "../Debug_Interface_Module/generate.py",
+          "parametri": "../Debug_Interface_Module/parameters.json"
+        }
+      },
+      "origine_griglia": [
+        17.299999999999997,
+        -10.65,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          17.299999999999997,
+          -10.65,
+          0
+        ],
+        [
+          97.3,
+          9.35,
+          0
+        ]
+      ]
+    },
+    "fpga_cyclone_iv": {
+      "step": "../DevBoard/Cyclone_IV_A90P/Cyclone_IV_A90P.step",
+      "origine_griglia": [
+        0,
+        0,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          81,
+          0,
+          0
+        ],
+        [
+          0,
+          44,
+          0
+        ],
+        [
+          81,
+          44,
+          0
+        ]
+      ]
+    },
+    "banana_09740": {
+      "step": "../Componenti/Binding_Post_09740/Binding_Post_09740.step",
+      "origine_griglia": [
+        0,
+        0,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "torre_volante": {
+      "step": "../Supporto_Volante/Supporto_Volante.step",
+      "incluso_in": "Sensor"
+    },
+    "barra_led": {
+      "step": "../Barra_LED_Proposte/BarraLED_Maschera.step",
+      "incluso_in": "HumanSide"
+    },
+    "display_tft": {
+      "step": "../DevBoard/GMT024_10_V2_1/DISPLAY_GMT024_10_V2_1_DevBoard.step",
+      "incluso_in": "HumanSide"
+    },
+    "flash_w25q32": {
+      "step": "../DevBoard/W25Q32/W25Q32.step",
+      "incluso_in": "HumanSide"
+    },
+    "driver_drv8874": {
+      "step": "../DevBoard/DRV8874/H-BRIDGE_DRV8874_DevBoard.step",
+      "incluso_in": "RoadSide"
+    },
+    "induttore_cshb0430": {
+      "step": "../Componenti/Induttore_CSHB0430R_8R2M/Induttore_CSHB0430R_8R2M.step",
+      "incluso_in": "HumanSide"
+    },
+    "induttore_srr7045": {
+      "step": "../Componenti/Induttore_SRR7045/INDUCT_SRR7045.step",
+      "incluso_in": "RoadSide completo"
+    },
+    "fusibile_jc24": {
+      "step": "../Componenti/Fuse_JC24F5001R/FUSE_JC24F5001R.step",
+      "incluso_in": "RoadSide completo"
+    },
+    "speaker_l200": {
+      "step": "../Componenti/Speaker_CMS30204/CMS_30204_18L200.step",
+      "incluso_in": "supporto_speaker"
+    },
+    "speaker_sp": {
+      "step": "../Componenti/Speaker_CMS30204/CMS_30204_18SP.step",
+      "variante_di": "speaker_l200"
+    },
+    "velocita_simulata": {
+      "generatore": "../Velocita_Simulata/generate.py",
+      "dipendenze": [
+        "../Componenti/PDB181_E420F_104B/modello.py"
+      ],
+      "origine_griglia": [
+        -20,
+        -2.5,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          -20,
+          -2.5,
+          0
+        ],
+        [
+          20,
+          -2.5,
+          0
+        ]
+      ]
+    },
+    "basetta_banana": {
+      "generatore": "../Supporto_Banana/supporto_banana.py",
+      "origine_griglia": [
+        -20,
+        0,
+        0
+      ],
+      "fori_fissaggio": [
+        [
+          -20,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "componenti": [
+    {
+      "nome": "Speaker_con_supporto",
+      "tipo": "supporto_speaker",
+      "attivo": true,
+      "griglia": [
+        9.0,
+        14.0
+      ],
+      "quota": 17.0,
+      "rotazione": [
+        0.0,
+        0.0,
+        -180.0
+      ]
+    },
+    {
+      "nome": "Interlock",
+      "tipo": "interlock",
+      "attivo": true,
+      "griglia": [
+        15.0,
+        10.0
+      ],
+      "quota": 20.0,
+      "rotazione": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "nome": "Interfaccia_debug",
+      "tipo": "debug_interface",
+      "attivo": true,
+      "griglia": [
+        17.0,
+        30.0
+      ],
+      "quota": 30.0,
+      "rotazione": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    },
+    {
+      "nome": "FPGA",
+      "tipo": "fpga_cyclone_iv",
+      "attivo": true,
+      "griglia": [
+        17.0,
+        28.0
+      ],
+      "quota": 40.0,
+      "rotazione": [
+        0.0,
+        180.0,
+        270.0
+      ]
+    },
+    {
+      "nome": "Velocita_simulata",
+      "tipo": "velocita_simulata",
+      "attivo": true,
+      "griglia": [
+        17.0,
+        11.0
+      ],
+      "quota": 18.45,
+      "rotazione": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "nome": "Banana_Alimentazione",
+      "tipo": "basetta_banana",
+      "attivo": true,
+      "griglia": [
+        4.0,
+        18.0
+      ],
+      "quota": 30.0,
+      "rotazione": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "vista_componenti": "lavoro"
+}

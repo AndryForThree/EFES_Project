@@ -1,0 +1,19 @@
+{
+  "attivo": true,
+  "diametro_cavetto": 1.35,
+  "raccolta_dietro_terminali": 10.0,
+  "innesto_femmina": 4.9,
+  "schede": [
+    "HumanSide",
+    "RoadSide",
+    "Sensor"
+  ],
+  "collegamento_fpga": {
+    "scheda": "Sensor",
+    "connettore": "J3"
+  },
+  "collegamento_velocita": {
+    "connettore": "RoadSide_J11",
+    "pin": ["8", "6", "10"]
+  }
+}

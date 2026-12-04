@@ -1,10 +1,26 @@
 #include "App.h"
 #include "../BUTTON/button.h"
 #include "main.h"
+#include "music.h"
 #include <stddef.h>
 
 static App_View app_view;
 
+enum {
+	APP_SOUND_PRIORITY_UI = 1,
+	APP_SOUND_PRIORITY_DRIVE = 2,
+	APP_SOUND_PRIORITY_CRITICAL = 4
+};
+
+enum {
+	APP_FAULT_SENSOR = 1U << 0,
+	APP_FAULT_SENSOR_STALE = 1U << 1,
+	APP_FAULT_ROAD = 1U << 2,
+	APP_FAULT_CAN = 1U << 3,
+	APP_FAULT_ACTUATOR = 1U << 4
+};
+
+static uint8_t active_faults;
 
 
 // =======================================================================
@@ -266,6 +282,41 @@ static void App_HandleSettingsButton(button_event_t event) {
 
 
 
+static void App_ProcessStatus(void)
+{
+	uint8_t faults = active_faults;
+	if (Sensor_TakeUpdate(&app_view.sensor)) {
+		const Sensor_State *sensor = &app_view.sensor;
+		faults &= ~(APP_FAULT_SENSOR | APP_FAULT_SENSOR_STALE);
+		if (!sensor->valid || !sensor->channel_a_valid ||
+			!sensor->channel_b_valid || sensor->plausibility_fault) {
+			faults |= APP_FAULT_SENSOR;
+		}
+		if (sensor->stale) {
+			faults |= APP_FAULT_SENSOR_STALE;
+		}
+	}
+	if (Road_TakeUpdate(&app_view.road)) {
+		faults &= ~APP_FAULT_ROAD;
+		if (!app_view.road.valid || app_view.road.stale) {
+			faults |= APP_FAULT_ROAD;
+		}
+	}
+	if (Operating_TakeUpdate(&app_view.operating)) {
+		faults &= ~(APP_FAULT_CAN | APP_FAULT_ACTUATOR);
+		if (!app_view.operating.can_online) {
+			faults |= APP_FAULT_CAN;
+		}
+		if (!app_view.operating.actuator_ready) {
+			faults |= APP_FAULT_ACTUATOR;
+		}
+	}
+	if ((faults & ~active_faults) != 0U) {
+		music_play(MUSIC_SOUND_ERROR, APP_SOUND_PRIORITY_CRITICAL, false, 0);
+	}
+	active_faults = faults;
+}
+
 // =======================================================================
 // Public API
 // =======================================================================
@@ -273,6 +324,7 @@ static void App_HandleSettingsButton(button_event_t event) {
 void App_Init(void) {
 	// Put all the data in the main App State data structure at 0
 	app_view = (App_View){0};
+	active_faults = 0;
 
 	// Explicity set all the fields that must not be zero at startup
 	app_view.sensor.stale			= true;
@@ -289,9 +341,7 @@ void App_Init(void) {
 }
 
 void App_Process(void) {	
-	Sensor_TakeUpdate		(&app_view.sensor);
-	Road_TakeUpdate			(&app_view.road);
-	Operating_TakeUpdate	(&app_view.operating);
+	App_ProcessStatus();
 	
 	// Handle all Button Events
 	button_event_t event;
@@ -304,13 +354,33 @@ void App_Process(void) {
 				if (app_view.drive_mode == APP_DRIVE_COUNT) {
 					app_view.drive_mode = APP_DRIVE_NORMAL;
 				}
+				music_play(MUSIC_SOUND_CONFIRM, APP_SOUND_PRIORITY_UI, false, 0);
 			}
 			continue;
 		}
+
+		App_Page previous_page = app_view.page;
+		App_MenuMode previous_menu_mode = app_view.menu_mode;
+		const App_Menu *previous_menu = app_view.menu;
+		uint8_t previous_item = app_view.selected_item;
+		int32_t previous_value = app_view.edit_value;
+		bool previous_confirm = app_view.confirm_ok;
+
 		if (app_view.page == APP_PAGE_SETTINGS) {
 			App_HandleSettingsButton(event);
 		} else {
 			App_HandleNavigationButton(event);
+		}
+
+		if (previous_menu_mode == APP_MENU_EDIT && event.buttonID == BUTTON_OK &&
+			event.type == BUTTON_SHORT_PRESS) {
+			music_play(MUSIC_SOUND_CONFIRM, APP_SOUND_PRIORITY_UI, false, 0);
+		} else if (previous_menu_mode == APP_MENU_EDIT && previous_value != app_view.edit_value) {
+			music_play(MUSIC_SOUND_SETTING_CHANGE, APP_SOUND_PRIORITY_UI, false, 0);
+		} else if (previous_page != app_view.page || previous_menu != app_view.menu ||
+			previous_menu_mode != app_view.menu_mode || previous_item != app_view.selected_item ||
+			previous_confirm != app_view.confirm_ok) {
+			music_play(MUSIC_SOUND_NAVIGATE, APP_SOUND_PRIORITY_UI, false, 0);
 		}
 	}
 }

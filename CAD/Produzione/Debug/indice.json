@@ -1,0 +1,20 @@
+[
+  {
+    "Modulo": "Debug",
+    "Pezzo": "base",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verificato nel CAD",
+    "STEP": "Debug/base.step",
+    "STL": "Debug/base.stl"
+  },
+  {
+    "Modulo": "Debug",
+    "Pezzo": "coperchio",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Verificato nel CAD",
+    "STEP": "Debug/coperchio.step",
+    "STL": "Debug/coperchio.stl"
+  }
+]

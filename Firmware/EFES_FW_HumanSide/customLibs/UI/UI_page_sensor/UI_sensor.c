@@ -78,14 +78,22 @@ static int BarFill(const App_View *state)
 	}
 	uint32_t fill = (uint32_t)UI_SensorDeviation(&state->sensor) * SENSOR_DEVIATION_BAR_WIDTH /
 					state->sensor.deviation_limit_deci_deg;
-	return fill > SENSOR_DEVIATION_BAR_WIDTH ? SENSOR_DEVIATION_BAR_WIDTH : (int)fill;
+	if (fill > SENSOR_DEVIATION_BAR_WIDTH) {
+		return SENSOR_DEVIATION_BAR_WIDTH;
+	}
+	return (int)fill;
 }
 
 static ST7789_Result WriteAngle(uint16_t x, int angle)
 {
-	int magnitude = angle < 0 ? -angle : angle;
+	int magnitude = angle;
+	char sign = '+';
+	if (angle < 0) {
+		magnitude = -angle;
+		sign = '-';
+	}
 	snprintf(sensor.number, sizeof(sensor.number), "%c%d.%d",
-				angle < 0 ? '-' : '+', magnitude / 10, magnitude % 10);
+				sign, magnitude / 10, magnitude % 10);
 	return ST7789_WriteNumberField(x, 47, 132, sensor.number,
 									SENSOR_FONT_ANGLE, SENSOR_TEXT, UI_CARD_BACKGROUND);
 }
@@ -112,8 +120,12 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 	uint16_t current_deviation = UI_SensorDeviation(&current->sensor);
 	bool usable = current->sensor.valid && current->sensor.channel_a_valid &&
 		current->sensor.channel_b_valid && !current->sensor.plausibility_fault;
+	int16_t deviation_sample = INT16_MAX;
+	if (current_deviation <= INT16_MAX) {
+		deviation_sample = (int16_t)current_deviation;
+	}
 	UI_Graph_updateHistory(&history_graph, (UI_GraphSample){
-		.values = { current_deviation > INT16_MAX ? INT16_MAX : (int16_t)current_deviation }
+		.values = { deviation_sample }
 	}, usable, HAL_GetTick());
 	if (current->page != sensor.page) {
 		sensor.first_frame = true;
@@ -154,11 +166,22 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 	/* Freshness is supplied by the source through the stable App_View snapshot. */
 	bool invalid = !state->sensor.channel_a_valid || !state->sensor.channel_b_valid;
 	bool old_invalid = !old->sensor.channel_a_valid || !old->sensor.channel_b_valid;
-	uint16_t color = invalid || state->sensor.plausibility_fault ? SENSOR_FAULT :
-						(state->sensor.stale ? SENSOR_STALE : SENSOR_NORMAL);
-	bool history_fault = invalid || state->sensor.plausibility_fault;
-	uint8_t history = history_fault ? 2 : (state->sensor.stale ? 1 : 0);
-	uint16_t history_color = history_fault ? SENSOR_FAULT : (state->sensor.stale ? SENSOR_STALE : SENSOR_NORMAL);
+	uint16_t color = SENSOR_NORMAL;
+	uint8_t history = 0;
+	const char *history_text = "LIVE";
+	const char *unit = "\xB0";
+	if (invalid) {
+		unit = "";
+	}
+	if (invalid || state->sensor.plausibility_fault) {
+		color = SENSOR_FAULT;
+		history = 2;
+		history_text = "FAULT";
+	} else if (state->sensor.stale) {
+		color = SENSOR_STALE;
+		history = 1;
+		history_text = "STALE";
+	}
 	uint16_t fill = BarFill(state);
 	bool value_changed = first || invalid != old_invalid ||
 							(!invalid && deviation != UI_SensorDeviation(&old->sensor)) || color != sensor.drawn_color;
@@ -213,7 +236,7 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 			break;
 		case SENSOR_DEVIATION_UNIT:
 			if (first || invalid != old_invalid || color != sensor.drawn_color) {
-				result = ST7789_WriteTextField(300, 91, 10, invalid ? "" : "\xB0",
+				result = ST7789_WriteTextField(300, 91, 10, unit,
 							SENSOR_FONT_UNIT, ST7789_TEXT_LEFT, color, UI_CARD_BACKGROUND);
 			}
 			break;
@@ -226,14 +249,14 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 			break;
 		case SENSOR_HISTORY_DOT:
 			if (first || history != sensor.drawn_history) {
-				result = ST7789_DrawFilledCircle(214, 148, 3, history_color, UI_CARD_BACKGROUND);
+				result = ST7789_DrawFilledCircle(214, 148, 3, color, UI_CARD_BACKGROUND);
 			}
 			break;
 		case SENSOR_HISTORY_TEXT:
 			if (first || history != sensor.drawn_history) {
 				result = ST7789_WriteTextField(224, 141, 83,
-							history_fault ? "FAULT" : (state->sensor.stale ? "STALE" : "LIVE"),
-							SENSOR_FONT_HISTORY, ST7789_TEXT_RIGHT, history_color, UI_CARD_BACKGROUND);
+							history_text,
+							SENSOR_FONT_HISTORY, ST7789_TEXT_RIGHT, color, UI_CARD_BACKGROUND);
 			}
 			break;
 		case SENSOR_GRAPH:

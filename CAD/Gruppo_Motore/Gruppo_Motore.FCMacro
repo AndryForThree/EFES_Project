@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+"""Studio separato. Quote condivise con il telaio all'inizio di gruppo_motore.py."""
+from pathlib import Path
+from types import SimpleNamespace
+import importlib.util
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+
+cartella = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('gruppo_motore',cartella/'gruppo_motore.py')
+modello = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(modello)
+doc = App.newDocument('Gruppo_Motore_Studio')
+risultato = modello.genera(doc)
+oggetti = risultato['oggetti']
+dati_torre = risultato['dati_torre']
+lunghezza_alberino = risultato['lunghezza_alberino']
+p = SimpleNamespace(**risultato['parametri'])
+doc.recompute()
+informazioni = doc.addObject('App::FeaturePython', 'Quote_Studio')
+informazioni.addProperty('App::PropertyString', 'Stato').Stato = 'Assieme preliminare: potenziometro e sedi da verificare'
+informazioni.addProperty('App::PropertyLength', 'DiametroConicaStimato').DiametroConicaStimato = p.diametro_conica
+informazioni.addProperty('App::PropertyLength', 'RialzoBaseMotore').RialzoBaseMotore = p.rialzo_base_motore
+informazioni.addProperty('App::PropertyLength', 'InterasseCuscinetti').InterasseCuscinetti = p.quota_cuscinetto_superiore - p.quota_cuscinetto_inferiore
+informazioni.addProperty('App::PropertyString', 'CuscinettiProposti').CuscinettiProposti = '624 - 4x13x5, da confermare'
+informazioni.addProperty('App::PropertyLength', 'DiametroSede').DiametroSede = p.diametro_cuscinetto + p.gioco_sede_diametrale
+informazioni.addProperty('App::PropertyLength', 'ProfonditaSede').ProfonditaSede = p.spessore_cuscinetto + p.gioco_assiale_sede
+informazioni.addProperty('App::PropertyString', 'Struttura').Struttura = dati_torre['pezzi']
+informazioni.addProperty('App::PropertyLength', 'LunghezzaPattini').LunghezzaPattini = p.lunghezza_pattini
+informazioni.addProperty('App::PropertyLength', 'LunghezzaAlberinoMotore').LunghezzaAlberinoMotore = lunghezza_alberino
+informazioni.addProperty('App::PropertyString', 'VitiCastelletto').VitiCastelletto = dati_torre['viti']
+informazioni.addProperty('App::PropertyString', 'AttaccoSterzo').AttaccoSterzo = str(dati_torre['attacco_sterzo'])
+informazioni.addProperty('App::PropertyString', 'QuotePotenziometro').QuotePotenziometro = 'STIMATE: corpo, filetto, lunghezza albero. Albero nominale 6 mm.'
+gruppo = doc.addObject('App::Part', 'Gruppo_Trasmissione')
+gruppo.Label = 'Gruppo motore - asse - sterzo - potenziometro'
+for o in oggetti + [informazioni]:
+    gruppo.addObject(o)
+doc.recompute()
+informazioni.addProperty('App::PropertyLength', 'AltezzaSopraPiastra').AltezzaSopraPiastra = dati_torre['altezza']
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+doc.saveAs(str(cartella / 'Gruppo_Motore_Studio.FCStd'))
+ImportGui.export(oggetti, str(cartella / 'Gruppo_Motore_Studio.step'))
+import runpy
+produzione_efes = runpy.run_path(str(cartella.parent / 'produzione.py'))
+CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', produzione_efes['RADICE'])
+nomi_stampa = ('Base_fissa_arancione', 'Slitta_motore_blu', 'Torre_Stampata_4_Colonne',
+               'Secondo_Livello_Smontabile', 'Ripiano_Potenziometro',
+               'Cuscinetto_Basso_Coperchio', 'Cuscinetto_Alto_Coperchio')
+produzione_efes['esporta_parti'](cartella / 'produzione', CARTELLA_PRODUZIONE, 'Gruppo_Motore',
+    [(nome, doc.getObject(nome).Shape, 1) for nome in nomi_stampa],
+    stato='Sedi, trasmissione e potenziometro da verificare',
+    lavorazioni=[(nome, doc.getObject(nome).Shape, 1, 'Tornitura spessore', 'Verificare il 624ZZ reale')
+                  for nome in ('Spessore_Anello_Interno_Inferiore', 'Spessore_Anello_Interno_Superiore')])
+App.Console.PrintMessage('Altezza sopra piastra: %.1f mm.\n' % dati_torre['altezza'])
+App.Console.PrintMessage('Castelletto: ' + dati_torre['pezzi'] + '\nFerramenta aggiuntiva: ' + dati_torre['viti'] + '\n')
+App.Console.PrintWarning('Coniche e manicotto motore stimati; giunto 4-6 circa 20x25 mm misurato dall utente.\nPotenziometro con dettagli visivi: quote ancora stimate. Accoppiamenti da verificare prima di stampare.\n')

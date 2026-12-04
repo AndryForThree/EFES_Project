@@ -1,0 +1,33 @@
+﻿Modulo,Pezzo,Quantita,Lavorazione,Stato,STEP,STL
+Banana,Basetta_Banana,1,Stampa 3D,Verifica boccole reali,Banana/Basetta_Banana.step,Banana/Basetta_Banana.stl
+Barra_LED,Cornice_Diagonale_Stampata,1,Stampa 3D,Verifica montaggio,Barra_LED/Cornice_Diagonale_Stampata.step,Barra_LED/Cornice_Diagonale_Stampata.stl
+Barra_LED,Mascherina_Superiore_Nera,1,Stampa 3D,Verifica montaggio,Barra_LED/Mascherina_Superiore_Nera.step,Barra_LED/Mascherina_Superiore_Nera.stl
+Debug,base,1,Stampa 3D,Verificato nel CAD,Debug/base.step,Debug/base.stl
+Debug,coperchio,1,Stampa 3D,Verificato nel CAD,Debug/coperchio.step,Debug/coperchio.stl
+Gruppo_Motore,Base_fissa_arancione,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare",Gruppo_Motore/Base_fissa_arancione.step,Gruppo_Motore/Base_fissa_arancione.stl
+Gruppo_Motore,Slitta_motore_blu,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare · usare STEP",Gruppo_Motore/Slitta_motore_blu.step,
+Gruppo_Motore,Torre_Stampata_4_Colonne,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare",Gruppo_Motore/Torre_Stampata_4_Colonne.step,Gruppo_Motore/Torre_Stampata_4_Colonne.stl
+Gruppo_Motore,Secondo_Livello_Smontabile,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare",Gruppo_Motore/Secondo_Livello_Smontabile.step,Gruppo_Motore/Secondo_Livello_Smontabile.stl
+Gruppo_Motore,Ripiano_Potenziometro,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare",Gruppo_Motore/Ripiano_Potenziometro.step,Gruppo_Motore/Ripiano_Potenziometro.stl
+Gruppo_Motore,Cuscinetto_Basso_Coperchio,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare",Gruppo_Motore/Cuscinetto_Basso_Coperchio.step,Gruppo_Motore/Cuscinetto_Basso_Coperchio.stl
+Gruppo_Motore,Cuscinetto_Alto_Coperchio,1,Stampa 3D,"Sedi, trasmissione e potenziometro da verificare",Gruppo_Motore/Cuscinetto_Alto_Coperchio.step,Gruppo_Motore/Cuscinetto_Alto_Coperchio.stl
+Interlock,base,1,Stampa 3D,Verifica montaggio sul telaio,Interlock/base.step,Interlock/base.stl
+Interlock,coperchio,1,Stampa 3D,Verifica montaggio sul telaio,Interlock/coperchio.step,Interlock/coperchio.stl
+Speaker,Culla_Rialzata,1,Stampa 3D,Verifica montaggio,Speaker/Culla_Rialzata.step,Speaker/Culla_Rialzata.stl
+Speaker,Cornice_Ritenuta,1,Stampa 3D,Verifica montaggio,Speaker/Cornice_Ritenuta.step,Speaker/Cornice_Ritenuta.stl
+Speaker,Distanziale_ABS,4,Stampa 3D,Verifica montaggio,Speaker/Distanziale_ABS.step,Speaker/Distanziale_ABS.stl
+Telaio,Debug_Distanziale_Diretto,1,Stampa 3D,Verifica montaggio,Telaio/Debug_Distanziale_Diretto.step,Telaio/Debug_Distanziale_Diretto.stl
+Telaio,Debug_Distanziale_Ponte,1,Stampa 3D,Verifica montaggio,Telaio/Debug_Distanziale_Ponte.step,Telaio/Debug_Distanziale_Ponte.stl
+Velocita_Simulata,base,1,Stampa 3D,Verifica montaggio e cablaggio,Velocita_Simulata/base.step,Velocita_Simulata/base.stl
+Velocita_Simulata,coperchio,1,Stampa 3D,Verifica montaggio e cablaggio,Velocita_Simulata/coperchio.step,Velocita_Simulata/coperchio.stl
+Velocita_Simulata,manopola,1,Stampa 3D,Verifica montaggio e cablaggio,Velocita_Simulata/manopola.step,Velocita_Simulata/manopola.stl
+Volante,Supporto_Torre,1,Stampa 3D,Verifica montaggio,Volante/Supporto_Torre.step,Volante/Supporto_Torre.stl
+Volante,Ghiera_Superiore,1,Stampa 3D,Verifica montaggio,Volante/Ghiera_Superiore.step,Volante/Ghiera_Superiore.stl
+Volante,Ghiera_Inferiore,1,Stampa 3D,Verifica montaggio,Volante/Ghiera_Inferiore.step,Volante/Ghiera_Inferiore.stl
+Volante,Mozzo_Magnete,1,Stampa 3D,Verifica montaggio,Volante/Mozzo_Magnete.step,Volante/Mozzo_Magnete.stl
+Volante,Cappellotto_Mozzo_Magnete,1,Stampa 3D,Verifica montaggio,Volante/Cappellotto_Mozzo_Magnete.step,Volante/Cappellotto_Mozzo_Magnete.stl
+Volante,Volante_Tre_Razze,1,Stampa 3D,Verifica montaggio,Volante/Volante_Tre_Razze.step,Volante/Volante_Tre_Razze.stl
+Volante,Collare_Assiale_Inferiore,1,Stampa 3D,Verifica montaggio,Volante/Collare_Assiale_Inferiore.step,Volante/Collare_Assiale_Inferiore.stl
+Volante,Collare_Assiale_Superiore,1,Stampa 3D,Verifica montaggio,Volante/Collare_Assiale_Superiore.step,Volante/Collare_Assiale_Superiore.stl
+Volante,Finecorsa_Piastra,1,Stampa 3D,Verifica montaggio · usare STEP,Volante/Finecorsa_Piastra.step,
+Volante,Finecorsa_Battuta,2,Stampa 3D,Verifica montaggio,Volante/Finecorsa_Battuta.step,Volante/Finecorsa_Battuta.stl

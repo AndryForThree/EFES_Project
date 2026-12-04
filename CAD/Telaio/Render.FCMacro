@@ -1,0 +1,24 @@
+# Sostituisce le schede di lavoro con gli STEP completi, mantenendo le pose.
+# Per tornare alla vista di lavoro eseguire Schede.FCMacro (vista_schede=lavoro).
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+
+CARTELLA = Path(__file__).resolve().parent
+doc = App.getDocument('Meccanismo_Sterzo')
+if doc is None:
+    raise ValueError('Eseguire prima Telaio.FCMacro.')
+spec = importlib.util.spec_from_file_location('schede_cad', CARTELLA/'lib/schede_cad.py')
+schede = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(schede)
+schede.genera(doc, CARTELLA/'config/schede.json', vista='render')
+spec_componenti = importlib.util.spec_from_file_location('componenti_cad', CARTELLA/'lib/componenti_cad.py')
+componenti = importlib.util.module_from_spec(spec_componenti)
+spec_componenti.loader.exec_module(componenti)
+componenti.genera(doc, CARTELLA/'config/componenti.json', schede, vista='render')
+
+# Aggiorna anche distanziali e minuteria della vista scelta.
+spec_abs = importlib.util.spec_from_file_location('basette_abs', CARTELLA/'lib/basette_abs.py')
+basette_abs = importlib.util.module_from_spec(spec_abs)
+spec_abs.loader.exec_module(basette_abs)
+basette_abs.genera(doc, vista='render')

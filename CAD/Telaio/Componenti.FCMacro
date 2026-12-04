@@ -1,0 +1,19 @@
+# Aggiorna solo gli accessori; la vista predefinita e in componenti.json.
+from pathlib import Path
+import importlib.util
+import FreeCAD as App
+
+CARTELLA = Path(__file__).resolve().parent
+doc = App.getDocument('Meccanismo_Sterzo')
+if doc is None:
+    raise ValueError('Eseguire prima Telaio.FCMacro.')
+
+
+def modulo(nome):
+    spec = importlib.util.spec_from_file_location(nome, CARTELLA/'lib'/(nome+'.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+modulo('componenti_cad').genera(doc, CARTELLA/'config/componenti.json', modulo('schede_cad'))

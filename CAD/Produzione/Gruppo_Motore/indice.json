@@ -1,0 +1,83 @@
+[
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Base_fissa_arancione",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare",
+    "STEP": "Gruppo_Motore/Base_fissa_arancione.step",
+    "STL": "Gruppo_Motore/Base_fissa_arancione.stl"
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Slitta_motore_blu",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare · usare STEP",
+    "STEP": "Gruppo_Motore/Slitta_motore_blu.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Torre_Stampata_4_Colonne",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare",
+    "STEP": "Gruppo_Motore/Torre_Stampata_4_Colonne.step",
+    "STL": "Gruppo_Motore/Torre_Stampata_4_Colonne.stl"
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Secondo_Livello_Smontabile",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare",
+    "STEP": "Gruppo_Motore/Secondo_Livello_Smontabile.step",
+    "STL": "Gruppo_Motore/Secondo_Livello_Smontabile.stl"
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Ripiano_Potenziometro",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare",
+    "STEP": "Gruppo_Motore/Ripiano_Potenziometro.step",
+    "STL": "Gruppo_Motore/Ripiano_Potenziometro.stl"
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Cuscinetto_Basso_Coperchio",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare",
+    "STEP": "Gruppo_Motore/Cuscinetto_Basso_Coperchio.step",
+    "STL": "Gruppo_Motore/Cuscinetto_Basso_Coperchio.stl"
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Cuscinetto_Alto_Coperchio",
+    "Quantita": 1,
+    "Lavorazione": "Stampa 3D",
+    "Stato": "Sedi, trasmissione e potenziometro da verificare",
+    "STEP": "Gruppo_Motore/Cuscinetto_Alto_Coperchio.step",
+    "STL": "Gruppo_Motore/Cuscinetto_Alto_Coperchio.stl"
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Spessore_Anello_Interno_Inferiore",
+    "Quantita": 1,
+    "Lavorazione": "Tornitura spessore",
+    "Stato": "Verificare il 624ZZ reale",
+    "STEP": "Gruppo_Motore/Spessore_Anello_Interno_Inferiore.step",
+    "STL": ""
+  },
+  {
+    "Modulo": "Gruppo_Motore",
+    "Pezzo": "Spessore_Anello_Interno_Superiore",
+    "Quantita": 1,
+    "Lavorazione": "Tornitura spessore",
+    "Stato": "Verificare il 624ZZ reale",
+    "STEP": "Gruppo_Motore/Spessore_Anello_Interno_Superiore.step",
+    "STL": ""
+  }
+]

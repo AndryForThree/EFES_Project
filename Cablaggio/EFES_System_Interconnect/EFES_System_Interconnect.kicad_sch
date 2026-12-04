@@ -1,0 +1,4851 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b")
+	(paper "A2")
+	(title_block
+		(title "EFES - System Interconnect")
+		(date "2026-11-19")
+		(rev "DRAFT A")
+	)
+	(lib_symbols
+		(symbol "EFES_Cablaggio:FPGA_Cyclone_IV"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "FPGA EP4CE6E22C8"
+				(at 0 22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Interfaccia verso la Sensor PCB. I numeri seguono il lato Sensor J3 del cablaggio. Assegnazione dei pin fisici della FPGA da documentare nello schema."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FPGA_Cyclone_IV_0_1"
+				(rectangle
+					(start -10.16 19.05)
+					(end 10.16 -19.05)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "FPGA_Cyclone_IV_1_1"
+				(pin passive line
+					(at -15.24 16.51 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 13.97 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 11.43 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 8.89 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 6.35 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 3.81 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 1.27 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -1.27 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -3.81 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -6.35 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -8.89 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -11.43 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -13.97 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -16.51 0)
+					(length 5.08)
+					(name "~"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:HumanSide"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PCB"
+				(at 0 53.34 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Human Side PCB"
+				(at 0 50.8 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Connettori esterni e header di prova della Human Side. Le sedi dei moduli montati sono interne."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "HumanSide_0_1"
+				(rectangle
+					(start -20.32 46.99)
+					(end 20.32 -46.99)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "J8 · MAIN"
+					(at -19.05 44.45 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J1 · ALIMENTAZIONE"
+					(at -19.05 3.81 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J12 · TVS CAN H"
+					(at -19.05 -6.35 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J13 · TVS CAN L"
+					(at -19.05 -16.51 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J7 · DEBUG"
+					(at 19.05 44.45 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J2 · SPI CS"
+					(at 19.05 13.97 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J3 · SPI CLK"
+					(at 19.05 3.81 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J4 · SPI MOSI"
+					(at 19.05 -6.35 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J5 · SPI MISO"
+					(at 19.05 -16.51 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J6 · SPI nFAULT"
+					(at 19.05 -26.67 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J9 · 5V SENSOR"
+					(at 19.05 -36.83 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+			)
+			(symbol "HumanSide_1_1"
+				(pin passive line
+					(at -25.4 1.27 0)
+					(length 5.08)
+					(name "12V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -1.27 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 11.43 180)
+					(length 5.08)
+					(name "SPI_CS_MCU"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J2.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 8.89 180)
+					(length 5.08)
+					(name "SPI_CS_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J2.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 1.27 180)
+					(length 5.08)
+					(name "SPI_CLK_MCU"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -1.27 180)
+					(length 5.08)
+					(name "SPI_CLK_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -8.89 180)
+					(length 5.08)
+					(name "SPI_MOSI_MCU"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J4.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -11.43 180)
+					(length 5.08)
+					(name "SPI_MOSI_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J4.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -19.05 180)
+					(length 5.08)
+					(name "SENSOR_SPI_MISO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -21.59 180)
+					(length 5.08)
+					(name "SPI_MISO_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -29.21 180)
+					(length 5.08)
+					(name "SENSOR_nFault"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J6.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -31.75 180)
+					(length 5.08)
+					(name "SENSOR_nFAULT_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J6.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 41.91 180)
+					(length 5.08)
+					(name "UART_TX"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 39.37 180)
+					(length 5.08)
+					(name "UART_RX"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 36.83 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 34.29 180)
+					(length 5.08)
+					(name "nRST"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 25.4 31.75 180)
+					(length 5.08)
+					(name "NC"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 29.21 180)
+					(length 5.08)
+					(name "SW_CLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 26.67 180)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 24.13 180)
+					(length 5.08)
+					(name "SW_DIO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 21.59 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 25.4 19.05 180)
+					(length 5.08)
+					(name "NC"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J7.10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 41.91 0)
+					(length 5.08)
+					(name "SPEAKER_OUT+"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 39.37 0)
+					(length 5.08)
+					(name "SPEAKER_OUT-"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 36.83 0)
+					(length 5.08)
+					(name "CAN_L"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 34.29 0)
+					(length 5.08)
+					(name "CAN_H"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 31.75 0)
+					(length 5.08)
+					(name "SPI_CS_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 29.21 0)
+					(length 5.08)
+					(name "nRST"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 26.67 0)
+					(length 5.08)
+					(name "SPI_CLK_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 24.13 0)
+					(length 5.08)
+					(name "5V_SENSOR_LINK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 21.59 0)
+					(length 5.08)
+					(name "SPI_MOSI_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 19.05 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 16.51 0)
+					(length 5.08)
+					(name "SPI_MISO_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.11"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 13.97 0)
+					(length 5.08)
+					(name "INTERLOCK_IN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.12"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 11.43 0)
+					(length 5.08)
+					(name "SENSOR_nFAULT_MAIN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.13"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 8.89 0)
+					(length 5.08)
+					(name "INTERLOCK_IN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.14"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -39.37 180)
+					(length 5.08)
+					(name "5V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J9.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -41.91 180)
+					(length 5.08)
+					(name "5V_SENSOR_LINK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J9.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -8.89 0)
+					(length 5.08)
+					(name "CAN_H"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J12.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -11.43 0)
+					(length 5.08)
+					(name "TVS_CAN_H"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J12.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -19.05 0)
+					(length 5.08)
+					(name "CAN_L"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J13.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -21.59 0)
+					(length 5.08)
+					(name "TVS_CAN_L"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J13.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:Modulo_Debug"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "DBG"
+				(at 0 16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Modulo debug · ST-Link + selettore"
+				(at 0 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Interfaccia esterna del modulo con clone ST-Link e CIT MS4208L4. H/R identificano gli estremi funzionali dei due fasci. NRST e VTref da verificare sul clone."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Modulo_Debug_0_1"
+				(rectangle
+					(start -15.24 10.16)
+					(end 15.24 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "RAMO HUMAN"
+					(at -13.97 7.62 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "RAMO ROAD"
+					(at 13.97 7.62 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+			)
+			(symbol "Modulo_Debug_1_1"
+				(pin passive line
+					(at -20.32 5.08 0)
+					(length 5.08)
+					(name "SWDIO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "H.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 2.54 0)
+					(length 5.08)
+					(name "SWCLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "H.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 0 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "H.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 -2.54 0)
+					(length 5.08)
+					(name "NRST"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "H.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 -5.08 0)
+					(length 5.08)
+					(name "VTref"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "H.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 5.08 180)
+					(length 5.08)
+					(name "SWDIO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "R.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 2.54 180)
+					(length 5.08)
+					(name "SWCLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "R.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 0 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "R.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 -2.54 180)
+					(length 5.08)
+					(name "NRST"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "R.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 -5.08 180)
+					(length 5.08)
+					(name "VTref"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "R.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:Potenziometro_Posizione"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RV"
+				(at 0 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Pot. posizione motore · 10 kΩ"
+				(at 0 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bourns PDB181-K420F-103B. Terminali fisici; pin 2 cursore."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Potenziometro_Posizione_0_1"
+				(rectangle
+					(start -15.24 7.62)
+					(end 15.24 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "Terminali"
+					(at -13.97 5.08 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+			)
+			(symbol "Potenziometro_Posizione_1_1"
+				(pin passive line
+					(at -20.32 2.54 0)
+					(length 5.08)
+					(name "ESTREMO_1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 0 0)
+					(length 5.08)
+					(name "CURSORE"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 -2.54 0)
+					(length 5.08)
+					(name "ESTREMO_3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:Potenziometro_Velocita"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RV"
+				(at 0 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Pot. velocità · 100 kΩ"
+				(at 0 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bourns PDB181-E420F-104B. Terminali fisici; pin 2 cursore."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Potenziometro_Velocita_0_1"
+				(rectangle
+					(start -15.24 7.62)
+					(end 15.24 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "Terminali"
+					(at -13.97 5.08 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+			)
+			(symbol "Potenziometro_Velocita_1_1"
+				(pin passive line
+					(at -20.32 2.54 0)
+					(length 5.08)
+					(name "ESTREMO_1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 0 0)
+					(length 5.08)
+					(name "CURSORE"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 -2.54 0)
+					(length 5.08)
+					(name "ESTREMO_3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:RoadSide"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PCB"
+				(at 0 48.26 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Road Side PCB"
+				(at 0 45.72 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Connettori esterni e header di prova della Road Side. Le sedi dei moduli montati sono interne."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RoadSide_0_1"
+				(rectangle
+					(start -22.86 41.91)
+					(end 22.86 -41.91)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "J11 · MAIN"
+					(at -21.59 39.37 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J9 · 12V IN"
+					(at -21.59 8.89 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J10 · GND IN"
+					(at -21.59 -1.27 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J8 · MOTORE"
+					(at -21.59 -11.43 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J14 · DEBUG"
+					(at 21.59 39.37 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J1 · TEST VELOCITÀ"
+					(at 21.59 8.89 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J2 · TEST POSIZIONE"
+					(at 21.59 -1.27 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J15 · INTERLOCK"
+					(at 21.59 -11.43 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J12 · FUSE SIM"
+					(at 21.59 -21.59 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J13 · FUSE SIM"
+					(at 21.59 -31.75 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+			)
+			(symbol "RoadSide_1_1"
+				(pin passive line
+					(at 27.94 6.35 180)
+					(length 5.08)
+					(name "ADC_VehicleSpeed"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 3.81 180)
+					(length 5.08)
+					(name "ADC_VEHICLE_SPEED_IN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -3.81 180)
+					(length 5.08)
+					(name "ADC_MotorPosition"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J2.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -6.35 180)
+					(length 5.08)
+					(name "ADC_MOTOR_POSITION_IN"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J2.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 -13.97 0)
+					(length 5.08)
+					(name "MOTOR_OUT+"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 -16.51 0)
+					(length 5.08)
+					(name "MOTOR_OUT-"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J8.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 6.35 0)
+					(length 5.08)
+					(name "12V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J9.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 3.81 0)
+					(length 5.08)
+					(name "12V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J9.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 -3.81 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J10.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 -6.35 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J10.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 36.83 0)
+					(length 5.08)
+					(name "CAN_H"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 34.29 0)
+					(length 5.08)
+					(name "CAN_L"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 31.75 0)
+					(length 5.08)
+					(name "5V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 29.21 0)
+					(length 5.08)
+					(name "INTERLOCK_END"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 26.67 0)
+					(length 5.08)
+					(name "ADC_MotorPosition"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 24.13 0)
+					(length 5.08)
+					(name "ADC_VehicleSpeed"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 21.59 0)
+					(length 5.08)
+					(name "POT_MotorPosition_VSS"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 19.05 0)
+					(length 5.08)
+					(name "POT_VehicleSpeed_VSS"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 16.51 0)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 13.97 0)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J11.10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -24.13 180)
+					(length 5.08)
+					(name "12V_POST_D4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J12.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -26.67 180)
+					(length 5.08)
+					(name "12V_Protected_Motor"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J12.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -34.29 180)
+					(length 5.08)
+					(name "12V_Protected_Motor"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J13.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -36.83 180)
+					(length 5.08)
+					(name "12V_POST_D4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J13.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 36.83 180)
+					(length 5.08)
+					(name "nRST"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 34.29 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 31.75 180)
+					(length 5.08)
+					(name "SW_CLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 27.94 29.21 180)
+					(length 5.08)
+					(name "NC"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 26.67 180)
+					(length 5.08)
+					(name "SW_DIO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 24.13 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 21.59 180)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 27.94 19.05 180)
+					(length 5.08)
+					(name "NC"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 16.51 180)
+					(length 5.08)
+					(name "UART_RX"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 13.97 180)
+					(length 5.08)
+					(name "UART_TX"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J14.10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -13.97 180)
+					(length 5.08)
+					(name "INTERLOCK_END"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J15.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -16.51 180)
+					(length 5.08)
+					(name "INTERLOCK_SENSE"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J15.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:Sensor"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PCB"
+				(at 0 41.91 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Sensor PCB"
+				(at 0 39.37 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Connettori esterni e header di prova della Sensor PCB."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Sensor_0_1"
+				(rectangle
+					(start -20.32 35.56)
+					(end 20.32 -35.56)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "J5 · MAIN"
+					(at -19.05 33.02 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J1 · VDIAG CH1"
+					(at -19.05 2.54 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J2 · 3V3 CH1"
+					(at -19.05 -10.16 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+				(text "J3 · FPGA"
+					(at 19.05 33.02 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J4 · MISO CH1"
+					(at 19.05 -7.62 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+				(text "J6 · SIN+ CH1"
+					(at 19.05 -20.32 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify right)
+					)
+				)
+			)
+			(symbol "Sensor_1_1"
+				(pin passive line
+					(at -25.4 0 0)
+					(length 5.08)
+					(name "VDIAG_PULLUP"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -2.54 0)
+					(length 5.08)
+					(name "VDIAG_COMPARATOR"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -5.08 0)
+					(length 5.08)
+					(name "CH1_VDIAG"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J1.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -12.7 0)
+					(length 5.08)
+					(name "3V3_LDO_CH1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J2.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 -15.24 0)
+					(length 5.08)
+					(name "3V3_Analog_CH1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J2.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 30.48 180)
+					(length 5.08)
+					(name "CH1_VDIAG_GPIO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 27.94 180)
+					(length 5.08)
+					(name "CH1_ADC_MISO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 25.4 180)
+					(length 5.08)
+					(name "3V3_Digital"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 22.86 180)
+					(length 5.08)
+					(name "MUX_SELECTOR"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 20.32 180)
+					(length 5.08)
+					(name "SENSOR_SPI_MOSI"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 17.78 180)
+					(length 5.08)
+					(name "ADC_CS"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 15.24 180)
+					(length 5.08)
+					(name "SPI_MISO_FPGA"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 12.7 180)
+					(length 5.08)
+					(name "ADC_CLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 10.16 180)
+					(length 5.08)
+					(name "SENSOR_SPI_CS"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 7.62 180)
+					(length 5.08)
+					(name "CH2_VDIAG_GPIO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 5.08 180)
+					(length 5.08)
+					(name "SENSOR_SPI_CLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.11"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 2.54 180)
+					(length 5.08)
+					(name "CH2_ADC_MISO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.12"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 0 180)
+					(length 5.08)
+					(name "5V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.13"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -2.54 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J3.14"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -10.16 180)
+					(length 5.08)
+					(name "ADC_MISO_VIA_R17"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J4.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -12.7 180)
+					(length 5.08)
+					(name "CH1_ADC_MISO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J4.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -15.24 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J4.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 30.48 0)
+					(length 5.08)
+					(name "SENSOR_SPI_CS"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 27.94 0)
+					(length 5.08)
+					(name "SENSOR_SPI_MISO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 25.4 0)
+					(length 5.08)
+					(name "SENSOR_SPI_CLK"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 22.86 0)
+					(length 5.08)
+					(name "SENSOR_SPI_MOSI"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.4"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 20.32 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.5"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 17.78 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.6"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 15.24 0)
+					(length 5.08)
+					(name "INTERLOCK_OUT"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.7"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 12.7 0)
+					(length 5.08)
+					(name "INTERLOCK_OUT"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.8"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 10.16 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.9"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.4 7.62 0)
+					(length 5.08)
+					(name "5V"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J5.10"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -22.86 180)
+					(length 5.08)
+					(name "SIN+_COND_CH1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J6.1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -25.4 180)
+					(length 5.08)
+					(name "CH1_SIN+_FILTERED"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J6.2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -27.94 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "J6.3"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:Speaker"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "LS"
+				(at 0 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Speaker CMS-30204-18L200"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Same Sky CMS-30204-18L200."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Speaker_0_1"
+				(rectangle
+					(start -15.24 6.35)
+					(end 15.24 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "Fili"
+					(at -13.97 3.81 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+			)
+			(symbol "Speaker_1_1"
+				(pin passive line
+					(at -20.32 1.27 0)
+					(length 5.08)
+					(name "POSITIVO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "+"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 -1.27 0)
+					(length 5.08)
+					(name "NEGATIVO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "-"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EFES_Cablaggio:Switch_Interlock"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Switch interlock"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "E-Switch RA1113112R. Due terminali del contatto SPST."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Switch_Interlock_0_1"
+				(rectangle
+					(start -15.24 6.35)
+					(end 15.24 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "Contatto"
+					(at -13.97 3.81 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+						(justify left)
+					)
+				)
+			)
+			(symbol "Switch_Interlock_1_1"
+				(pin passive line
+					(at -20.32 1.27 0)
+					(length 5.08)
+					(name "CONTATTO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -20.32 -1.27 0)
+					(length 5.08)
+					(name "CONTATTO"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:Switch_Interlock")
+		(at 134.62 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1e4eb9d1-c172-496e-b2c4-276fd2d1a58f")
+		(property "Reference" "SW1"
+			(at 151.13 229.8699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Switch interlock"
+			(at 151.13 232.4099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "E-Switch RA1113112R. Due terminali del contatto SPST."
+			(at 134.62 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0e31892c-7bb3-4bb6-8a89-3f2a1bbc8f9f")
+		)
+		(pin "1"
+			(uuid "b801d361-c142-4728-b405-a68938a0a52c")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:Sensor")
+		(at 40.64 199.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3a0faea1-3265-4c8c-9bcb-8a92e7d3173d")
+		(property "Reference" "PCB3"
+			(at 40.64 158.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Sensor PCB"
+			(at 40.64 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connettori esterni e header di prova della Sensor PCB."
+			(at 40.64 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "J5.2"
+			(uuid "091dfd29-7e88-4f78-ba74-858fdb8cbc02")
+		)
+		(pin "J3.14"
+			(uuid "0cbf0981-31a4-4fa4-9da0-43c2bacbf6d8")
+		)
+		(pin "J3.12"
+			(uuid "ab051b03-f3da-4593-8b7b-bd4a862b4a33")
+		)
+		(pin "J3.2"
+			(uuid "7df045ff-ae40-4b76-a69b-d38faa339b6d")
+		)
+		(pin "J3.11"
+			(uuid "20969118-8d66-434e-8dc9-4950d7342bf5")
+		)
+		(pin "J4.3"
+			(uuid "6e98ac39-ca86-4f26-a1db-e8dc4140ea9d")
+		)
+		(pin "J1.3"
+			(uuid "e132a443-19ea-4f8c-9521-944f22c0dd31")
+		)
+		(pin "J4.2"
+			(uuid "d8072857-cae6-448f-9790-1e5d07ed06d6")
+		)
+		(pin "J5.3"
+			(uuid "d977b99c-05e2-41b6-8b26-108f509bde15")
+		)
+		(pin "J3.7"
+			(uuid "4b1c8adf-87f4-4348-bca7-07744897395e")
+		)
+		(pin "J5.4"
+			(uuid "71859bd2-ee76-44a2-b38c-63ddeebc1e5d")
+		)
+		(pin "J3.5"
+			(uuid "eca08e15-59f9-4b20-8606-31952adec25b")
+		)
+		(pin "J6.1"
+			(uuid "4caf2487-4160-41b3-81f6-4cc44397556b")
+		)
+		(pin "J2.1"
+			(uuid "428dc5a9-3727-491c-ab91-22710e00a6ea")
+		)
+		(pin "J5.1"
+			(uuid "34f1a412-5ca7-4aad-a558-8d778979b4d5")
+		)
+		(pin "J5.9"
+			(uuid "f419e9f1-eb2b-46a4-b3ee-418a534e7f8c")
+		)
+		(pin "J4.1"
+			(uuid "38be68f8-571f-493d-94ed-c94be4c0cd16")
+		)
+		(pin "J3.4"
+			(uuid "d5431b2f-618b-48cf-8d1d-98d52d290d55")
+		)
+		(pin "J5.10"
+			(uuid "1c262974-0ed8-4b34-b0e0-bc2c7fbbed3a")
+		)
+		(pin "J6.3"
+			(uuid "084d619a-46ef-43e1-8f26-f886de0b02cd")
+		)
+		(pin "J5.5"
+			(uuid "ec8d12eb-e1d1-4a82-8eb0-721c521143ad")
+		)
+		(pin "J1.2"
+			(uuid "15534934-858d-4288-b85d-4a5224b7d7fd")
+		)
+		(pin "J3.10"
+			(uuid "751bc718-36e4-42f7-874e-3b389a9f056e")
+		)
+		(pin "J2.2"
+			(uuid "4999f847-28a9-42d0-aab2-72eb65146d75")
+		)
+		(pin "J3.6"
+			(uuid "affe749c-25b2-4d9a-b8de-cba4ee07bd04")
+		)
+		(pin "J3.1"
+			(uuid "9c360782-0bff-42c7-b97e-7b04a8e49041")
+		)
+		(pin "J3.13"
+			(uuid "4de1e710-2e68-4ac6-af56-27107098c3d6")
+		)
+		(pin "J5.8"
+			(uuid "376fd304-6f46-44f2-964d-10cf83c6f677")
+		)
+		(pin "J3.3"
+			(uuid "386e2e4d-6f7b-4a3e-b285-b880f18ae970")
+		)
+		(pin "J3.8"
+			(uuid "65a564e3-2e21-4fa1-90db-92258c02fc56")
+		)
+		(pin "J3.9"
+			(uuid "2606ea74-3ca0-4df4-bc38-dc84381d90c7")
+		)
+		(pin "J5.7"
+			(uuid "58bf8dd0-e67f-48bc-968e-6329b5fc0eee")
+		)
+		(pin "J5.6"
+			(uuid "7d3aac40-1208-4ff3-853b-9780d6bd3a92")
+		)
+		(pin "J1.1"
+			(uuid "1d98a29e-ad87-4114-be32-d59c79b68b79")
+		)
+		(pin "J6.2"
+			(uuid "d7fe9469-e065-4dfc-952f-006524eb1ec8")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "PCB3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:FPGA_Cyclone_IV")
+		(at 104.14 133.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "48b5ca87-34ae-43b3-a0e6-e719cb35b1d7")
+		(property "Reference" "U1"
+			(at 104.14 109.728 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "FPGA EP4CE6E22C8"
+			(at 104.14 112.268 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Interfaccia verso la Sensor PCB. I numeri seguono il lato Sensor J3 del cablaggio. Assegnazione dei pin fisici della FPGA da documentare nello schema."
+			(at 104.14 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "88a60927-e692-4029-a25c-f917d6d63f91")
+		)
+		(pin "2"
+			(uuid "75c72ed3-a671-4153-97a6-e5b615890c56")
+		)
+		(pin "3"
+			(uuid "a5a215a1-2d44-410d-8047-8101fc6c459b")
+		)
+		(pin "7"
+			(uuid "ba21465d-d055-4a58-96a1-50ae517a493c")
+		)
+		(pin "9"
+			(uuid "aec5cda0-ed8c-498a-9cdc-19aa743df78b")
+		)
+		(pin "8"
+			(uuid "16154d66-9efa-4eb5-af12-96c36f430d2c")
+		)
+		(pin "5"
+			(uuid "4d3cf2c8-eacd-4269-83e5-38a831673784")
+		)
+		(pin "6"
+			(uuid "43234d14-e7f6-4b02-aac0-1fbacb80b9db")
+		)
+		(pin "14"
+			(uuid "495b51cf-78ef-4370-8e3b-b8256df9f8e7")
+		)
+		(pin "10"
+			(uuid "152b5381-fd3c-4421-a346-b1de46bf1d44")
+		)
+		(pin "13"
+			(uuid "f33264a4-417a-4b07-baad-d48b30eb3773")
+		)
+		(pin "1"
+			(uuid "11329287-e505-4474-a366-c37c09ad42ac")
+		)
+		(pin "12"
+			(uuid "cf60c57e-7e62-4900-8530-5ae90f250a50")
+		)
+		(pin "4"
+			(uuid "b8c82e86-ca87-44b2-bde5-2be3ab16e69d")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:Modulo_Debug")
+		(at 166.37 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5e05743c-7b2a-4354-b454-66f30802dde0")
+		(property "Reference" "DBG1"
+			(at 166.37 153.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Modulo debug · ST-Link + selettore"
+			(at 166.37 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 166.37 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 166.37 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Interfaccia esterna del modulo con clone ST-Link e CIT MS4208L4. H/R identificano gli estremi funzionali dei due fasci. NRST e VTref da verificare sul clone."
+			(at 166.37 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "H.1"
+			(uuid "eac6bc7d-fe6e-46ba-8e31-dedb5bc5f4fb")
+		)
+		(pin "R.4"
+			(uuid "f4890b74-f66c-444d-b4ce-ff8cb0c546bc")
+		)
+		(pin "H.2"
+			(uuid "d21e30f1-cc44-41af-8a3a-12e43c3e3039")
+		)
+		(pin "H.5"
+			(uuid "11dcbb32-203e-43aa-9b05-ba3d075f148c")
+		)
+		(pin "H.4"
+			(uuid "d70bf05e-16a4-4283-9567-8b7fe882b3b1")
+		)
+		(pin "R.2"
+			(uuid "abecf973-8322-45af-bdc0-c90b6706ffeb")
+		)
+		(pin "H.3"
+			(uuid "acccb539-21fd-4a69-a090-d2d8060f54e9")
+		)
+		(pin "R.1"
+			(uuid "9342f815-85b7-418b-85e4-6adac5e067ec")
+		)
+		(pin "R.5"
+			(uuid "2218705f-c751-4983-a838-3c3616d99bab")
+		)
+		(pin "R.3"
+			(uuid "0f4bcf2d-ca62-4994-8c3e-5853288c1038")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "DBG1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:Speaker")
+		(at 134.62 210.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5fbb7b53-3ee9-42f3-b4a1-48dc0d3abeef")
+		(property "Reference" "LS1"
+			(at 151.13 209.5499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Speaker CMS-30204-18L200"
+			(at 151.13 212.0899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Same Sky CMS-30204-18L200."
+			(at 134.62 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "+"
+			(uuid "5093cfab-e89a-4f02-9104-fa48bdea8eac")
+		)
+		(pin "-"
+			(uuid "2c5e06dc-ee3b-41d4-b7a0-c390aa793b71")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "LS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:Potenziometro_Velocita")
+		(at 87.63 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7f695f14-272b-4a42-b47a-e8fee2fae206")
+		(property "Reference" "RV2"
+			(at 104.14 43.1799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Pot. velocità · 100 kΩ"
+			(at 104.14 45.7199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 87.63 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bourns PDB181-E420F-104B. Terminali fisici; pin 2 cursore."
+			(at 87.63 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "4f56b6ae-d9a7-4ca2-93b9-0eb157250997")
+		)
+		(pin "1"
+			(uuid "8670bbfb-0311-407e-a0a2-a8b9b0b86ff0")
+		)
+		(pin "3"
+			(uuid "1e7fc06a-729a-475f-9711-6ed7d82f0e32")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "RV2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:HumanSide")
+		(at 229.87 219.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "98a87efe-2310-417a-86da-d8d260d5f747")
+		(property "Reference" "PCB1"
+			(at 229.87 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Human Side PCB"
+			(at 229.87 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 229.87 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connettori esterni e header di prova della Human Side. Le sedi dei moduli montati sono interne."
+			(at 229.87 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "J8.8"
+			(uuid "84a7d93d-378b-40e4-9f98-ce68490d5874")
+		)
+		(pin "J7.6"
+			(uuid "075188de-7fc9-4947-8bb6-bd18aeaabb6d")
+		)
+		(pin "J12.2"
+			(uuid "1ff97327-6e29-491d-a18b-d0d724deb884")
+		)
+		(pin "J4.2"
+			(uuid "45026786-4f4e-402c-972e-0596b49e8f6d")
+		)
+		(pin "J8.14"
+			(uuid "379f4a84-0594-4605-9efe-163a1e7964d5")
+		)
+		(pin "J7.2"
+			(uuid "989bb3f2-8dc8-45e5-823b-5825dd9a79fc")
+		)
+		(pin "J9.2"
+			(uuid "e4b8e42e-a761-465a-b414-36a7ceffbc1f")
+		)
+		(pin "J13.1"
+			(uuid "657b0cf9-2cba-4ca5-a9dd-1b8472a9c68d")
+		)
+		(pin "J7.1"
+			(uuid "cf0403a7-2079-4c3c-9181-9ca3ce162f87")
+		)
+		(pin "J8.13"
+			(uuid "5bf6fcbd-1ecf-478f-bbc8-a62bea8e25d2")
+		)
+		(pin "J8.10"
+			(uuid "c0731c03-4153-4084-aec0-c1d67bc7fee8")
+		)
+		(pin "J13.2"
+			(uuid "079d7056-3415-43e9-aeeb-b0701ec4fa95")
+		)
+		(pin "J5.1"
+			(uuid "1c51eb72-ac84-4d96-8fbb-10c3338406c3")
+		)
+		(pin "J7.4"
+			(uuid "7da6881b-4de9-450a-9a50-5c6cfa137d15")
+		)
+		(pin "J8.3"
+			(uuid "827cd257-d35b-49fe-af54-c9e52089feac")
+		)
+		(pin "J8.11"
+			(uuid "821a7b38-cae0-4ce9-ac65-1a8240fc50d5")
+		)
+		(pin "J8.6"
+			(uuid "c50d7eed-2bd0-4567-8df9-7ff10ba0b00b")
+		)
+		(pin "J7.8"
+			(uuid "ae84040c-4853-4962-a7d4-337251c5f2fc")
+		)
+		(pin "J8.4"
+			(uuid "911e8451-a94c-419b-b274-92f633913563")
+		)
+		(pin "J7.5"
+			(uuid "8b6b8166-48b0-47f9-be70-b60b3726551d")
+		)
+		(pin "J8.12"
+			(uuid "d9420396-d023-4b56-b7ee-9170b6ce476b")
+		)
+		(pin "J6.2"
+			(uuid "17e16529-d47e-4b3e-b6a3-dea35f9e23d4")
+		)
+		(pin "J6.1"
+			(uuid "0c26c2d6-f1c5-4a4c-ac86-b43bd14f973d")
+		)
+		(pin "J8.1"
+			(uuid "9f54a847-e390-4e58-813d-2aa5c5fda481")
+		)
+		(pin "J7.9"
+			(uuid "3c3f4af4-878f-4afe-9121-2058b5eeeabe")
+		)
+		(pin "J7.7"
+			(uuid "ce8d04ed-334b-4d58-96c8-b5d64f4c4f9b")
+		)
+		(pin "J7.10"
+			(uuid "2c290a71-8141-4d73-a824-d7b47461410f")
+		)
+		(pin "J1.1"
+			(uuid "f9722fc8-c324-458f-b402-58c81b6b63a8")
+		)
+		(pin "J1.2"
+			(uuid "c7b95d98-88c1-43af-bdc5-aeeb0b5aa822")
+		)
+		(pin "J2.1"
+			(uuid "7f77fc72-bb65-495e-ac3e-d7c538bec981")
+		)
+		(pin "J2.2"
+			(uuid "8c748c98-fe8c-4975-b2f3-b297c8e725cb")
+		)
+		(pin "J3.1"
+			(uuid "bab861aa-0c72-4b51-b7c0-762152486a10")
+		)
+		(pin "J3.2"
+			(uuid "f2d0ec50-53c5-4e19-9c36-3dd8c839a240")
+		)
+		(pin "J4.1"
+			(uuid "6a2be210-fda2-42e3-90b0-8d78ccf8f0ab")
+		)
+		(pin "J12.1"
+			(uuid "2b5a35e3-a81b-421d-944e-9b37f4d76e63")
+		)
+		(pin "J7.3"
+			(uuid "132796b9-8472-443b-9aac-5499f8dbb479")
+		)
+		(pin "J8.2"
+			(uuid "e265b0f8-138c-4f67-be8e-75e8ecb932ca")
+		)
+		(pin "J9.1"
+			(uuid "3b4fb1df-18d0-4184-8fef-8012f1798028")
+		)
+		(pin "J5.2"
+			(uuid "22de8c49-0540-42af-821b-90cfbc3c132e")
+		)
+		(pin "J8.9"
+			(uuid "b08c3624-236c-4030-a035-e117b4803813")
+		)
+		(pin "J8.7"
+			(uuid "3befcacd-cc03-4253-b133-5e9c82b94697")
+		)
+		(pin "J8.5"
+			(uuid "202396ce-cacb-4980-890a-b818af129efc")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "PCB1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:Potenziometro_Posizione")
+		(at 88.9 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a6e3466e-2ef6-4345-ad88-5782759f77f1")
+		(property "Reference" "RV1"
+			(at 105.41 24.1299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Pot. posizione motore · 10 kΩ"
+			(at 105.41 26.6699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bourns PDB181-K420F-103B. Terminali fisici; pin 2 cursore."
+			(at 88.9 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9864af29-5992-4d61-9c15-a2930a359d78")
+		)
+		(pin "2"
+			(uuid "f34bf05a-34cf-4fed-8ca5-607f9eb22afe")
+		)
+		(pin "3"
+			(uuid "d48f7b22-46de-4b84-bd23-7b8648f6465b")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "RV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EFES_Cablaggio:RoadSide")
+		(at 40.64 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bcf99c04-048b-490e-8789-20bf6d9039bc")
+		(property "Reference" "PCB2"
+			(at 40.64 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Road Side PCB"
+			(at 40.64 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connettori esterni e header di prova della Road Side. Le sedi dei moduli montati sono interne."
+			(at 40.64 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "J8.2"
+			(uuid "df4a4e30-eeae-4fa2-91b7-373dd3ffed03")
+		)
+		(pin "J11.3"
+			(uuid "e6e359b4-1e7f-4032-9437-1e8d8b20bcfd")
+		)
+		(pin "J14.3"
+			(uuid "dbaaac98-5b13-42e4-a11c-c4e1cf4eff8c")
+		)
+		(pin "J1.2"
+			(uuid "537cb2aa-a571-48bf-b92d-05e24c806502")
+		)
+		(pin "J1.1"
+			(uuid "6afb7685-b908-4897-b232-6ff532b0f44f")
+		)
+		(pin "J14.2"
+			(uuid "dec2b679-34e5-4ff2-bf6d-cab744f514ab")
+		)
+		(pin "J8.1"
+			(uuid "0bb19e64-1195-40b4-8c33-4de7f48c69a0")
+		)
+		(pin "J15.1"
+			(uuid "4dfd9b65-f900-441c-a9d1-dff41ade836a")
+		)
+		(pin "J11.4"
+			(uuid "87ad36b1-d252-46ed-9aed-7e9dbde9cf39")
+		)
+		(pin "J11.9"
+			(uuid "6a3463df-6529-4753-b4de-9fd388846229")
+		)
+		(pin "J14.6"
+			(uuid "d3569e8f-79b4-474f-a47c-3d6e67638c8e")
+		)
+		(pin "J14.5"
+			(uuid "a67c8917-434d-4883-b031-0d808c1dcdab")
+		)
+		(pin "J11.2"
+			(uuid "0e35f208-c2ae-4439-bfd3-d1a4432f0094")
+		)
+		(pin "J14.4"
+			(uuid "779de524-d9e6-477b-b4f1-13cfa2405427")
+		)
+		(pin "J11.7"
+			(uuid "4a82189d-705f-441c-82da-f6c78a7b6454")
+		)
+		(pin "J12.2"
+			(uuid "c93ad031-0430-4cd6-a82a-0a7b0aec9951")
+		)
+		(pin "J9.1"
+			(uuid "c1450c9f-64bc-4670-b6fa-1ac75b07c083")
+		)
+		(pin "J14.10"
+			(uuid "53e8538b-cebe-4382-a069-ec7fb9f840a2")
+		)
+		(pin "J14.1"
+			(uuid "96028180-3b16-4126-97b8-c31285cc95ae")
+		)
+		(pin "J11.1"
+			(uuid "7cd9b644-ad44-4b91-9bab-4b7f75cd3b3b")
+		)
+		(pin "J9.2"
+			(uuid "705ea719-1005-4391-89aa-a22c518d6c6c")
+		)
+		(pin "J12.1"
+			(uuid "bdd56682-3a17-4065-997b-61981ec5e739")
+		)
+		(pin "J2.2"
+			(uuid "e1665853-a62e-45a9-9f7b-c98aef120dce")
+		)
+		(pin "J11.6"
+			(uuid "2b3768d7-54d8-48f4-96aa-09e2a2b78f3f")
+		)
+		(pin "J11.8"
+			(uuid "57828eab-0517-4e03-8479-b2db3557c342")
+		)
+		(pin "J13.1"
+			(uuid "bcbf18cc-f03d-4ea9-93cd-e417f9397c1e")
+		)
+		(pin "J14.8"
+			(uuid "37b38a00-ef1b-43b7-a0bc-de26b4d8ed99")
+		)
+		(pin "J14.7"
+			(uuid "34493855-8516-424b-b01a-7ee02d38b065")
+		)
+		(pin "J15.2"
+			(uuid "f5a3c20d-1d67-4b70-b0f0-7832b8d21562")
+		)
+		(pin "J10.1"
+			(uuid "7ac5d110-fc0a-4bfd-a5d6-614b2c1bec85")
+		)
+		(pin "J11.5"
+			(uuid "f403ede7-a47a-4886-af94-d714ffe9d1ee")
+		)
+		(pin "J14.9"
+			(uuid "4195c2d1-8804-410c-b11b-ed5e515bcaa3")
+		)
+		(pin "J2.1"
+			(uuid "2daa85f0-c634-4871-9b1c-0a6d42442c33")
+		)
+		(pin "J13.2"
+			(uuid "99156f08-5433-4ed9-a1a1-382587b31154")
+		)
+		(pin "J11.10"
+			(uuid "1469cd0f-612f-4a4a-a471-4cd1d1d29447")
+		)
+		(pin "J10.2"
+			(uuid "ce07823e-3ad4-4fac-8803-4e0a34a44376")
+		)
+		(instances
+			(project "EFES_System_Interconnect"
+				(path "/eb8d9ef5-c2d2-4ff6-b4b8-0fd09d4c210b"
+					(reference "PCB2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(label "VSIM_L"
+		(at 12.7 96.52 0)
+		(effects (font (size 0.9 0.9)) (justify right bottom))
+		(uuid "36ec9bf0-58a5-4eae-8982-1fbfbccb0f35")
+	)
+	(label "VSIM_L"
+		(at 67.31 41.91 0)
+		(effects (font (size 0.9 0.9)) (justify right bottom))
+		(uuid "9d6759e1-e7a8-4d67-af9a-1f6090358dc8")
+	)
+	(label "VSIM_SIG"
+		(at 12.7 91.44 0)
+		(effects (font (size 0.9 0.9)) (justify right bottom))
+		(uuid "c0746ef5-2901-422c-b5ae-b1c2cbec0dc3")
+	)
+	(label "VSIM_SIG"
+		(at 67.31 44.45 0)
+		(effects (font (size 0.9 0.9)) (justify right bottom))
+		(uuid "ef7084c6-8842-4ca9-8058-d96aa93ea11f")
+	)
+	(label "VSIM_H"
+		(at 12.7 101.6 0)
+		(effects (font (size 0.9 0.9)) (justify right bottom))
+		(uuid "3831c3d1-f158-4040-a38f-46eff1c9ea0c")
+	)
+	(label "VSIM_H"
+		(at 67.31 46.99 0)
+		(effects (font (size 0.9 0.9)) (justify right bottom))
+		(uuid "ded1f729-18c5-49c8-bfd7-a38da5b06168")
+	)
+	(embedded_fonts no)
+)

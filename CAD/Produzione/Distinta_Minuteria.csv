@@ -1,0 +1,41 @@
+﻿Categoria,Voce,Quantita,Note
+Minuteria,Albero Ø4 mm orizzontale,1,Taglio a misura dal CAD
+Minuteria,Albero Ø4 mm verticale,1,Taglio a misura dal CAD
+Minuteria,Albero Ø4 mm volante,1,Taglio a misura dal CAD
+Minuteria,Asse ruota Ø4 mm,2,Lunghezza da misurare sul montaggio
+Minuteria,Collare asse Ø4 mm,2,Include i due collari assiali del castelletto
+Minuteria,Cuscinetto 624ZZ 4×13×5 mm,4,Quote sedi da verificare
+Minuteria,"Dado M2,5 ISO4032",2,
+Minuteria,Dado M3 autobloccante DIN985,50,Ancoraggio del ponte alla lastra ABS · Ferramenta per montare entrambe le battute a corsa ridotta
+Minuteria,"Dado M3 esagonale h 2,4 mm",36,
+Minuteria,"Distanziale M2,5 F-F 10 mm",1,
+Minuteria,"Distanziale M2,5 F-F 12 mm",9,
+Minuteria,"Distanziale M2,5 F-F 8 mm",2,
+Minuteria,Grani del giunto flessibile,4,"Inclusi nel giunto, quantità modellata"
+Minuteria,Grano M3×3 per collare,2,
+Minuteria,Grano M3×4 per disco,1,
+Minuteria,Perno di sterzo,2,"Ingombro CAD, supporto da chiudere"
+Minuteria,Perno liscio Ø3 mm,1,"Rimovibile, per lo zero meccanico"
+Minuteria,"Rondella piana M2,5",24,
+Minuteria,"Rondella piana M2,5 Ø6 × 0,5 mm",4,
+Minuteria,"Rondella piana M3 Ø7 × 0,5 mm",167,Ferramenta per montare entrambe le battute a corsa ridotta
+Minuteria,"Spessore M2,5 h 0.80 mm",4,Rondella o spessore a misura
+Minuteria,"Spessore M2,5 h 1.00 mm",1,Rondella o spessore a misura
+Minuteria,Spessore M3 h 1.00 mm,4,Rondella o spessore a misura
+Minuteria,Spessore M3 h 1.55 mm,2,Rondella o spessore a misura
+Minuteria,Spessore M3 h 2.00 mm,2,Rondella o spessore a misura
+Minuteria,Spessore assiale tornito,2,"Due quote, vedere STEP del gruppo"
+Minuteria,"Tubetto giunto T Ø6 foro Ø3,5 × 53.60 mm",1,Tagliare e sbavare da tubo di metallo
+Minuteria,"Vite M2,5×12 ISO4762",2,
+Minuteria,"Vite M2,5×6 testa Ø4,5 × 2,5 mm",20,
+Minuteria,"Vite M2,5×8 testa Ø4,5 × 2,5 mm",4,
+Minuteria,Vite M3×10 ISO4762,4,
+Minuteria,Vite M3×12 ISO4762,32,
+Minuteria,Vite M3×14 ISO4762,6,
+Minuteria,Vite M3×16 ISO4762,22,
+Minuteria,Vite M3×20 ISO4762,8,
+Minuteria,Vite M3×25 ISO4762,7,Ancoraggio del ponte alla lastra ABS · Ferramenta per montare entrambe le battute a corsa ridotta
+Minuteria,"Vite M3×30 a croce testa bassa Ø5,4 × 1,95 mm",5,Scatola al ponte EiTech
+Minuteria,"Vite M3×40 a croce testa bassa Ø5,4 × 1,95 mm",1,Scatola al punto di fissaggio diretto
+Minuteria,Vite M3×6 ISO4762,2,
+Minuteria,Vite M3×70 ISO4762,1,

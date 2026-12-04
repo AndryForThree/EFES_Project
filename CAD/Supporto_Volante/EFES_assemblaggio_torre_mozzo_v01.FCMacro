@@ -686,8 +686,9 @@ def posizioni_battute_finecorsa(limite):
 
 
 def scritta_finecorsa(testo, raggio, angolo, z):
-    """Cifre a sette segmenti incise; nessun font o modulo esterno richiesto."""
+    """Cifre incise con la scritta disposta lungo il raggio della piastra."""
     w,h,t,passo = 1.3,2.4,0.35,1.65
+    scala = 2.0
     segmenti = {
         'a':(t,h-t,w-2*t,t), 'g':(t,(h-t)/2,w-2*t,t),
         'd':(t,0,w-2*t,t), 'f':(0,h/2+0.03,t,h/2-t-0.03),
@@ -702,9 +703,10 @@ def scritta_finecorsa(testo, raggio, angolo, z):
     for indice,cifra in enumerate(testo):
         for segmento in codici[cifra]:
             x,y,dx,dy = segmenti[segmento]
-            u = Part.makeBox(dx,dy,0.40,V(indice*passo+x-larghezza/2,y,0))
-            u.rotate(V(0,0,0),V(0,0,1),angolo+90)
-            u.translate(polare(raggio+h/2,angolo,z-0.35))
+            u = Part.makeBox(dx*scala,dy*scala,0.40,
+                V((indice*passo+x-larghezza/2)*scala,(y-h/2)*scala,0))
+            u.rotate(V(0,0,0),V(0,0,1),angolo+180)
+            u.translate(polare(raggio,angolo,z-0.35))
             utensili.append(u)
     return Part.makeCompound(utensili)
 
@@ -795,8 +797,10 @@ def genera_finecorsa(volante_base, quote, limite):
             cilindro(r_attacco-3.0,h_piastra+0.2,V(0,0,z_base-0.1)))
         piastra = piastra.fuse(cintura)
         for angolo in (0,90,180,270):
+            # Allarga i due raggi delle lamature per lasciare materiale verso le asole.
+            larghezza_raggio = 10.2 if angolo in (0,180) else 8.0
             piastra = piastra.fuse(capsula(polare(r_attacco,angolo,0),polare(r,angolo,0),
-                                          8.0,z_base,h_piastra))
+                                          larghezza_raggio,z_base,h_piastra))
         piastra = piastra.removeSplitter()
         innesti = [e for e in piastra.Edges if abs(e.BoundBox.ZLength-h_piastra)<1e-5
                    and abs(e.Length-h_piastra)<1e-5
@@ -834,9 +838,9 @@ def genera_finecorsa(volante_base, quote, limite):
             sede.rotate(V(0,0,0),V(0,0,1),angolo)
             piastra = piastra.cut(sede)
             etichetta = int(round(min(angolo,360-angolo)-10))
-            piastra = piastra.cut(scritta_finecorsa(str(etichetta),r+4.7,angolo+10,z_piastra))
+            piastra = piastra.cut(scritta_finecorsa(str(etichetta),r+2.25,angolo+10,z_piastra))
         piastra = piastra.cut(cilindro(diametro_foro_zero/2,h_piastra+0.2,V(r_zero,0,z_base-0.1)))
-        piastra = piastra.cut(scritta_finecorsa('0',r+4.7,10,z_piastra))
+        piastra = piastra.cut(scritta_finecorsa('0',r+2.25,10,z_piastra))
         # Linea fissa lunga, direttamente sotto il bordo del dente (luce 0.6 mm).
         tacca = Part.makeBox(r_esterno-r_zero,0.6,0.4,V(r_zero,-0.3,z_piastra-0.35))
         piastra = piastra.cut(tacca).removeSplitter()
@@ -1744,6 +1748,9 @@ if serve_finecorsa:
     gruppo_finecorsa.addProperty('App::PropertyFloat','AngoloPerLato','Configurazione')
     gruppo_finecorsa.AngoloPerLato = finecorsa_angolo_per_lato
     gruppo_finecorsa.setEditorMode('AngoloPerLato',1)
+    gruppo_finecorsa.addProperty('App::PropertyInteger','BattuteDaStampare','Produzione')
+    gruppo_finecorsa.BattuteDaStampare = (2 if mostra_battuta_finecorsa_2
+        else int(mostra_battuta_finecorsa_1))
     gruppo_finecorsa.addProperty('App::PropertyString','Regolazione','Configurazione')
     gruppo_finecorsa.Regolazione = 'Spostare le battute nei fori marcati 90/110/130/150/170; 170 usa una battuta sola.'
     # Lunghezze sotto testa: pacco serrato, due rondelle da 0.5,
@@ -1753,6 +1760,8 @@ if serve_finecorsa:
         (quota_supporto_superiore+sede_rondella_profondita)+6.0)
     lunghezza_viti_battute = lunghezza_standard_m3(z_fc['z_battuta_top']-0.6-
         (z_fc['z_base']+0.6)+6.0)
+    gruppo_finecorsa.addProperty('App::PropertyInteger','LunghezzaViteBattuta','Produzione')
+    gruppo_finecorsa.LunghezzaViteBattuta = lunghezza_viti_battute
     gruppo_finecorsa.addProperty('App::PropertyString','Ferramenta','Configurazione')
     gruppo_finecorsa.Ferramenta = ('Piastra: 2 nuove M3x%d, 2 dadi M3 e 4 rondelle; '
         'battute: M3x%d, un dado M3 e due rondelle per ogni battuta montata.' %
@@ -1806,6 +1815,22 @@ parti_export = [obj for obj in doc.Objects
                 if obj.TypeId == 'Part::Feature' and not obj.Shape.isNull()]
 for file_step in dict.fromkeys((file_step_locale, file_step_pcb)):
     ImportGui.export(parti_export,str(file_step))
+import runpy
+produzione_efes = runpy.run_path(str(cartella.parent / 'produzione.py'))
+CARTELLA_PRODUZIONE = globals().get('CARTELLA_PRODUZIONE', produzione_efes['RADICE'])
+nomi_stampa = (
+    'Supporto_Torre', 'Ghiera_Superiore', 'Ghiera_Inferiore', 'Mozzo_Magnete',
+    'Cappellotto_Mozzo_Magnete', 'Volante_Tre_Razze', 'Collare_Assiale_Inferiore',
+    'Collare_Assiale_Superiore', 'Finecorsa_Piastra',
+)
+parti_stampa = [(nome, doc.getObject(nome).Shape, 1)
+                for nome in nomi_stampa if doc.getObject(nome) is not None]
+if serve_finecorsa and gruppo_finecorsa.BattuteDaStampare:
+    # La battuta locale è comune a tutte le posizioni sulla piastra.
+    parti_stampa.append(('Finecorsa_Battuta', geometria_finecorsa['battuta_locale'],
+                         gruppo_finecorsa.BattuteDaStampare))
+produzione_efes['esporta_parti'](cartella / 'produzione', CARTELLA_PRODUZIONE, 'Volante',
+    parti_stampa)
 App.Console.PrintMessage('STEP locale aggiornato: %s\n' % file_step_locale)
 App.Console.PrintMessage('STEP PCB aggiornato: %s\n' % file_step_pcb)
 Gui.activeDocument().activeView().viewAxonometric()
