@@ -1,147 +1,98 @@
-# Asset ST7789: PNG/SVG -> C o binario
+# Generatore grafico: PNG/SVG → C, immagini raw e KiCad
 
-`generate_assets.py` sostituisce il vecchio convertitore SSD1306. Richiede
-Pillow (CairoSVG per gli SVG, Shapely e FontTools per i footprint) e legge `assets.json`. Genera `assets_generated.h`
-e `.c` per gli asset interni, file `.bin` per quelli destinati alla Flash esterna. Nessun file
-custom viene cercato o modificato dal Python. Ogni esecuzione rigenera l'intero
-registro. Il Makefile esegue lo stesso comando, senza build del firmware.
+Il comando completo, dalla radice del progetto, è:
 
-Mettere i PNG o gli SVG sorgenti in `source/`, conservando gli originali.
-Poi compilare la lista nel JSON, per esempio:
+```sh
+make -C Firmware/Scripts
+```
+
+Per rigenerare soltanto immagini, array C e footprint:
+
+```sh
+make -C Firmware/Scripts/SymbolsGeneration
+```
+
+`generate_assets.py` legge `assets.json` e converte i sorgenti in `source/`.
+`generate_kicad.py` converte le varianti della sezione `kicad` in footprint.
+Nessuno dei due costruisce il pacchetto Flash: `../prepare_assets.py` raccoglie
+immagini e audio e genera catalogo, header degli ID e pacchetto finale.
+Vedi [la guida generale](../README.md) per il flusso completo e il formato Flash.
+
+## File da modificare e destinazioni
+
+Mettere PNG/SVG in `source/` ed elencarli nel JSON:
 
 ```json
 {
-  "output_dir": "../../EFES_FW_HumanSide/customLibs/ST7789/Assets",
-  "binary_output_dir": "../../ExternalFlash/Assets",
-  "assets": [
-    {
-      "name": "STEERING_WHEEL",
-      "file": "source/steering_wheel.png",
-      "size": 80,
-      "output": "c",
-      "format": "palette4_alpha4"
-    },
-    {
-      "name": "STARTUP",
-      "file": "source/startup.svg",
-      "size": [320, 240],
-      "output": "bin",
-      "format": "rgb565",
-      "background": "#091322"
-    }
-  ]
+  "name": "MY_LOGO",
+  "id": 7,
+  "file": "source/my_logo.svg",
+  "size": [160, 80],
+  "output": "bin",
+  "format": "rgb565",
+  "preview": true
 }
 ```
 
-Non ci sono immagini sostitutive. Il nome deve
-essere un identificatore C maiuscolo e univoco, senza il prefisso ASSET_.
-I percorsi sono relativi al JSON, oppure assoluti; i file possono essere PNG
-oppure SVG. Per usare un SVG basta indicarlo in `file`, per esempio
-`"file": "source/logo.svg"`; il resto della configurazione resta uguale.
+- `output: "c"`: array e descrittori in `assets_generated.[ch]`, nella memoria interna
+- `output: "bin"`: immagine raw e voce nell'indice `assets.json`, per il preparatore Flash
+- `output_dir`: cartella degli array C, attualmente `../../EFES_FW_HumanSide/customLibs/ST7789/Assets`
+- `binary_output_dir`: cartella delle immagini raw, attualmente `../../ExternalFlash/Images`
+- `preview_dir`: anteprime dei pixel effettivamente esportati, dopo la quantizzazione
 
-Gli SVG vengono rasterizzati direttamente alla risoluzione richiesta e
-convertiti in RGBA in memoria. Da quel punto seguono la stessa conversione
-dei PNG; non viene creato un PNG intermedio sul disco. Usare un `viewBox`
-corretto per mantenere le proporzioni. Senza `size` si usano le dimensioni
-intrinseche dello SVG: specificarle nel file oppure indicare `size` nel JSON.
-Per risultati portabili usare SVG autosufficienti e convertire eventuali
-scritte in tracciati.
+Percorsi relativi al JSON o assoluti. I nomi sono identificatori C maiuscoli
+univoci, senza prefisso. Gli ID sono richiesti solo per `output: "bin"` e devono
+essere univoci anche rispetto all'audio. Non cambiare né riutilizzare un ID.
+`enabled: false` esclude un'immagine esterna ma conserva il suo ID nell'indice
+per generare l'enum; il sorgente non viene letto. Il preparatore verifica gli ID.
 
-I PNG RGB vengono normalizzati in RGBA in memoria, senza una copia sorgente
-aggiuntiva. Dipendenze: `python3 -m pip install -r requirements.txt` nell'ambiente
-Python usato per il generatore. I soli PNG continuano a richiedere soltanto Pillow.
+Gli indici, i binari, gli array C e i footprint sono generati: modificare sempre
+sorgenti e JSON. Quando si disabilita o rimuove un'immagine esterna, il generatore
+elimina solo i vecchi binari elencati nel proprio indice, preservando gli altri file.
+
+## Dimensioni e conversione
+
+PNG RGB/RGBA e SVG seguono la stessa conversione in memoria. Gli SVG vengono
+rasterizzati direttamente alle dimensioni richieste con CairoSVG, senza PNG
+intermedi su disco. Usare SVG autosufficienti con viewBox e scritte in tracciati.
+
+`size` accetta un lato oppure `[larghezza, altezza]`: proporzioni mantenute e
+immagine centrata in un riquadro di quelle dimensioni. Senza `size` rimangono
+le dimensioni intrinseche del sorgente. Non c'è scaling nel renderer C.
+Per creare più misure, aggiungere voci con nomi e ID diversi ma stesso sorgente.
 
 ```sh
-cd ~/Scuola/EFES_Project/Firmware/Scripts/SymbolsGeneration
-python3 generate_assets.py
-python3 generate_assets.py --size 72
+cd Firmware/Scripts/SymbolsGeneration
+.venv/bin/python generate_assets.py --size 72
+.venv/bin/python generate_assets.py --config /percorso/assets.json
 ```
 
-`--size N` ha precedenza sulle dimensioni nel JSON. Il resize viene fatto prima
-della conversione, con Lanczos, mantenendo le proporzioni e centrando l'immagine
-in un quadrato trasparente NxN. Se size manca sia nella CLI sia nella voce JSON,
-si conservano esattamente le dimensioni originali. Per esportare 64, 72 e 80 px
-insieme, creare tre voci con nomi diversi, stesso file e size differenti.
-Non c'è scaling nel renderer C.
+`--size` prevale sul JSON. `--output` e `--binary-output` cambiano le cartelle
+degli array C e dei raw per quella esecuzione. Per il flusso completo impostare
+le destinazioni nel JSON, così il preparatore trova automaticamente l'indice.
+Questi comandi parziali non aggiornano il pacchetto finale né l'header degli ID esterni.
 
-Nel JSON `size` accetta anche `[larghezza, altezza]`: riquadro esatto,
-proporzioni mantenute e immagine centrata. Il comando `--size N` continua a
-imporre un quadrato a tutte le voci. Senza `output` e `format` rimangono i
-default `c` e `palette4_alpha4`, compatibili con i vecchi JSON.
+## Formati
 
-`--config /percorso/assets.json` e `--output /percorso/Assets` cambiano input
-e cartella di destinazione. Il Python non modifica CMake o il codice della UI.
-`--binary-output` cambia la cartella dei binari. Nel JSON `output_dir` e
-`binary_output_dir` configurano le due cartelle una volta sola, con percorsi
-relativi al JSON; gli argomenti CLI hanno precedenza.
+`output` e `format` sono indipendenti. Default: `c` e `palette4_alpha4`.
 
-## Formati e destinazioni
+| Formato | Codifica |
+| --- | --- |
+| palette4_alpha4 | 16 colori RGB565 per immagine; un byte per pixel, indice nel nibble alto e alpha a 16 livelli nel basso |
+| rgb565 | Due byte per pixel, MSB prima, senza trasparenza; composizione sul `background` del JSON, nero se omesso |
 
-`output` e `format` sono indipendenti: entrambi i formati sono esportabili
-come C o binario. Tutti i file binari restano esclusi dal registro C.
-`output: "bin"` prepara un file sul PC: non programma la memoria né invia
-dati UART. Il programma di caricamento e la lettura nel firmware applicativo
-sono passaggi separati ancora da implementare.
+La quantizzazione a palette usa median-cut senza dithering; Lanczos conserva le
+semitrasparenze nel resize. Ogni palette occupa 32 byte. Nei raw, la palette RGB565
+è MSB prima, seguita dai pixel indice/alpha; gli RGB565 contengono solo pixel.
+Non ci sono intestazioni per immagine: dimensioni e formato sono nell'indice generato.
 
-### `palette4_alpha4`
+Gli array C a palette usano il registro `Assets` e `ST7789_DrawAsset` esistenti.
+Gli eventuali array C RGB565 usano il registro separato `RGB565Assets`:
+non sono `GraphicAsset` e non si passano a `ST7789_DrawAsset`. I byte sono già
+in ordine SPI; rispettare il contratto di `ST7789_DrawImage` o ricomporre i colori
+come `(data[2*i] << 8) | data[2*i+1]` per le API che richiedono valori RGB565 nativi.
 
-- Tutti i 16 indici sono disponibili per i colori, inclusi i pixel semitrasparenti.
-- Quantizzazione median-cut, senza dithering; palette di 16 valori RGB565.
-- Alpha del PNG arrotondato a 16 livelli: 0 trasparente, 15 opaco.
-  Il resize Lanczos conserva le semitrasparenze dei bordi prima della conversione.
-- Un byte per pixel: indice colore nel nibble alto, alpha nel nibble basso.
-  Righe consecutive, stride uguale alla larghezza in byte.
-- Palette, bitmap e descrittori sono `const`, conservati nella Flash.
-
-Un asset 80x80 occupa 6400 byte di bitmap + 32 di palette, oltre al descrittore.
-La palette usa valori RGB565 nativi: il renderer prepara i byte SPI nei propri
-buffer, senza decomprimere l'immagine intera in RAM.
-
-Ogni immagine ha una propria palette da 32 byte. Il registro C e il renderer
-esistenti `Assets` / `ST7789_DrawAsset` rimangono invariati per questo formato.
-
-### `rgb565`
-
-Due byte per pixel, prima il byte più significativo, senza palette né alpha.
-La trasparenza viene composta su `background` (nero se omesso).
-320×240 occupa 153600 byte di pixel. Per `output: "c"` i dati vengono raccolti
-nel registro separato `RGB565Assets`, con descrittori `RGB565Asset`: non sono
-`GraphicAsset` e non si passano a `ST7789_DrawAsset`. I byte sono già in ordine
-SPI, coerente con `ST7789_DrawImage`; resta al chiamante rispettare il contratto
-di quell'API, oppure usare `ST7789_DrawRectanglePixels` con un callback che
-ricomponga ciascun colore come `(data[2*i] << 8) | data[2*i+1]`.
-
-### File binario, versione 1
-
-Ogni `NOME.bin` contiene un'intestazione di **24 byte**, seguita dal payload.
-Campi dell'intestazione in little-endian, senza padding:
-
-| Offset | Tipo | Significato |
-| --- | --- | --- |
-| 0 | 4 byte | Magic ASCII `EFAS` |
-| 4 | uint8 | Versione: 1 |
-| 5 | uint8 | Formato: 1 = palette4_alpha4, 2 = rgb565 |
-| 6 | uint16 | Larghezza |
-| 8 | uint16 | Altezza |
-| 10 | uint16 | Colori palette: 16 oppure 0 |
-| 12 | uint32 | Numero di byte dei pixel |
-| 16 | uint32 | Numero di byte del payload, inclusa eventuale palette |
-| 20 | uint32 | CRC-32 IEEE del payload (`zlib.crc32`) |
-
-Payload a palette: 16 colori RGB565 **big-endian** (32 byte), poi i pixel
-indice/alpha. Payload RGB565: soltanto i pixel **big-endian**. Pixel sempre
-per righe, dall'alto a sinistra, senza padding. Una splash RGB565 320×240
-produce quindi un file da **153624 byte**, intestazione inclusa.
-Il firmware dovrà interpretare/saltare l'intestazione: il file intero non è
-un'immagine raw da passare direttamente al display.
-
-`assets_binary.json`, generato nella stessa cartella, elenca i file da inviare
-dal PC. Non assegna indirizzi nella Flash: la disposizione verrà definita
-con il programma di caricamento. Quando si rimuove/rinomina un asset, il
-generatore elimina solo i vecchi binari elencati nel precedente indice;
-preserva gli altri file della cartella.
-
-Verifica con `make check` (o `python3 -m unittest -v test_generate_assets`).
+Preparazione Python e test: vedi [la guida generale](../README.md).
 
 ## Logo SBW importato
 
@@ -174,19 +125,20 @@ python3 -m venv .venv
 Poi, dalla radice del progetto, un solo comando:
 
 ```sh
-make -C Firmware/Scripts/SymbolsGeneration
+make -C Firmware/Scripts
 ```
 
 Il Makefile sceglie `.venv` se presente. La configurazione esistente aggiunge:
 
-| Output binario | Pixel | Formato | Byte, intestazione inclusa |
+| Asset nel pacchetto | Pixel | Formato | Byte dei dati |
 | --- | --- | --- | --- |
-| `SBW_SYMBOL_64.bin` | 64×64 | palette4_alpha4 | 4152 |
-| `SBW_SYMBOL_96.bin` | 96×96 | palette4_alpha4 | 9272 |
-| `SBW_LOGO.bin` | 240×180 | rgb565, fondo bianco | 86424 |
-| `SBW_STARTUP.bin` | 320×240 | rgb565 | 153624 |
+| `SBW_SYMBOL_64` | 64×64 | palette4_alpha4 | 4128 |
+| `SBW_SYMBOL_96` | 96×96 | palette4_alpha4 | 9248 |
+| `SBW_LOGO` | 240×180 | rgb565, fondo bianco | 86400 |
+| `SBW_STARTUP` | 320×240 | rgb565 | 153600 |
 
-Sono in `Firmware/ExternalFlash/Assets/`, esclusi dal registro C: nessuna nuova
+I dati intermedi sono in `Firmware/ExternalFlash/Images/`; il preparatore
+li raccoglie con gli audio in `Firmware/ExternalFlash/assets.bin`. Sono esclusi dal registro C: nessuna nuova
 immagine viene collegata al firmware o mostrata automaticamente all'avvio.
 Le icone C precedenti continuano a essere generate come prima.
 Le voci con `preview: true` producono PNG dei pixel effettivamente esportati

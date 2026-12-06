@@ -2305,7 +2305,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3550,7 +3550,7 @@
 			(pin passive line
 				(at -3.81 -13.97 0)
 				(length 3.81)
-				(name "Pin_9"
+				(name "Pin_11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3568,7 +3568,7 @@
 			(pin passive line
 				(at 8.89 -13.97 180)
 				(length 3.81)
-				(name "Pin_10"
+				(name "Pin_12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3586,7 +3586,7 @@
 			(pin passive line
 				(at -3.81 -16.51 0)
 				(length 3.81)
-				(name "Pin_9"
+				(name "Pin_13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3604,7 +3604,7 @@
 			(pin passive line
 				(at 8.89 -16.51 180)
 				(length 3.81)
-				(name "Pin_10"
+				(name "Pin_14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4175,6 +4175,8 @@
 		)
 		(property "PN" "PN-MY-STOCK_Display_GMT024-10_V2.1"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -6272,6 +6274,8 @@
 		)
 		(property "PN" "PN-MY-STOCK_FLASH_W25Q32_DevBoard"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -7291,6 +7295,8 @@
 		)
 		(property "PN" "PN-MY-STOCK_H-BRIDGE_DRV8874_DevBoard"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(hide yes)
 			(effects
 				(font
@@ -13383,7 +13389,7 @@
 				)
 			)
 		)
-		(property "Description" "TVS for CAN, 24 V reverse, 33 V max during ESD discharge"
+		(property "Description" "TVS for CAN, 24 V reverse stand-off, 33 V typ. clamping at 12 A (8/20 us)"
 			(at 0.762 7.62 0)
 			(show_name no)
 			(do_not_autoplace no)

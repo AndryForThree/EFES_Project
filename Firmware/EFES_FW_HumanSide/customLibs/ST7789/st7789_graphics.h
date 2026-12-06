@@ -3,7 +3,7 @@
 
 #include "st7789.h"
 
-/* Private bridge between the controller commands and the drawing engine. */
+/* Private bridge between the controller commands and the drawing engine */
 void ST7789_GraphicsReset(void);
 void ST7789_GraphicsReady(void);
 void ST7789_BeginWindow(uint16_t x0, uint16_t y0,

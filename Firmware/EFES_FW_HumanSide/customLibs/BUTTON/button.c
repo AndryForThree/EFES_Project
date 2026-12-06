@@ -29,7 +29,7 @@ typedef struct {
 	bool overflow;
 } button_event_queue_t;
 
-// CubeMX owns GPIO configuration. Every button needs its own EXTI line.
+// CubeMX owns GPIO configuration. Every button needs its own EXTI line
 static const button_config_t button_config[BUTTON_ID_COUNT] = {
 	[BUTTON_OK] = {BUTTON_OK_GPIO_Port, BUTTON_OK_Pin},
 	[BUTTON_UP] = {BUTTON_UP_GPIO_Port, BUTTON_UP_Pin},
@@ -163,7 +163,7 @@ void BUTTON_init (void) {
 		// Initialize the button state structure with all 0's
 		buttons[buttonID] = (button_state_t){0};
 
-		// Ignore a button held at startup until it has been released.
+		// Ignore a button held at startup until it has been released
 		bool isCurrentlyPressed = button_isPressed_noDebounce(buttonID);
 		buttons[buttonID].stable_state = isCurrentlyPressed;
 		buttons[buttonID].long_press_defined = true;
@@ -273,7 +273,7 @@ void button_timerElapsedISR (void) {
 		
 		// Handle the current button debouncing
 		if (buttons[buttonID].isDebouncing) {
-			// Restart the debounce interval whenever the sampled level changes.
+			// Restart the debounce interval whenever the sampled level changes
 			bool isCurrentlyPressed = button_isPressed_noDebounce(buttonID);
 			if (isCurrentlyPressed != buttons[buttonID].debounce_state) {
 				buttons[buttonID].debounce_state = isCurrentlyPressed;
@@ -285,7 +285,7 @@ void button_timerElapsedISR (void) {
 			// Check if I reached the debouncing threshold
 			if (buttons[buttonID].debounce_cnt >= debounce_ticks_threshold) {
 				
-				// Commit only after consecutive samples confirmed the same state.
+				// Commit only after consecutive samples confirmed the same state
 				if (isCurrentlyPressed != buttons[buttonID].stable_state) {
 					// Commit the Button state after debouncing
 					buttons[buttonID].stable_state = isCurrentlyPressed;
@@ -309,7 +309,7 @@ void button_timerElapsedISR (void) {
 			}
 		}
 
-		// Wait for release debounce before deciding whether a press is long.
+		// Wait for release debounce before deciding whether a press is long
 		bool waiting_long = (	(buttons[buttonID].stable_state)	&& 		// Long Press is evaluated only if the Stable state is PRESSED
 								(!buttons[buttonID].long_press_defined));					// Long Press is evalueted just one time && !buttons[buttonID].isDebouncing &&
 		

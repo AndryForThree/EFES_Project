@@ -24,4 +24,8 @@ void music_process(void);
 void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, uint16_t loop_wait_ms);
 void music_stop(void);
 
+// Set the master gain for newly generated samples. 0 mutes, 1000 is full volume
+// Values above 1000 are limited to full volume, which is the default
+void music_setVolume(uint16_t gain_perMille);
+
 #endif

@@ -1,2 +1,3 @@
-Mettere qui i PNG RGBA sorgenti, anche ad alta risoluzione, e conservare le
-relative licenze. Elencarli in `../assets.json`; size è opzionale per ogni voce.
+Mettere qui i PNG RGB/RGBA e gli SVG sorgenti, conservando originali e licenze.
+Elencarli in `../assets.json`: dimensioni, formato, destinazione e ID degli asset esterni.
+I file generati non vanno messi in questa cartella; vedere `../../README.md`.

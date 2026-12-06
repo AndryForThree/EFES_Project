@@ -2,6 +2,7 @@
 #include "UI_private.h"
 #include "st7789.h"
 #include <stdio.h>
+#include <string.h>
 
 typedef struct {
 	App_View render_view;
@@ -31,16 +32,25 @@ static bool ViewChanged(const App_View *view)
 		view->confirm_ok != settings.drawn_view.confirm_ok;
 }
 
-static void FormatMenuPath(const App_Menu *menu)
-{
+static void FormatMenuPath(const App_Menu* menu) {
 	settings.path[0] = '\0';
 	while (menu != NULL) {
-		if (settings.path[0] == '\0') {
-			snprintf(settings.text, sizeof(settings.text), "%s", menu->title);
-		} else {
-			snprintf(settings.text, sizeof(settings.text), "%s > %s", menu->title, settings.path);
+		const char* separator = "";
+		if (settings.path[0] != '\0') {
+			separator = " > ";
 		}
-		snprintf(settings.path, sizeof(settings.path), "%s", settings.text);
+		snprintf(settings.text, sizeof(settings.text), "%s%s", menu->title, separator);
+
+		// Append only the part of the existing path that fits
+		size_t prefix_length = strlen(settings.text);
+		size_t path_length = strlen(settings.path);
+		size_t available = sizeof(settings.text) - prefix_length - 1;
+		if (path_length > available) {
+			path_length = available;
+		}
+		memcpy(settings.text + prefix_length, settings.path, path_length);
+		settings.text[prefix_length + path_length] = '\0';
+		strcpy(settings.path, settings.text);
 		menu = menu->parent;
 	}
 }

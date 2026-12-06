@@ -105,7 +105,7 @@ typedef struct {
 	Sensor_State		sensor;
 	RoadFeedback_State	road;
 	Operating_State		operating;
-	App_DriveMode		drive_mode; /* App-owned: selected by MODE. */
+	App_DriveMode		drive_mode; /* App-owned: selected by MODE */
 
 } App_View;
 

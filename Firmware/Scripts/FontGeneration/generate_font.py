@@ -14,6 +14,34 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = SCRIPT_DIR.parents[1] / "EFES_FW_HumanSide/customLibs/ST7789/Fonts"
 
 
+def select_characters(spec, chars):
+    flags = ("uppercase", "lowercase", "digits", "symbols")
+    if any(spec.get(flag, 0) not in (0, 1) for flag in flags):
+        raise SystemExit(f'Character flags must be 0 or 1 for {spec["name"]}')
+
+    if any(spec.get(flag, 0) for flag in flags):
+        return {
+            char for char in chars
+            if (spec.get("uppercase", 0) and char.isalpha() and char.isupper())
+            or (spec.get("lowercase", 0) and char.isalpha() and char.islower())
+            or (spec.get("digits", 0) and char.isdecimal())
+            or (spec.get("symbols", 0) and char.isprintable() and not char.isalnum())
+        }
+
+    # Keep the full range for fonts with no filter settings
+    if "characters" not in spec and not any(flag in spec for flag in flags):
+        return set(chars)
+
+    selected = spec.get("characters", "")
+    if not isinstance(selected, str):
+        raise SystemExit(f'characters must be a string for {spec["name"]}')
+    outside_range = set(selected) - set(chars)
+    if outside_range:
+        raise SystemExit(f'Characters outside the range for {spec["name"]}: '
+                         f'{"".join(sorted(outside_range))!r}')
+    return set(selected)
+
+
 def generate_font(spec, base_dir):
     name = spec["name"]
     size = spec["size"]
@@ -30,6 +58,7 @@ def generate_font(spec, base_dir):
     with path.open("rb") as font_file:
         font = ImageFont.truetype(font_file, size=size)
     chars = [chr(code) for code in range(first, last + 1)]
+    selected = select_characters(spec, chars)
     boxes = [font.getbbox(char) for char in chars]
 
     top = min(box[1] for box in boxes)
@@ -40,6 +69,10 @@ def generate_font(spec, base_dir):
     for char, box in zip(chars, boxes):
         width = box[2] - box[0]
         height = box[3] - box[1]
+        # Keep the slot and advance for characters without a bitmap
+        if char not in selected:
+            width = 0
+            height = 0
         glyphs.append({
             "offset": len(data),
             "width": width,
@@ -119,8 +152,10 @@ def make_source(fonts):
     ]
     for font in fonts:
         lines.append(f'static const uint8_t data_{font["name"]}[] = {{')
-        for offset in range(0, len(font["data"]), 16):
-            values = ", ".join(f"0x{value:02X}" for value in font["data"][offset:offset + 16])
+        # Keep the C array valid even when no glyph has pixels
+        data = font["data"] or [0]
+        for offset in range(0, len(data), 16):
+            values = ", ".join(f"0x{value:02X}" for value in data[offset:offset + 16])
             lines.append(f"    {values},")
         lines.extend(["};", ""])
         lines.append(f'static const FontGlyph glyphs_{font["name"]}[] = {{')

@@ -115,7 +115,7 @@ typedef struct {
 	uint16_t	unit_width;
 } UI_DeveloperMode;
 
-// First draw writes labels and value; subsequent requests update only the value.
+// First draw writes labels and value; subsequent requests update only the value
 void UI_DeveloperMode_startRendering(UI_DeveloperMode *developer_mode, uint32_t elapsed_ms, bool first_draw);
 bool UI_DeveloperMode_render(UI_DeveloperMode *developer_mode);
 
@@ -127,7 +127,7 @@ bool UI_DeveloperMode_render(UI_DeveloperMode *developer_mode);
 
 #define SEGMENTED_BAR_MAX_DECIMAL_PLACES	3
 
-// Appearance and numeric range selected by the page; zero is at the center.
+// Appearance and numeric range selected by the page; zero is at the center
 typedef struct {
 	uint16_t	x, y;				// Top-left corner of the entire item, including labels
 	uint16_t	width, height;		// Total dimensions of the item, including labels
@@ -233,7 +233,7 @@ typedef struct {
 	uint32_t		version;						// Counter incremeneted at each new sample (so I know when the data changes)
 } UI_Trace;
 
-// Runtime state and storage belong to the graph item.
+// Runtime state and storage belong to the graph item
 typedef struct {
 	// UI Graph Item configuration (and parameters directly computed from Config.)
 	UI_GraphConfig	config;						// General configuration of the Graph

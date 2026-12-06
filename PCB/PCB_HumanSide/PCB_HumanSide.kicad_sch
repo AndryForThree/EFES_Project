@@ -2300,7 +2300,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3524,6 +3524,8 @@
 			)
 			(property "PN" "PN-MY-STOCK_Display_GMT024-10_V2.1"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
@@ -3995,6 +3997,8 @@
 			)
 			(property "PN" "PN-MY-STOCK_FLASH_W25Q32_DevBoard"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
@@ -5033,6 +5037,8 @@
 			)
 			(property "PN" "PN-MY-STOCK_STM32G431_WeAct"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
@@ -6232,7 +6238,7 @@
 					)
 				)
 			)
-			(property "Description" "TVS for CAN, 24 V reverse, 33 V max during ESD discharge"
+			(property "Description" "TVS for CAN, 24 V reverse stand-off, 33 V typ. clamping at 12 A (8/20 us)"
 				(at 0.762 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7352,7 +7358,7 @@
 		)
 		(uuid "110dd159-dbee-4780-ae2a-8aeb81fff457")
 	)
-	(text "DEFAULT: Mounted"
+	(text "DEFAULT: 0 Ohm Mounted"
 		(exclude_from_sim no)
 		(at 190.5 58.674 0)
 		(effects
@@ -7757,6 +7763,17 @@
 			(justify left)
 		)
 		(uuid "bbd151a5-43f6-48f7-9c54-0cf3fa36dbae")
+	)
+	(text "DAC amplitude limit\n\nThe PAM8301 drives the 8 Ω speaker differentially with a voltage gain\nof 24 dB (Av = 10^(24/20) = 15.85). The speaker is rated for 1 W continuous.\n\nFor a sine wave, using nominal speaker impedance and amplifier gain:\n\n    P_speaker = V_speaker,pk² / (2 · R_speaker)\n    V_speaker,pk,max = sqrt(2 · 8 Ω · 1 W) = 4.00 V\n    V_DAC,pp,max = 2 · V_speaker,pk,max / Av = 0.505 Vpp\n\nLimit the DAC sine wave to about 0.50 Vpp,"
+		(exclude_from_sim no)
+		(at 410.718 43.942 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left)
+		)
+		(uuid "bf1e91d8-208c-49f9-9e64-11e30462a3e1")
 	)
 	(text "TVS diode is used to improve the ESD strike resistance of the \nCAN tranciver. It allows to withstand automotive standard ISO \n10605 30kV stikes, in comparison to the 8kV strikes for which \nthe CAN tranciver is rated. \n\nTVS diode must be placed as close as possible the CAN connector \ntoprotect efficiently the CAN transceiver. A direct connection \nto wide GND plane is required to disspate efficiently energy \nfrom the ESD strike with a low impedance return path. \n\nThe TVS is bidirectional to proect against ESD strikes with both \npolarities. It has a 24V working voltage (V_RWM) to avoid \nconducting during normal operations and during possible \nsustained overvoltage conditions (1 CAN line is shorted to 12V \nMain Supply). \nThe clamping voltage (V_CL), the voltage reached during a strike \nis 33V, which is less than the maximum absolute rating of the \ntranciver CAN pins of 42V, ensuring that the strike won't \nactually damage the tranciver.\nThe capacitance of 31pF added on each CAN line is small, \nbasically not degrading the dynamic perfomance of the CAN.\n\n"
 		(exclude_from_sim no)
@@ -14509,7 +14526,7 @@
 				)
 			)
 		)
-		(property "PN" "UMK316BBJ106ML-T"
+		(property "PN" "MSASU31LBB5106MTNA01"
 			(at 288.29 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -19105,7 +19122,7 @@
 				)
 			)
 		)
-		(property "Description" "TVS for CAN, 24 V reverse, 33 V max during ESD discharge"
+		(property "Description" "TVS for CAN, 24 V reverse stand-off, 33 V typ. clamping at 12 A (8/20 us)"
 			(at 166.878 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -19988,7 +20005,7 @@
 				)
 			)
 		)
-		(property "Description" "Cap. 4.7nF, 10%, 50V,  X7R, 0805"
+		(property "Description" "Cap. 4.7nF, 10%, 50V, X7R, 0805"
 			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -20784,7 +20801,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 287.02 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -21753,6 +21770,8 @@
 		(property "PN" "PN-MY-STOCK_Display_GMT024-10_V2.1"
 			(at 143.51 35.56 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23925,7 +23944,7 @@
 				)
 			)
 		)
-		(property "Description" "Cap. 4.7nF, 10%, 50V,  X7R, 0805"
+		(property "Description" "Cap. 4.7nF, 10%, 50V, X7R, 0805"
 			(at 158.75 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -24030,6 +24049,8 @@
 		(property "PN" "PN-MY-STOCK_STM32G431_WeAct"
 			(at 201.93 207.01 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29358,7 +29379,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS54202H"
+		(property "Value" "TPS54202HDDCR"
 			(at 312.928 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29583,7 +29604,7 @@
 				)
 			)
 		)
-		(property "PN" "UMK316BBJ106ML-T"
+		(property "PN" "MSASU31LBB5106MTNA01"
 			(at 287.02 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -29770,6 +29791,8 @@
 		(property "PN" "PN-MY-STOCK_FLASH_W25Q32_DevBoard"
 			(at 210.82 38.1 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30013,7 +30036,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS54202H"
+		(property "Value" "TPS54202HDDCR"
 			(at 312.928 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30766,7 +30789,7 @@
 				)
 			)
 		)
-		(property "Description" "Header Shrouded 2.54mm, 02x05"
+		(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 			(at 85.09 180.34 0)
 			(hide yes)
 			(show_name no)

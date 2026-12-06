@@ -3,7 +3,7 @@
 #include "st7789_transport.h"
 #include "st7789_graphics.h"
 
-/* Controller details stay private; project configuration is in config.h. */
+/* Controller details stay private; project configuration is in config.h */
 #define ST7789_COLMOD 0x3A
 #define ST7789_MADCTL 0x36
 #define ST7789_CASET  0x2A
@@ -114,7 +114,7 @@ ST7789_Result ST7789_Init(void)
 	}
 	ST7789_TransportInit();
 	ST7789_GraphicsReset();
-	/* External reset is released together with MCU nRST. */
+	/* External reset is released together with MCU nRST */
 	HAL_Delay(120);
 
 	ST7789_WriteCommand(ST7789_COLMOD);		//	Set color mode

@@ -10,8 +10,8 @@
 #define STEERING_FAULT_COLOR			UI_ERROR_COLOR
 #define STEERING_TITLE					UI_TITLE_COLOR
 #define STEERING_BORDER					UI_BORDER_COLOR
-#define STEERING_REQUESTED_COLOR		UI_YELLOW_COLOR /* Bright yellow. */
-#define STEERING_ACTUAL_COLOR			UI_MAGENTA_COLOR /* Bright magenta. */
+#define STEERING_REQUESTED_COLOR		UI_YELLOW_COLOR /* Bright yellow */
+#define STEERING_ACTUAL_COLOR			UI_MAGENTA_COLOR /* Bright magenta */
 #define STEERING_LIVE_COLOR				UI_OK_COLOR
 #define STEERING_STALE_COLOR			UI_WARNING_COLOR
 
@@ -26,7 +26,7 @@
 #define STEERING_GRAPH_WIDTH_PX			264
 #define STEERING_GRAPH_CAPACITY			264
 #define STEERING_GRAPH_HISTORY_MS		10000
-#define STEERING_GRAPH_MINIMUM_SCALE	10 /* Road wheel angle, tenths of a degree. */
+#define STEERING_GRAPH_MINIMUM_SCALE	10 /* Road wheel angle, tenths of a degree */
 
 // Graph presentation
 #define STEERING_GRAPH_BACKGROUND_COLOR	UI_CARD_BACKGROUND
@@ -39,7 +39,7 @@
 /* Init assigns the page identity once. Process runs every loop: history uses
  * current data, while drawing uses a private stable snapshot. Leaving the page
  * prepares a full redraw for the next entry without clearing its history.
- * draw grants display access; true means the complete render has finished.
+ * draw grants display access; true means the complete render has finished
  */
 void UI_Steering_Init(App_Page page);
 bool UI_Steering_Process(const App_View *current, bool draw);

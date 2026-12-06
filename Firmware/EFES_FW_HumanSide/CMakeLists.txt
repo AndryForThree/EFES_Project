@@ -43,6 +43,20 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 )
 
 # Add sources to executable
+set(EFES_PWM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../customLibs/PWM")
+set(EFES_DISPLAY_SOURCES
+    customLibs/ST7789/st7789.c
+    customLibs/ST7789/st7789_graphics.c
+    customLibs/ST7789/st7789_transport.c
+    customLibs/ST7789/Fonts/fonts_generated.c
+    customLibs/ST7789/Assets/assets_generated.c
+    customLibs/UI/UI_module.c
+    customLibs/UI/UI_items.c
+    customLibs/UI/UI_page_home/UI_home.c
+    customLibs/UI/UI_page_sensor/UI_sensor.c
+    customLibs/UI/UI_page_steering/UI_steering.c
+    customLibs/UI/UI_page_settings/UI_settings.c
+)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
 	customLibs/Communication/Communication.c
@@ -50,25 +64,22 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/BUTTON/button.c
 	customLibs/SPEAKER/music.c
 	customLibs/SPEAKER/music_sounds.c
-	customLibs/FLASH/flash.c
-	customLibs/SPI/efes_spi.c
-    customLibs/ST7789/st7789.c
-    customLibs/ST7789/st7789_graphics.c
-    customLibs/ST7789/st7789_transport.c
-    customLibs/ST7789/Fonts/fonts_generated.c
-    customLibs/ST7789/Assets/assets_generated.c
-    customLibs/UI/UI_module.c
-	customLibs/UI/UI_items.c
-    customLibs/UI/UI_page_home/UI_home.c
-    customLibs/UI/UI_page_sensor/UI_sensor.c
-    customLibs/UI/UI_page_steering/UI_steering.c
-	customLibs/UI/UI_page_settings/UI_settings.c
+	customLibs/LEDS/leds.c
+	"${EFES_PWM_DIR}/PWM.c"
+	customLibs/FLASH/w25_flash.c
+	customLibs/SPI/SPI-Master.c
+    ${EFES_DISPLAY_SOURCES}
 )
 
 # Keep Debug optimization here: CubeMX regenerates the toolchain file.
 # Target options follow the toolchain flags, so -Og overrides its -O0.
 target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
     $<$<CONFIG:Debug>:-Og>
+)
+
+# Optimize display and UI code for size in Debug
+set_property(SOURCE ${EFES_DISPLAY_SOURCES} APPEND PROPERTY COMPILE_OPTIONS
+    $<$<CONFIG:Debug>:-Os>
 )
 
 # Keep the HAL compact enough for 128 KiB of flash in Debug builds.
@@ -88,6 +99,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/App
 	customLibs/BUTTON
 	customLibs/SPEAKER
+	customLibs/LEDS
+	"${EFES_PWM_DIR}"
 	customLibs/FLASH
 	customLibs/SPI
 )

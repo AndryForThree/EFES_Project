@@ -31,11 +31,13 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "st7789.h"
-#include "st7789_transport.h"
+#include "SPI-Master.h"
 #include "UI_module.h"
 #include "App.h"
 #include "button.h"
 #include "music.h"
+#include "w25_flash.h"
+#include "leds.h"
 
 /* USER CODE END Includes */
 
@@ -68,7 +70,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/* Independent simulated data sources. UI refresh remains owned by TIM6. */
+/* Independent simulated data sources. UI refresh remains owned by TIM6 */
 #define DEMO_ANGLE_PERIOD_MS 10U
 #define DEMO_SPEED_PERIOD_MS 100U
 #define DEMO_STATUS_PERIOD_MS 250U
@@ -79,7 +81,7 @@ static const struct {
 	int16_t angle_deci_deg;
 	uint16_t speed_kmh;
 } demo_route[] = {
-	/* Time     Steering   Speed: acceleration, bends, then parking. */
+	/* Time     Steering   Speed: acceleration, bends, then parking */
 	{    0,       0,        0},
 	{ 5000,       0,       45},
 	{ 9000,      60,       55},
@@ -93,9 +95,9 @@ static const struct {
 	{40000,       0,        0}
 };
 
-/* Dedicated road-wheel targets in tenths of a degree, one step every 5 s. */
+/* Dedicated road-wheel targets in tenths of a degree, one step every 5 s */
 static const int16_t demo_road_targets[] = {0, 124, -160, 60, -30, 200, -200, 0};
-/* Response time in 10 ms steps: COMFORT 250 ms, ECO 450 ms, SPORT 100 ms. */
+/* Response time in 10 ms steps: COMFORT 250 ms, ECO 450 ms, SPORT 100 ms */
 static const int demo_motor_response_steps[] = {
 	[APP_DRIVE_NORMAL] = 25, [APP_DRIVE_ECO] = 45, [APP_DRIVE_SPORT] = 10
 };
@@ -115,7 +117,7 @@ static int32_t Demo_Interpolate(int32_t from, int32_t to,
 }
 
 /* Demo producer adapter. Real communication modules will publish these same
- * contracts on reception and timer expiration, independently of this demo.
+ * contracts on reception and timer expiration, independently of this demo
  */
 static void Demo_Publish(uint32_t now)
 {
@@ -138,7 +140,7 @@ static void Demo_Init(void)
 	demo_sensor = (Sensor_State){
 		.received_at_ms = now,
 		.channel_b_angle_deci_deg = 1,
-		.deviation_limit_deci_deg = 10, /* Temporary simulated FPGA configuration. */
+		.deviation_limit_deci_deg = 10, /* Temporary simulated FPGA configuration */
 		.channel_a_valid = true,
 		.channel_b_valid = true
 	};
@@ -185,14 +187,14 @@ static void Demo_Process(void)
 		if (phase >= 28000U && phase < 32000U) {
 			offset = 14;
 		}
-		/* Simulated sensor silence: other modules keep publishing their own data. */
+		/* Simulated sensor silence: other modules keep publishing their own data */
 		if (!(phase >= 20000U && phase < 23000U)) {
 			demo_sensor.channel_a_angle_deci_deg = demo_operating.steering_angle_deci_deg;
 			demo_sensor.channel_b_angle_deci_deg = demo_sensor.channel_a_angle_deci_deg + offset;
 			demo_sensor.received_at_ms = now;
 		}
 		demo_operating.road_requested_angle_deci_deg = demo_road_targets[phase / 5000U];
-		/* Mode changes only the simulated motor response, not the UI timings. */
+		/* Mode changes only the simulated motor response, not the UI timings */
 		int motor_error = demo_operating.road_requested_angle_deci_deg - demo_motor_angle;
 		App_View view;
 		App_GetView(&view);
@@ -202,7 +204,7 @@ static void Demo_Process(void)
 		} else {
 			demo_motor_angle += (motor_error - response_steps + 1) / response_steps;
 		}
-		/* Simulate CAN feedback silence from 18 to 20 s; the motor keeps moving. */
+		/* Simulate CAN feedback silence from 18 to 20 s; the motor keeps moving */
 		if (!(phase >= 18000U && phase < 20000U) && !(phase >= 38000U && phase < 39000U)) {
 			demo_road.actual_angle_deci_deg = demo_motor_angle;
 			demo_road.received_at_ms = now;
@@ -213,15 +215,15 @@ static void Demo_Process(void)
 		demo_operating.vehicle_speed_kmh = Demo_Interpolate(
 			demo_route[segment].speed_kmh, demo_route[segment + 1].speed_kmh,
 			elapsed, duration);
-		/* Example speed-adaptive map: 12.0:1 at rest, 13.1:1 at 55 km/h. */
+		/* Example speed-adaptive map: 12.0:1 at rest, 13.1:1 at 55 km/h */
 		demo_operating.steering_ratio_deci = 120U + demo_operating.vehicle_speed_kmh / 5U;
 	}
 	if (status_due) {
 		demo_status_at = now;
-		/* Brief diagnostic changes while stopped, then automatic recovery.
+		/* Brief diagnostic changes while stopped, then automatic recovery
 			*/
 		/* Simulate an incoming hardware flag independently of the measured delta.
-			* From 27.4 s to 28 s the bar saturates but stays green until that flag arrives.
+			* From 27.4 s to 28 s the bar saturates but stays green until that flag arrives
 			*/
 		demo_sensor.plausibility_fault = phase >= 28000U && phase < 32000U;
 		demo_sensor.channel_a_valid = true;
@@ -232,7 +234,7 @@ static void Demo_Process(void)
 	}
 
 	/* Publish the latest data once, without waiting for the display. If the
-		* superloop is late, sample the current route time instead of replaying it.
+		* superloop is late, sample the current route time instead of replaying it
 		*/
 	Demo_Publish(now);
 }
@@ -284,6 +286,8 @@ int main(void)
   MX_TIM17_Init();
 	MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+	SPI_init(SPI1, false, false, false);
+	leds_init();
   if (ST7789_Init() != ST7789_OK) {
     Error_Handler();
   }
@@ -292,6 +296,7 @@ int main(void)
 	Communication_Init();
 	App_Init();
 	Demo_Init();
+	(void)w25_flash_init();
 	music_init();
 
   /* USER CODE END 2 */
@@ -306,21 +311,27 @@ int main(void)
 	Demo_Process();
 	App_Process();
 	music_process();
-	ST7789_Process();
-	
-	UI_Process();
+	leds_process();
 
-	// Do not sleep while software can advance the rendering or consume events.
+	// Let the display use SPI1 after the LED frame has been latched
+	if (!leds_spi_busy()) {
+		ST7789_Process();
+		UI_Process();
+	}
+
+	// Do not sleep while software can advance the rendering or consume events
 	// Keep interrupts masked between checking the flags and WFI: an interrupt
-	// becoming pending wakes the CPU, then runs when PRIMASK is restored.
+	// becoming pending wakes the CPU, then runs when PRIMASK is restored
 	// Normal Sleep keeps timers, SysTick and SPI DMA running
 	uint32_t mask = lock();
+	bool display_pending = !leds_spi_busy() &&
+		(ST7789_NeedsProcess() || UI_NeedsProcess());
 	if (	(!button_hasEvents())		&& 
 			(!Sensor_HasUpdate())		&& 
 			(!Road_HasUpdate())		&&
 			(!Operating_HasUpdate())	&& 
-			(!ST7789_NeedsProcess())	&& 
-			(!UI_NeedsProcess())) {
+			(!leds_needs_process())	&&
+			(!display_pending)) {
 		__DSB();
 		HAL_PWR_EnterSLEEPMode(
 			PWR_MAINREGULATOR_ON, 
@@ -382,7 +393,7 @@ void SystemClock_Config(void)
  * Interrupt requests can still become pending and wake WFI.
  * Always pass unlock the value returned by its matching lock: this preserves
  * an outer critical section and also permits calls from interrupt handlers.
- * DMB orders memory accesses around the protected section.
+ * DMB orders memory accesses around the protected section
  */
 uint32_t lock(void) {
 	uint32_t mask = __get_PRIMASK();	// Save the current state of PRIMASK (defines which interrupts are handled by the ARM Core)
@@ -403,16 +414,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	} else if (htim->Instance == TIM7) {
 		button_timerElapsedISR();
 	}
-}
-
-void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
-{
-  ST7789_TransportTxCompleteISR(hspi);
-}
-
-void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
-{
-  ST7789_TransportErrorISR(hspi);
 }
 
 /* USER CODE END 4 */

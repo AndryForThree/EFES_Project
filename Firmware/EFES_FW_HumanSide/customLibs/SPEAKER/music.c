@@ -1,11 +1,11 @@
 // This library drives the speaker with sounds synthesized on the MCU
-// or with prerecorded mono PCM audio read from external flash.
-// A timer paces the DAC while DMA transfers samples from a double buffer.
-// The DAC converts the samples into an analog signal for the speaker amplifier.
+// or with prerecorded mono PCM audio read from external flash
+// A timer paces the DAC while DMA transfers samples from a double buffer
+// The DAC converts the samples into an analog signal for the speaker amplifier
 
 #include "music.h"
 #include "music_sounds.h"
-#include "flash.h"
+#include "w25_flash.h"
 #include "main.h"
 #include "stm32g4xx_ll_dac.h"
 #include "stm32g4xx_ll_dma.h"
@@ -25,16 +25,22 @@
 // Define the Flags for the chosen DMA
 // Each DMA channel occupies four bits in ISR and IFCR (registers of the DMA peripheral)
 #define DMA_FLAG_SHIFT			(4 * MUSIC_DMA_CHANNEL)
-#define DMA_HALF_FLAG			(DMA_ISR_HTIF1 << DMA_FLAG_SHIFT)	// Half the buffer has been transferred.
-#define DMA_COMPLETE_FLAG		(DMA_ISR_TCIF1 << DMA_FLAG_SHIFT)	// The entire buffer has been transferred.
+#define DMA_HALF_FLAG			(DMA_ISR_HTIF1 << DMA_FLAG_SHIFT)	// Half the buffer has been transferred
+#define DMA_COMPLETE_FLAG		(DMA_ISR_TCIF1 << DMA_FLAG_SHIFT)	// The entire buffer has been transferred
 #define DMA_ERROR_FLAG			(DMA_ISR_TEIF1 << DMA_FLAG_SHIFT)	// DMA channel has an error
 #define DMA_CLEAR_ALL_FLAGS		(DMA_IFCR_CGIF1 << DMA_FLAG_SHIFT)	// Flag to clear all DMA flags of the chosen channel
 
 #define BLOCK_SAMPLES		512		// 
-#define DAC_MIDPOINT 		2048	// 
-#define DAC_SIGNAL_SCALE 	512		// 
+#define DAC_VREF_MV			3300
+#define DAC_MAX_SWING_MV_PP	500		// PAM8301 input limit for the 1 W speaker
+#define DAC_CODE_COUNT		4096
+#define DAC_MIDPOINT		(DAC_CODE_COUNT / 2)
+// Round the peak code down so the nominal swing stays within the limit
+#define DAC_PEAK_CODE_OFFSET	(DAC_MAX_SWING_MV_PP * DAC_CODE_COUNT / (2 * DAC_VREF_MV))
+
 #define SINE_SAMPLES 		64		// 
-#define SINE_SCALE 			32768	// 
+#define PCM16_SCALE			32768
+#define GAIN_PERMILLE_SCALE	1000
 #define FULL_TURN_MRAD 		6283 	// Number of milliradians to complete one sine period (2 * pi)
 #define ENVELOPE_MAX 		1024	// 
 #define ENVELOPE_SCALE 		(ENVELOPE_MAX * ENVELOPE_MAX)		// 
@@ -74,6 +80,7 @@ static bool				loop_active;				// Is the current sound a loop?
 static uint32_t 		loop_delay_ticks;			// Number of timer ticks between loop sound generations
 static uint32_t 		loop_delay_current_ticks;	// Number of ticks elapsed in the current loop dalay
 static uint32_t 		audio_ticks_left;			// Number of samples left to complete the current note (for syntesized) or trace (for mono)
+static uint16_t			volume_gain_permille = GAIN_PERMILLE_SCALE;
 
 // Status for Synthesized Sounds
 static size_t				current_note_index;		// Index of the currently played note (if sound is synthesized)
@@ -98,12 +105,19 @@ static uint32_t millisecondsToTicks(uint32_t milliseconds) {
 	return (uint32_t)(((uint64_t)milliseconds * sample_rate_hz + 500) / 1000);
 }
 
-// Convert a signed 16-bit PCM sample to a 12-bit DAC code.
-// Scale the sample to the DAC amplitude, then add the DAC midpoint
-// so negative samples fall below midscale, positive samples above it,
-// and zero maps to midscale.
+// Apply the master volume before mapping PCM to the allowed DAC swing
 static uint16_t pcm16ToDac12(int16_t sample) {
-	return (DAC_MIDPOINT + sample / (32768 / DAC_SIGNAL_SCALE));
+	int32_t volume_sample = (int32_t)sample * volume_gain_permille / GAIN_PERMILLE_SCALE;
+	int32_t scaled_sample = volume_sample * DAC_PEAK_CODE_OFFSET;
+
+	// Round to the nearest DAC code symmetrically around midscale
+	if (scaled_sample < 0) {
+		scaled_sample -= PCM16_SCALE / 2;
+	} else {
+		scaled_sample += PCM16_SCALE / 2;
+	}
+
+	return (uint16_t)(DAC_MIDPOINT + scaled_sample / PCM16_SCALE);
 }
 
 // Check if the sound ID is a Mono sound or Synthesized sound
@@ -119,7 +133,7 @@ static int32_t sine(uint32_t phase_mrad) {
 }
 
 // Return a [0; ENVELOPE_MAX] gain for the sineusoidal waves during the Attack and Relase phases
-// (basically to get a smoother attack and relase phases).
+// (basically to get a smoother attack and relase phases)
 // The ramp is sin^2, in order to smooth out the start and finish of it (the values for 
 // sin are taken from the first quarter of sin table, the zone where the sine is growing
 // from 0 to its maximum value) 
@@ -130,14 +144,14 @@ static uint32_t envelopeRamp(uint32_t elapsed_ticks, uint32_t ramp_ticks) {
 		return ENVELOPE_MAX;
 	}
 
-	// Map the ramp progress to the first quarter of the sine table and round to the nearest index.
+	// Map the ramp progress to the first quarter of the sine table and round to the nearest index
 	uint32_t index = (elapsed_ticks * (SINE_SAMPLES / 4) + ramp_ticks / 2) / ramp_ticks;
 	
 	// retrive the sin value from the sin table
 	uint32_t value = (uint32_t)sine_table_PCM16[index];
 
-	// Compute the divisor that scales the squared sine to 0..ENVELOPE_MAX.
-	uint32_t scale = SINE_SCALE * SINE_SCALE / ENVELOPE_MAX;
+	// Compute the divisor that scales the squared sine to 0..ENVELOPE_MAX
+	uint32_t scale = PCM16_SCALE * PCM16_SCALE / ENVELOPE_MAX;
 
 	// return the sin^2 value, scaled to fit in the [0; ENVELOPE_MAX] scale
 	// and rounded to the nearest integer
@@ -161,8 +175,8 @@ static void startNoteTones(const note_t *note, uint32_t duration_ticks) {
 		if (	(tone->attack_ms > note->duration_ms) 		||	
 				(tone->release_ms > note->duration_ms)		||
 				(2 * tone->frequency_hz >= sample_rate_hz)	||
-				(tone->gain_permille > 1000)					||
-				(total_gain_permille > 1000)) {
+				(tone->gain_permille > GAIN_PERMILLE_SCALE)	||
+				(total_gain_permille > GAIN_PERMILLE_SCALE)) {
 			Error_Handler();
 		}
 		
@@ -184,7 +198,7 @@ static void startNoteTones(const note_t *note, uint32_t duration_ticks) {
 	}
 }
 
-// Generate the next signed 16-bit PCM sample for the synthesized sound.
+// Generate the next signed 16-bit PCM sample for the synthesized sound
 static int16_t nextSample(void) {
 	// Retrive the current sound static structure
 	const music_sound_t *sound = &music_sounds[current_sound];	
@@ -246,8 +260,8 @@ static int16_t nextSample(void) {
 		note_elapsed_ticks = 0;
 	}
 
-	// Remove the per-mille gain scale to get a signed PCM16 sample.
-	return (int16_t)(note_sample / 1000);
+	// Remove the per-mille gain scale to get a signed PCM16 sample
+	return (int16_t)(note_sample / GAIN_PERMILLE_SCALE);
 }
 
 static void rewindSound(void) {
@@ -291,7 +305,7 @@ static bool fillAudio(uint16_t *output, uint16_t count) {
 		uint16_t byte_count = count * sizeof(*output);
 
 		// Read from flash, and put the result in the buffer
-		if (!flash_read(mono_flash_address, output, byte_count)) {
+		if (!w25_flash_read(mono_flash_address, output, byte_count)) {
 			return false;
 		}
 
@@ -430,6 +444,14 @@ static void startStream(void) {
 // ------------------------------ PUBLIC API -------------------------------
 // =========================================================================
 
+void music_setVolume(uint16_t gain_perMille) {
+	if (gain_perMille > GAIN_PERMILLE_SCALE) {
+		gain_perMille = GAIN_PERMILLE_SCALE;
+	}
+
+	volume_gain_permille = gain_perMille;
+}
+
 void music_init(void) {
 	// Define the input clock for the timer (APB1)
 	uint32_t timer_clock_hz = HAL_RCC_GetPCLK1Freq();
@@ -533,9 +555,9 @@ void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, u
 	if (isSoundMono(sound)) {
 		const music_mono_t *mono = &music_mono_sounds[sound - MUSIC_SYNTH_COUNT];
 		if ((mono->sample_rate_hz != sample_rate_hz)	||	// Sample rate of the Mono Track must be the same as the DAC update (so it will be reproduced at the expeded speed)		
-			(mono->flash_address >= FLASH_SIZE_BYTES)	||	// Can the Mono Address be part of the Flash?
+			(mono->flash_address >= W25_FLASH_SIZE_BYTES)	||	// Can the Mono Address be part of the Flash?
 			(mono->sample_count == 0)					||	// Does the Mono track have at least one valid sample?
-			(mono->sample_count > (FLASH_SIZE_BYTES - mono->flash_address) / sizeof(int16_t))) {	// Can the Mono track fit in Flash, starting from the starting address of the Track?
+			(mono->sample_count > (W25_FLASH_SIZE_BYTES - mono->flash_address) / sizeof(int16_t))) {	// Can the Mono track fit in Flash, starting from the starting address of the Track?
 			Error_Handler();
 		}
 	} else {

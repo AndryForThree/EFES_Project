@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <string.h>
 
-// Application misuse is fatal; the project's Error_Handler must never return.
+// Application misuse is fatal; the project's Error_Handler must never return
 _Noreturn void Error_Handler(void);
 
 // ==============================================================================================
@@ -129,7 +129,7 @@ void DRV8874_init(DRV8874_Object *dev, DRV8874_ControlMode controlMode, DRV8874_
 	// ("Coast" if possibile, if not "Brake")
 	DRV8874_setControlMode(dev, controlMode);	// Set the control mode as requested
 	
-	// Set the requested current threshold, with the motor still disabled.
+	// Set the requested current threshold, with the motor still disabled
 	DRV8874_setCurrentLimit_mA(dev, currentLimit_mA);
 
 	// Disable the Timer Enable (Timer does not count, PWM does not work)
@@ -410,8 +410,8 @@ bool DRV8874_readCurrent_mA(DRV8874_Object *dev, uint32_t *current_mA) {
 		DRV8874_sleep(dev);
 		Error_Handler();
 	}
-	// I(A) = V(V) / (R(ohm) * AIPROPI(A/A)). Return nonnegative current in mA.
-	// This is an estimate, affected by mirror accuracy and possible VREF clamping.
+	// I(A) = V(V) / (R(ohm) * AIPROPI(A/A)). Return nonnegative current in mA
+	// This is an estimate, affected by mirror accuracy and possible VREF clamping
 	const uint64_t ratio = (uint64_t)DRV8874_IPROPI_RESISTOR_OHM * DRV8874_AIPROPI_TYP_UA_PER_A;
 	const uint64_t current = ((uint64_t)voltage_mV * 1000000 + ratio / 2) / ratio;
 	if(current > UINT32_MAX) {
@@ -431,11 +431,11 @@ void DRV8874_setCurrentLimit_mA(DRV8874_Object *dev, uint32_t limit_mA) {
 		Error_Handler();
 	}
 
-	// VREF(mV) = ITRIP(mA) * R(ohm) * AIPROPI(uA/A) / 1,000,000.
+	// VREF(mV) = ITRIP(mA) * R(ohm) * AIPROPI(uA/A) / 1,000,000
 	const uint64_t ratio = (uint64_t)DRV8874_IPROPI_RESISTOR_OHM * DRV8874_AIPROPI_TYP_UA_PER_A;
 	const uint64_t maximum = (uint64_t)DRV8874_VREF_FULL_SCALE_MV * 1000000;
 	
-	// Check the bound before multiplying, including for oversized current requests.
+	// Check the bound before multiplying, including for oversized current requests
 	uint64_t voltageScaled;
 	if(limit_mA > maximum / ratio) {
 		voltageScaled = maximum;
@@ -457,11 +457,11 @@ void DRV8874_setCurrentLimit_mA(DRV8874_Object *dev, uint32_t limit_mA) {
 }
 
 
-// Called from the application's HAL_GPIO_EXTI_Callback; other EXTI pins are ignored.
+// Called from the application's HAL_GPIO_EXTI_Callback; other EXTI pins are ignored
 void DRV8874_faultIRQHandler(uint16_t GPIO_Pin) {
 	if(GPIO_Pin == DRV8874_FAULT_PIN) {
 		DRV8874_faultActive = HAL_GPIO_ReadPin(DRV8874_FAULT_PORT,
-			DRV8874_FAULT_PIN) == GPIO_PIN_RESET;	// nFAULT is asserted LOW.
+			DRV8874_FAULT_PIN) == GPIO_PIN_RESET;	// nFAULT is asserted LOW
 	}
 }
 
@@ -483,7 +483,7 @@ void DRV8874_resetFault(DRV8874_Object *dev) {
 	//
 	DRV8874_sleep(dev);
 
-	// Recovery does not automatically resume the previous motor command.
+	// Recovery does not automatically resume the previous motor command
 	__HAL_TIM_SET_COMPARE(&DRV8874_PWM_TIMER, DRV8874_IN1_EN_CHANNEL, 0);
 	__HAL_TIM_SET_COMPARE(&DRV8874_PWM_TIMER, DRV8874_IN2_PH_CHANNEL, 0);
 	DRV8874_wake(dev);

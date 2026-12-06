@@ -4,11 +4,10 @@ import json
 import struct
 import subprocess
 import sys
-import zlib
 from pathlib import Path
 
 from PIL import Image
-from generate_assets import generate_asset, load_image, make_binary, asset_preview, BINARY_HEADER, SCRIPT_DIR
+from generate_assets import generate_asset, load_image, asset_preview, SCRIPT_DIR
 
 
 class InputTests(unittest.TestCase):
@@ -152,22 +151,6 @@ class InputTests(unittest.TestCase):
         asset = generate_asset({'name': 'RGB', 'file': 'colors.png', 'format': 'rgb565',
                                 'output': 'bin', 'background': '#0000ff'}, self.root, None)
         self.assertEqual(bytes(asset['data']), bytes.fromhex('f80007e0001f'))
-        data = make_binary(asset)
-        # Independent unpacking of the documented 24-byte file header.
-        fields = struct.unpack('<4sBBHHHIII', data[:24])
-        self.assertEqual(fields[:8], (b'EFAS', 1, 2, 3, 1, 0, 6, 6))
-        self.assertEqual(fields[8], zlib.crc32(data[24:]))
-        self.assertEqual(len(data), 30)
-
-    def test_binary_has_its_own_palette(self):
-        asset = generate_asset({'name': 'TEST', 'file': 'input.svg', 'output': 'bin'}, self.root, None)
-        data = make_binary(asset)
-        header = BINARY_HEADER.unpack(data[:24])
-        self.assertEqual(header[2:8], (1, 20, 10, 16, 200, 232))
-        self.assertEqual(data[24:56], b''.join(v.to_bytes(2, 'big') for v in asset['palette']))
-        self.assertEqual(data[56:], bytes(asset['data']))
-        self.assertEqual(header[8], zlib.crc32(data[24:]))
-
     def test_defaults_match_explicit_settings(self):
         spec = {'name': 'TEST', 'file': 'input.svg'}
         self.assertEqual(generate_asset(spec, self.root, None),
@@ -178,14 +161,19 @@ class InputTests(unittest.TestCase):
             with self.subTest(settings=settings), self.assertRaises(SystemExit):
                 generate_asset({'name': 'TEST', 'file': 'input.svg', **settings}, self.root, None)
 
-    def test_mixed_cli_routes_outputs_and_removes_only_obsolete_binaries(self):
+    def test_mixed_cli_generates_only_images_and_internal_c(self):
         assets = []
         for output in ('c', 'bin'):
             for fmt in ('palette4_alpha4', 'rgb565'):
-                assets.append({'name': f'{output}_{fmt}'.upper(), 'file': 'input.svg',
-                               'size': [32, 16], 'output': output, 'format': fmt})
+                spec = {'name': f'{output}_{fmt}'.upper(), 'file': 'input.svg',
+                        'size': [32, 16], 'output': output, 'format': fmt}
+                if output == 'bin':
+                    spec['id'] = len(assets) + 1
+                assets.append(spec)
+        assets.append({'name': 'OPTIONAL', 'id': 255, 'output': 'bin',
+                       'file': 'missing.png', 'enabled': False})
         config = self.root / 'assets.json'
-        settings = {'output_dir': 'c_output', 'binary_output_dir': 'bin_output', 'assets': assets}
+        settings = {'output_dir': 'c_output', 'binary_output_dir': 'images', 'assets': assets}
         config.write_text(json.dumps(settings))
         command = [sys.executable, str(SCRIPT_DIR / 'generate_assets.py'), '--config', str(config)]
         subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
@@ -196,20 +184,30 @@ class InputTests(unittest.TestCase):
         self.assertIn(b'C_RGB565', source)
         subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-c',
                         str(out / 'assets_generated.c'), '-o', str(self.root / 'assets.o')], check=True)
-        binary = self.root / 'bin_output'
-        self.assertTrue((binary / 'BIN_RGB565.bin').is_file())
-        self.assertTrue((binary / 'BIN_PALETTE4_ALPHA4.bin').is_file())
+        binary = self.root / 'images'
+        index = json.loads((binary / 'assets.json').read_text())['assets']
+        self.assertEqual(len(index), 3)
+        self.assertFalse(index[2]['enabled'])
+        self.assertNotIn('file', index[2])
+        self.assertEqual((binary / 'BIN_RGB565.bin').stat().st_size, 1024)
+        self.assertEqual((binary / 'BIN_PALETTE4_ALPHA4.bin').stat().st_size, 544)
+        self.assertFalse((binary / 'assets.bin').exists())
+        self.assertFalse((out / 'flash_assets_generated.h').exists())
         before = (binary / 'BIN_RGB565.bin').read_bytes()
         subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
         self.assertEqual(before, (binary / 'BIN_RGB565.bin').read_bytes())
-        self.assertEqual(source, (out / 'assets_generated.c').read_bytes())
         (binary / 'keep.bin').write_bytes(b'keep')
-        settings['assets'] = [a for a in assets if a['output'] == 'c']
+        for asset in assets:
+            if asset['output'] == 'bin':
+                asset['enabled'] = False
         config.write_text(json.dumps(settings))
         subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
         self.assertEqual(list(binary.glob('BIN_*.bin')), [])
         self.assertEqual((binary / 'keep.bin').read_bytes(), b'keep')
-        self.assertEqual(json.loads((binary / 'assets_binary.json').read_text()), {'assets': []})
+        settings['assets'] = [a for a in assets if a['output'] == 'c']
+        config.write_text(json.dumps(settings))
+        subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
+        self.assertEqual(json.loads((binary / 'assets.json').read_text()), {'assets': []})
 
 
 if __name__ == '__main__':

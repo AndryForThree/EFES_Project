@@ -2385,7 +2385,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5944,7 +5944,7 @@
 					)
 				)
 			)
-			(property "Description" "TVS for CAN, 24 V reverse, 33 V max during ESD discharge"
+			(property "Description" "TVS for CAN, 24 V reverse stand-off, 33 V typ. clamping at 12 A (8/20 us)"
 				(at 0.762 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -16887,7 +16887,7 @@
 				)
 			)
 		)
-		(property "Description" "Header Shrouded 2.54mm, 02x05"
+		(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 			(at 350.52 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -17945,7 +17945,7 @@
 				)
 			)
 		)
-		(property "Description" "TVS for CAN, V_RWM, 24V, V_clamp = 33V"
+		(property "Description" "TVS for CAN, 24 V reverse stand-off, 33 V typ. clamping at 12 A (8/20 us)"
 			(at 280.162 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -18378,7 +18378,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 320.04 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -19238,7 +19238,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 237.49 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -20413,7 +20413,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "100n"
 			(at 113.792 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20446,7 +20446,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Cap. 100nF, 10%, 25V, X7R, 0805"
+			(at 106.68 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B104KACNFNC"
 			(at 106.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -20649,7 +20660,7 @@
 				)
 			)
 		)
-		(property "Value" "60.4R"
+		(property "Value" "3.3k"
 			(at 88.773 87.249 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20681,7 +20692,7 @@
 				)
 			)
 		)
-		(property "Description" "Res. 60.4Ohm, 1%, 0.125W, 0805"
+		(property "Description" "Res. 3.3k, 1%, 0.125W, 0805"
 			(at 88.9 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -20692,7 +20703,7 @@
 				)
 			)
 		)
-		(property "PN" "RT0805FRE0760R4L"
+		(property "PN" "RT0805FRE073K3L"
 			(at 88.9 82.55 90)
 			(hide yes)
 			(show_name no)
@@ -20772,7 +20783,7 @@
 				)
 			)
 		)
-		(property "Description" "Header Shrouded 2.54mm, 02x05"
+		(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 			(at 374.65 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -21056,7 +21067,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 273.05 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -22796,7 +22807,7 @@
 				)
 			)
 		)
-		(property "PN" "UMK316BBJ106ML-T"
+		(property "PN" "MSASU31LBB5106MTNA01"
 			(at 274.32 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -23824,7 +23835,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "150n"
 			(at 109.982 36.576 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23857,7 +23868,7 @@
 				)
 			)
 		)
-		(property "Description" "Cap. 1uF, 10%, 16V, X7R, 0805"
+		(property "Description" "Cap. 150nF, 10%, 16V, X7R, 0805"
 			(at 102.87 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -23868,7 +23879,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "885012207046"
 			(at 102.87 38.1 0)
 			(hide yes)
 			(show_name no)

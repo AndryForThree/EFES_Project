@@ -287,7 +287,7 @@ bool UI_DeveloperMode_render(UI_DeveloperMode *developer_mode) {
 		}
 
 		default:
-			/* The field accepted on the previous call has now finished transferring. */
+			/* The field accepted on the previous call has now finished transferring */
 			developer_mode->drawn_elapsed_ms = developer_mode->elapsed_ms;
 			developer_mode->drawn = true;
 			return true;
@@ -299,7 +299,7 @@ bool UI_DeveloperMode_render(UI_DeveloperMode *developer_mode) {
 // Segmented bar
 // =======================================================================
 
-// Segment widths share all available pixels, including any division remainder.
+// Segment widths share all available pixels, including any division remainder
 static void UI_SegmentedBar_segmentGeometry(const UI_SegmentedBar *bar, uint16_t segment,
 	uint16_t *x, uint16_t *width, uint16_t *offset, uint16_t *side) {
 	const UI_SegmentedBarConfig *config = bar->config;
@@ -350,10 +350,16 @@ static int16_t UI_SegmentedBar_labelValue(const UI_SegmentedBar *bar, uint16_t l
 	return ((int32_t)label - bar->label_count / 2) * bar->label_step;
 }
 
-static void UI_SegmentedBar_formatLabel(const UI_SegmentedBar *bar, int16_t value, char *text, size_t size) {
-	const UI_SegmentedBarConfig *config = bar->config;
+static void UI_SegmentedBar_formatLabel(const UI_SegmentedBar* bar, int16_t value, char* text, size_t size) {
+	const UI_SegmentedBarConfig* config = bar->config;
+	uint8_t decimal_places = config->decimal_places;
+	if (decimal_places > SEGMENTED_BAR_MAX_DECIMAL_PLACES) {
+		Error_Handler();
+		return;
+	}
+
 	uint32_t factor = 1;
-	for (uint8_t digit = 0; digit < config->decimal_places; digit++) {
+	for (uint8_t digit = 0; digit < decimal_places; digit++) {
 		factor *= 10;
 	}
 	uint32_t magnitude = value;
@@ -365,11 +371,11 @@ static void UI_SegmentedBar_formatLabel(const UI_SegmentedBar *bar, int16_t valu
 	if (value < 0 && scaled != 0) {
 		sign = "-";
 	}
-	if (config->decimal_places == 0) {
+	if (decimal_places == 0) {
 		snprintf(text, size, "%s%lu%s", sign, (unsigned long)scaled, config->unit);
 	} else {
 		snprintf(text, size, "%s%lu.%0*lu%s", sign, (unsigned long)(scaled / factor),
-			config->decimal_places, (unsigned long)(scaled % factor), config->unit);
+			decimal_places, (unsigned long)(scaled % factor), config->unit);
 	}
 }
 
@@ -392,7 +398,7 @@ static uint16_t UI_SegmentedBar_labelX(const UI_SegmentedBar *bar, int16_t value
 	return position;
 }
 
-// Check the actual text widths before selecting a fixed label layout.
+// Check the actual text widths before selecting a fixed label layout
 static bool UI_SegmentedBar_labelsFit(const UI_SegmentedBar *bar) {
 	const UI_SegmentedBarConfig *config = bar->config;
 	uint32_t previous_end = 0;
@@ -410,7 +416,7 @@ static bool UI_SegmentedBar_labelsFit(const UI_SegmentedBar *bar) {
 		if (label != 0 && x < previous_end + config->label_min_gap) {
 			return false;
 		}
-		// Avoid labels that round to the same displayed number.
+		// Avoid labels that round to the same displayed number
 		if (label != 0 && strcmp(text, previous_text) == 0) {
 			return false;
 		}
@@ -467,7 +473,7 @@ void UI_SegmentedBar_init(UI_SegmentedBar *bar, const UI_SegmentedBarConfig *con
 }
 
 void UI_SegmentedBar_startRendering(UI_SegmentedBar *bar, int32_t value, bool first_draw) {
-	// Limit the captured value to the range represented by the bar.
+	// Limit the captured value to the range represented by the bar
 	if (value > bar->config->full_scale) {
 		value = bar->config->full_scale;
 	}
@@ -496,7 +502,7 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar) {
 	const UI_SegmentedBarConfig *config = bar->config;
 	switch (bar->step) {
 		case 0: {
-			// Draw the empty segments only on the first draw.
+			// Draw the empty segments only on the first draw
 			uint16_t x, width, offset, side;
 			UI_SegmentedBar_segmentGeometry(bar, bar->segment, &x, &width, &offset, &side);
 			ST7789_DrawFilledRectangle(x, config->y + config->zero_extension,
@@ -509,14 +515,14 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar) {
 			break;
 		}
 		case 1:
-			// Draw the fixed zero marker only on the first draw.
+			// Draw the fixed zero marker only on the first draw
 			ST7789_DrawFilledRectangle(bar->center_x, config->y, config->zero_width,
 				bar->segment_height + 2 * config->zero_extension, config->color_zero);
 			bar->step++;
 			break;
 
 		case 2: {
-			// Labels belong to the item and remain fixed between updates.
+			// Labels belong to the item and remain fixed between updates
 			int16_t value = UI_SegmentedBar_labelValue(bar, bar->label);
 			char text[32];
 			UI_SegmentedBar_formatLabel(bar, value, text, sizeof(text));
@@ -532,7 +538,7 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar) {
 			break;
 		}
 		case 3:
-			// Skip unchanged segments; submit at most one rectangle per call.
+			// Skip unchanged segments; submit at most one rectangle per call
 			while (bar->segment < 2 * config->segments_per_side) {
 				uint16_t segment = bar->segment;
 				bar->segment++;
@@ -564,7 +570,7 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar) {
 					large - small, bar->segment_height, color);
 				return false;
 			}
-			// All submitted transfers have completed before saving the displayed value.
+			// All submitted transfers have completed before saving the displayed value
 			bar->drawn_value = bar->value;
 			bar->drawn = true;
 			return true;
@@ -652,7 +658,7 @@ static int32_t UI_Graph_valueY(const UI_Graph *graph, int32_t value) {
 			(graph->maximum - minimum);
 }
 
-// Position is expressed in sample intervals multiplied by the pixel width.
+// Position is expressed in sample intervals multiplied by the pixel width
 static int32_t UI_Graph_interpolatedY(const UI_Graph *graph, uint8_t series, uint32_t position) {
 	uint32_t pixel_span = graph->config.width - 1;
 	uint16_t index = position / pixel_span;
@@ -670,7 +676,7 @@ static uint16_t UI_Graph_pixelColor(const void *context, uint32_t position) {
 	const UI_GraphConfig *graph = &item->config;
 	int32_t x = position % graph->width, y = position / graph->width;
 	uint16_t color = graph->color_background;
-	/* Five horizontal/vertical grid lines, drawn with the curves in one pass. */
+	/* Five horizontal/vertical grid lines, drawn with the curves in one pass */
 	bool horizontal = false, vertical = false;
 	for (int32_t i = 0; i <= 4; i++) {
 		if (y == i * (graph->height - 1) / 4) {
@@ -687,7 +693,7 @@ static uint16_t UI_Graph_pixelColor(const void *context, uint32_t position) {
 	if (item->snapshot_count == 0) {
 		return color;
 	}
-	// Keep the newest sample at the right edge, even while history is filling.
+	// Keep the newest sample at the right edge, even while history is filling
 	uint32_t pixel_span = graph->width - 1;
 	uint32_t sample_span = graph->capacity - 1;
 	uint32_t first_position = (graph->capacity - item->snapshot_count) * pixel_span;
@@ -717,7 +723,7 @@ static uint16_t UI_Graph_pixelColor(const void *context, uint32_t position) {
 			maximum_y = right_y;
 		}
 
-		// Include all samples falling in this column so narrow peaks stay visible.
+		// Include all samples falling in this column so narrow peaks stay visible
 		uint16_t first_index = left_position / pixel_span;
 		uint16_t last_index = right_position / pixel_span;
 		for (uint16_t index = first_index + 1; index <= last_index; index++) {
@@ -735,7 +741,7 @@ static uint16_t UI_Graph_pixelColor(const void *context, uint32_t position) {
 		}
 	}
 	if (matching_count > 0) {
-		/* Coincident curves alternate colors instead of hiding series A. */
+		/* Coincident curves alternate colors instead of hiding series A */
 		uint8_t series = matching_series[(x / 4) % matching_count];
 		color = graph->series[series].color;
 	}

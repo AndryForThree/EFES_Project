@@ -116,7 +116,7 @@ typedef struct {
 
 static UI_HomeContext home;
 
-/* Pixel-width fields clear old text and center using the actual glyph metrics. */
+/* Pixel-width fields clear old text and center using the actual glyph metrics */
 static void WriteField(uint16_t x, uint16_t y, uint16_t width,
 								FontId font, const char *value, uint16_t color)
 {
@@ -262,7 +262,7 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 			break;
 
 		case HOME_WHEEL:
-			/* One-degree visual resolution avoids retransmitting identical poses. */
+			/* One-degree visual resolution avoids retransmitting identical poses */
 			if (first || angle / 10 != old->operating.steering_angle_deci_deg / 10) {
 				ST7789_DrawAsset(	18, 59, HOME_WHEEL_ASSET,
 									(angle / 10) * 10, UI_CARD_BACKGROUND);

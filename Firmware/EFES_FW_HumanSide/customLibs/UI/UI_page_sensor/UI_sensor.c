@@ -64,14 +64,14 @@ typedef struct {
 	uint32_t render_started_at_ms;
 	uint16_t drawn_color, drawn_fill;
 	uint8_t drawn_history;
-	char number[16]; /* Scratch buffer used to format numeric fields. */
+	char number[16]; /* Scratch buffer used to format numeric fields */
 } UI_SensorContext;
 
 static UI_SensorContext sensor;
 
 static int BarFill(const App_View *state)
 {
-	/* Fault is a hardware verdict. Numeric saturation alone never changes color. */
+	/* Fault is a hardware verdict. Numeric saturation alone never changes color */
 	if (!state->sensor.channel_a_valid || !state->sensor.channel_b_valid ||
 		state->sensor.plausibility_fault) {
 		return SENSOR_DEVIATION_BAR_WIDTH;
@@ -163,7 +163,7 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 	const App_View *old = &sensor.drawn_state;
 	bool first = sensor.first_frame;
 	uint16_t deviation = UI_SensorDeviation(&state->sensor);
-	/* Freshness is supplied by the source through the stable App_View snapshot. */
+	/* Freshness is supplied by the source through the stable App_View snapshot */
 	bool invalid = !state->sensor.channel_a_valid || !state->sensor.channel_b_valid;
 	bool old_invalid = !old->sensor.channel_a_valid || !old->sensor.channel_b_valid;
 	uint16_t color = SENSOR_NORMAL;
@@ -223,7 +223,7 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 					snprintf(sensor.number, sizeof(sensor.number), "%u.%u",
 								(unsigned)deviation / 10U, (unsigned)deviation % 10U);
 				}
-				/* Empty numeric field clears the entire digit height before N/A. */
+				/* Empty numeric field clears the entire digit height before N/A */
 				result = ST7789_WriteNumberField(178, 91, 120, sensor.number,
 							SENSOR_FONT_VALUE, color, UI_CARD_BACKGROUND);
 			}

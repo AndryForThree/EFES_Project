@@ -1047,7 +1047,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Header Shrouded 2.54mm, Right Angle, 02x05"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1797,7 +1797,7 @@
 				(pin passive line
 					(at -3.81 -13.97 0)
 					(length 3.81)
-					(name "Pin_9"
+					(name "Pin_11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1815,7 +1815,7 @@
 				(pin passive line
 					(at 8.89 -13.97 180)
 					(length 3.81)
-					(name "Pin_10"
+					(name "Pin_12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1833,7 +1833,7 @@
 				(pin passive line
 					(at -3.81 -16.51 0)
 					(length 3.81)
-					(name "Pin_9"
+					(name "Pin_13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1851,7 +1851,7 @@
 				(pin passive line
 					(at 8.89 -16.51 180)
 					(length 3.81)
-					(name "Pin_10"
+					(name "Pin_14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3312,6 +3312,18 @@
 		(uuid "cf698c0c-13dd-4802-b86b-357d843bf1d6")
 	)
 	(rectangle
+		(start 240.03 166.37)
+		(end 252.73 181.61)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d4eafed9-3f0f-466f-b8f9-2c9b40f1df19")
+	)
+	(rectangle
 		(start 288.29 129.54)
 		(end 378.46 151.13)
 		(radius 5.08)
@@ -3413,6 +3425,17 @@
 		)
 		(uuid "34994a3a-fc66-4d7d-a67a-cfb20cfc687d")
 	)
+	(text "DO NOT MOUNT\nThe FPGA, during configuration, has pull up of 10kOhm. In order to\nsuccessfully pull-down during config, I would need probably 1 kOhm\npull-down, which would result in an irreasonable static power\nconsumption "
+		(exclude_from_sim no)
+		(at 253.238 169.418 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left)
+		)
+		(uuid "37455892-dfeb-4f0f-b5ee-7c442e255c90")
+	)
 	(text "\"Fault Simulation Connector\", \nwhich just disconnects the \nADC Serial DataOut pin to\nthe reader. HiZ and GND \nfaults can be simulated with\nthis connector "
 		(exclude_from_sim no)
 		(at 295.148 46.99 0)
@@ -3434,6 +3457,17 @@
 			)
 		)
 		(uuid "3ac3dc2d-35f6-4cc3-aa5c-b6c771a2e7bf")
+	)
+	(text "DEFAULT: 0Ohm Mounted"
+		(exclude_from_sim no)
+		(at 279.146 37.846 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left)
+		)
+		(uuid "46735cff-f65a-46b3-963e-ed2b230abe31")
 	)
 	(text "nCS of ADC is pull-up to 3V3_Digtal, because the nCS is shared \nbetween the channles, and so it should not depend on the correct\nfunctionality of any of the two Channel dedicated power supplies"
 		(exclude_from_sim no)
@@ -3514,6 +3548,17 @@
 		)
 		(uuid "624a5f53-46a2-4df0-99bf-3188e7ed8dd3")
 	)
+	(text "DEFAULT: 0Ohm Mounted"
+		(exclude_from_sim no)
+		(at 282.448 93.98 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left)
+		)
+		(uuid "729f7ed4-f8c3-45e2-bed2-5b47cfe2b0b6")
+	)
 	(text "ADC Signals Conditioning"
 		(exclude_from_sim no)
 		(at 184.658 16.51 0)
@@ -3570,9 +3615,9 @@
 		)
 		(uuid "8ffeb4fc-27ce-4dde-a90d-f32ba582a66d")
 	)
-	(text "DEFAULT: Mounted"
+	(text "DEFAULT: 0Ohm Mounted"
 		(exclude_from_sim no)
-		(at 184.658 157.988 0)
+		(at 184.658 166.878 0)
 		(effects
 			(font
 				(size 0.762 0.762)
@@ -3659,7 +3704,7 @@
 		)
 		(uuid "c37aaf6a-4d52-4224-83ed-fa3cd7807f69")
 	)
-	(text "This Voltage Divider must simulate the VDIAG signal \nwhen error is present (Voltage < 0.39V). Because \nprecision is not needed, 5% Toll. resistances are\nused, and the values are chosen guaranteeing the \ngenerated voltage is ALWAYS < 0.39V:\n\n	V_max 	= 3.3V * (10.5k / (10.5k + 95k)) = \n			= 0.335 V "
+	(text "This Voltage Divider must simulate the VDIAG signal \nwhen error is present (Voltage < 0.39V). Because \nprecision is not needed, 5% Toll. resistances are\nused, and the values are chosen guaranteeing the \ngenerated voltage is ALWAYS < 0.39V:\n\n	V_max 	= 3.366V * (10.5k / (10.5k + 95k)) = \n			= 0.335 V "
 		(exclude_from_sim no)
 		(at 21.59 188.214 0)
 		(effects
@@ -3693,7 +3738,7 @@
 		)
 		(uuid "f4118976-0a5d-4edc-8ced-ed386807516c")
 	)
-	(text "The \"Sensor Board\" recives 5V Supply from its Master board, the \"Human Side Board\".\nThose 3.8V are DC/DC generated, and are fed through a cable harness, so they must \nconsidered noisy and not suitable for reference-sensitive Analog circuit. \n\nThis Power Supply circuit is developed using the WEBENCH TI Online Tool,\nallowing to define the LDO circuit that fits the design requirements. \nMore details in that report"
+	(text "The \"Sensor Board\" recives 5V Supply from its Master board, the \"Human Side Board\".\nThose 5V are DC/DC generated, and are fed through a cable harness, so they must \nconsidered noisy and not suitable for reference-sensitive Analog circuit. \n\nThis Power Supply circuit is developed using the WEBENCH TI Online Tool,\nallowing to define the LDO circuit that fits the design requirements. \nMore details in that report"
 		(exclude_from_sim no)
 		(at 21.59 25.4 0)
 		(effects
@@ -6550,7 +6595,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 38.1 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -6721,8 +6766,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 10.5k, 1%, 0.125W, 0805"
 			(at 78.74 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0710K5L"
+			(at 78.74 256.54 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7143,7 +7199,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 85.09 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -8256,7 +8312,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 85.09 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -8335,8 +8391,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 330k, 1%, 0.125W, 0805"
 			(at 135.89 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07330KL"
+			(at 135.89 254 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8720,7 +8787,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "66129eb4-bd70-4cf8-843f-83f40a3be5c1")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR025"
 			(at 247.65 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -8780,7 +8847,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d"
-					(reference "#PWR024")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -8915,8 +8982,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 68k, 1%, 0.125W, 0805"
 			(at 78.74 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0768KL"
+			(at 78.74 246.38 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8994,8 +9072,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 330k, 1%, 0.125W, 0805"
 			(at 137.16 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07330KL"
+			(at 137.16 204.47 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9299,7 +9388,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "89b5250d-4a4f-4c3b-827a-2c15ea9145f1")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR024"
 			(at 232.41 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9359,7 +9448,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d"
-					(reference "#PWR025")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -9757,7 +9846,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "92cf117d-b4fb-48b1-80bc-081cfbb9f7a4")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR035"
 			(at 364.49 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -9818,7 +9907,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d"
-					(reference "#PWR064")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -9969,6 +10058,8 @@
 		(property "PN" "RMCF0805ZT0R00"
 			(at 289.56 35.56 90)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10252,6 +10343,8 @@
 		(property "PN" "RMCF0805ZT0R00"
 			(at 189.23 160.02 270)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10404,8 +10497,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 33k, 1%, 0.125W, 0805, thick film, 100 ppm/°C"
 			(at 135.89 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RC0805FR-0733KL"
+			(at 135.89 243.84 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10483,8 +10587,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 10.5k, 1%, 0.125W, 0805"
 			(at 63.5 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0710K5L"
+			(at 63.5 217.17 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10874,8 +10989,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 33k, 1%, 0.125W, 0805, thick film, 100 ppm/°C"
 			(at 137.16 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RC0805FR-0733KL"
+			(at 137.16 194.31 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10987,7 +11113,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "adcc8b36-fa32-4e4e-8249-8e791a7e1578")
 		(property "Reference" "R13"
 			(at 243.84 172.212 0)
@@ -11080,7 +11206,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ae83dd3f-6fa7-449e-967f-8fe864c360ce")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR034"
 			(at 318.77 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -11141,7 +11267,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d"
-					(reference "#PWR033")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -11307,6 +11433,8 @@
 		(property "PN" "RMCF0805ZT0R00"
 			(at 289.56 91.44 90)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11806,7 +11934,7 @@
 				)
 			)
 		)
-		(property "Description" "Header Shrouded 2.54mm, Vertical, 02x07"
+		(property "Description" ""
 			(at 220.98 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -13200,7 +13328,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 38.1 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -13461,8 +13589,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 68k, 1%, 0.125W, 0805"
 			(at 63.5 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE0768KL"
+			(at 63.5 209.55 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13498,7 +13637,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fea4dcca-e17c-4913-81d0-71917429737f")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR033"
 			(at 306.07 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -13559,7 +13698,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d"
-					(reference "#PWR034")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)

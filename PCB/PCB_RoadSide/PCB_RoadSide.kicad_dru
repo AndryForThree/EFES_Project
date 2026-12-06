@@ -109,12 +109,9 @@
   (condition "B.Type == 'Pad' && B.Pad_Type == 'SMD'"))
 
 # This hand-soldered jumper intentionally exposes both pads in one mask opening.
-# KiCad evaluates bridged_mask on each item separately (B is null).
-# Match the footprint's mask aperture as well as its pads, so tracks entering
-# the intentional opening do not cause false positives. Other footprints and
-# electrical copper clearance checks remain unaffected. Any copper exposed
-# by this particular opening is exempt from the mask-bridge check.
+# Only items in the SAME SolderBride_0603 instance share this exception;
+# neighboring tracks, vias and other footprints keep the normal checks.
 (rule "SolderBride_0603 - intentional shared mask opening"
   (constraint bridged_mask)
-  (condition "A.memberOfFootprint('*:SolderBride_0603')")
+  (condition "A.memberOfFootprint('*:SolderBride_0603') && B.memberOfFootprint('*:SolderBride_0603') && A.Reference == B.Reference")
   (severity ignore))

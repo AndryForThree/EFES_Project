@@ -12,7 +12,7 @@ extern "C" {
  * The service owns CubeMX/HAL handles, calibration, acquisition, resolution,
  * data alignment and VREFINT measurements. Devices sharing a physical voltage
  * reference share its measured value, but retain their own conversion settings.
- * Application startup initializes the service before any peripheral uses it.
+ * Application startup initializes the service before any peripheral uses it
  */
 typedef struct ADC_Device ADC_Device;
 extern ADC_Device ADC_device1;
@@ -30,7 +30,7 @@ typedef struct {
 } ADC_ReferenceInfo;
 
 /* Returns a coherent copy of the shared reference information for this device.
- * The ADC service alone updates the underlying state. No acquisition is started.
+ * The ADC service alone updates the underlying state. No acquisition is started
  */
 ADC_Status ADC_getReferenceInfo(ADC_Device *dev, ADC_ReferenceInfo *info);
 
@@ -41,7 +41,7 @@ ADC_Status ADC_getReferenceInfo(ADC_Device *dev, ADC_ReferenceInfo *info);
  * It converts the result to mV using its resolution and measured reference.
  * BUSY: device in use; NOT_READY: service/reference not yet valid;
  * ERROR: acquisition/conversion failure, including timeout.
- * Writes voltage_mV only on OK; never returns an old cached channel sample.
+ * Writes voltage_mV only on OK; never returns an old cached channel sample
  */
 ADC_Status ADC_readVoltage_mV(ADC_Device *dev, uint32_t channel, uint32_t *voltage_mV);
 

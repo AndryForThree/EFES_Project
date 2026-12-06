@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Convert PNG/SVG assets to C arrays or self-describing binary files."""
+"""Convert PNG/SVG assets to C arrays, raw image binaries and KiCad footprints."""
 
 import argparse
 import io
 import json
 import re
-import struct
-import zlib
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -14,10 +12,8 @@ from PIL import Image, ImageOps
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = SCRIPT_DIR.parents[1] / "EFES_FW_HumanSide/customLibs/ST7789/Assets"
-DEFAULT_BINARY_OUTPUT = SCRIPT_DIR.parents[1] / "ExternalFlash/Assets"
-# Little-endian metadata; pixel/palette RGB565 words are big-endian wire bytes.
-BINARY_HEADER = struct.Struct('<4sBBHHHIII')
-FORMAT_IDS = {'palette4_alpha4': 1, 'rgb565': 2}
+DEFAULT_BINARY_OUTPUT = SCRIPT_DIR.parents[1] / "ExternalFlash/Images"
+FORMATS = ('palette4_alpha4', 'rgb565')
 
 
 def normalize_size(size):
@@ -68,7 +64,7 @@ def generate_asset(spec, base_dir, size):
     size = size if size is not None else spec.get("size")
     dims = normalize_size(size)
     output, fmt = spec.get('output', 'c'), spec.get('format', 'palette4_alpha4')
-    if output not in ('c', 'bin') or fmt not in FORMAT_IDS:
+    if output not in ('c', 'bin') or fmt not in FORMATS:
         raise SystemExit(f'Output/formato non valido per {name}: {output}/{fmt}')
     image = load_image(path, dims)
     if dims is not None:
@@ -92,16 +88,6 @@ def encode_rgb565(name, image, background):
         data.extend(rgb565(r, g, b).to_bytes(2, 'big'))
     return {'name': name, 'width': width, 'height': height, 'stride': width * 2,
             'palette': [], 'data': list(data)}
-
-
-def make_binary(asset):
-    palette = b''.join(v.to_bytes(2, 'big') for v in asset['palette'])
-    data = bytes(asset['data'])
-    payload = palette + data
-    header = BINARY_HEADER.pack(b'EFAS', 1, FORMAT_IDS[asset['format']],
-                                asset['width'], asset['height'], len(asset['palette']),
-                                len(data), len(payload), zlib.crc32(payload))
-    return header + payload
 
 
 def asset_preview(asset):
@@ -244,25 +230,30 @@ def make_source(assets):
     return "\n".join(lines)
 
 
-def write_binaries(assets, output):
-    index_path = output / 'assets_binary.json'
-    old = json.loads(index_path.read_text()) if index_path.exists() else {'assets': []}
-    previous = {a['file'] for a in old['assets']}
-    if any(not re.fullmatch(r'[A-Z][A-Z0-9_]*\.bin', name) for name in previous):
-        raise SystemExit(f'Indice binari non valido: {index_path}')
-    entries = []
+def write_binaries(specs, assets, output):
+    index_path = output / 'assets.json'
+    previous = set()
+    if index_path.exists():
+        previous = {entry['file'] for entry in json.loads(index_path.read_text())['assets'] if 'file' in entry}
+        if any(not re.fullmatch(r'[A-Z][A-Z0-9_]*\.bin', name) for name in previous):
+            raise SystemExit(f'Indice immagini non valido: {index_path}')
     output.mkdir(parents=True, exist_ok=True)
-    for asset in assets:
-        filename = asset['name'] + '.bin'
-        data = make_binary(asset)
-        (output / filename).write_bytes(data)
-        print(f'Generated {output / filename}')
-        entries.append({'name': asset['name'], 'file': filename, 'format': asset['format'],
-                        'width': asset['width'], 'height': asset['height'], 'file_bytes': len(data)})
-    for filename in previous - {a['file'] for a in entries}:
+    images = {asset['name']: asset for asset in assets}
+    entries = []
+    for spec in specs:
+        entry = {'id': spec['id'], 'name': spec['name'], 'enabled': spec.get('enabled', True),
+                 'format': spec.get('format', 'palette4_alpha4')}
+        if entry['enabled']:
+            asset = images[spec['name']]
+            filename = asset['name'] + '.bin'
+            data = b''.join(color.to_bytes(2, 'big') for color in asset['palette']) + bytes(asset['data'])
+            (output / filename).write_bytes(data)
+            entry.update(file=filename, width=asset['width'], height=asset['height'])
+        entries.append(entry)
+    for filename in previous - {entry['file'] for entry in entries if 'file' in entry}:
         (output / filename).unlink(missing_ok=True)
     index_path.write_text(json.dumps({'assets': entries}, indent=2) + '\n')
-    print(f'Generated {index_path}')
+    print(f'Generated image binaries and index: {output}')
 
 
 def main():
@@ -270,7 +261,7 @@ def main():
     parser.add_argument("--config", type=Path, default=SCRIPT_DIR / "assets.json")
     parser.add_argument("--output", type=Path,
                         help="Directory for assets_generated.h and .c.")
-    parser.add_argument('--binary-output', type=Path, help='Directory for binary assets and assets_binary.json.')
+    parser.add_argument('--binary-output', type=Path, help='Directory for raw image binaries and assets.json.')
     parser.add_argument("--size", type=int,
                         help="Resize every asset to an N x N transparent canvas.")
     args = parser.parse_args()
@@ -282,8 +273,20 @@ def main():
     names = [spec["name"] for spec in specs]
     if len(names) != len(set(names)):
         parser.error("Each asset must have a unique name")
-    assets = [generate_asset(spec, config.parent, args.size)
-              for spec in specs]
+    external_specs = [spec for spec in specs if spec.get('output', 'c') == 'bin']
+    for spec in specs:
+        if type(spec.get('enabled', True)) is not bool:
+            parser.error('enabled must be true or false')
+        if not spec.get('enabled', True) and spec.get('output', 'c') != 'bin':
+            parser.error('enabled: false is only available for output: bin')
+    for spec in external_specs:
+        if 'id' not in spec:
+            parser.error(f'Missing Flash ID for {spec["name"]}')
+    active_specs = [spec for spec in specs if spec.get('enabled', True)]
+    assets = []
+    for spec in active_specs:
+        asset = generate_asset(spec, config.parent, args.size)
+        assets.append(asset)
     output = (args.output or config.parent / settings.get('output_dir', DEFAULT_OUTPUT)).expanduser().resolve()
     binary_output = (args.binary_output or config.parent / settings.get('binary_output_dir', DEFAULT_BINARY_OUTPUT)).expanduser().resolve()
     c_assets = [a for a in assets if a['output'] == 'c']
@@ -291,9 +294,8 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "assets_generated.h").write_text(make_header(c_assets), encoding="utf-8")
     (output / "assets_generated.c").write_text(make_source(c_assets), encoding="utf-8")
-    if bin_assets or (binary_output / 'assets_binary.json').exists():
-        write_binaries(bin_assets, binary_output)
-    for spec, asset in zip(specs, assets):
+    write_binaries(external_specs, bin_assets, binary_output)
+    for spec, asset in zip(active_specs, assets):
         if spec.get('preview', False):
             preview_dir = config.parent / settings.get('preview_dir', 'generated/preview')
             preview_dir.mkdir(parents=True, exist_ok=True)

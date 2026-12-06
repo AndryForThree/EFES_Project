@@ -41,4 +41,8 @@ compile_commands.json
 
 # Generated display assets: inputs live under Firmware/Scripts/.
 /EFES_FW_HumanSide/customLibs/ST7789/Assets/assets_generated.[ch]
+/EFES_FW_HumanSide/customLibs/ST7789/Assets/flash_assets_generated.h
 /EFES_FW_HumanSide/customLibs/ST7789/Fonts/fonts_generated.[ch]
+
+# Generated Flash packages, raw assets and manifests
+/ExternalFlash/

@@ -1,6 +1,6 @@
 {
   "output_dir": "../../EFES_FW_HumanSide/customLibs/ST7789/Assets",
-  "binary_output_dir": "../../ExternalFlash/Assets",
+  "binary_output_dir": "../../ExternalFlash/Images",
   "assets": [
     {
       "name": "STEERING_WHEEL",
@@ -74,6 +74,7 @@
     },
     {
       "name": "SBW_SYMBOL_64",
+      "id": 1,
       "file": "source/SBW/symbol.png",
       "size": 64,
       "output": "bin",
@@ -83,6 +84,7 @@
     },
     {
       "name": "SBW_SYMBOL_96",
+      "id": 2,
       "file": "source/SBW/symbol.png",
       "size": 96,
       "output": "bin",
@@ -92,6 +94,7 @@
     },
     {
       "name": "SBW_LOGO",
+      "id": 3,
       "file": "source/SBW/logo.png",
       "size": [
         240,
@@ -104,6 +107,7 @@
     },
     {
       "name": "SBW_STARTUP",
+      "id": 4,
       "file": "source/SBW/startup.png",
       "size": [
         320,

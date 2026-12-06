@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "tim.h"
+#include "SPI-Master.h"
 
 /* USER CODE END Includes */
 
@@ -264,5 +265,14 @@ void TIM7_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+
+// Forward the channels assigned to the SPI DMA driver
+void DMA1_Channel3_IRQHandler(void) {
+	SPI_DMA_IRQHandler(DMA1_Channel3);
+}
+
+void DMA1_Channel4_IRQHandler(void) {
+	SPI_DMA_IRQHandler(DMA1_Channel4);
+}
 
 /* USER CODE END 1 */

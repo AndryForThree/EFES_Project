@@ -1307,17 +1307,6 @@
 		)
 		(uuid "5482e2d1-ac25-4295-aab2-d05e547ab7b4")
 	)
-	(text "Following the design explained in detail in the report, the characteristics of the filter are:\n	- Order 2\n	- Cutoff freq. fc = \n\nFollowing these characteristics, the filter can be designed as follows:\n	 "
-		(exclude_from_sim no)
-		(at 15.494 37.084 0)
-		(effects
-			(font
-				(size 0.762 0.762)
-			)
-			(justify left)
-		)
-		(uuid "5c24bf87-95dc-482c-beae-76e823cecb66")
-	)
 	(text "The voltage divider uses fairly high resistance values in order to reduce the\nstatic power consumption of the circuit\n	I = 3.3V / (2 * 47 kOhm) = 35 uA\n	P = 35 uA * 3.3V = 0.115 mW\n\nThe Capacitor is used to filter out noise and ripple on the Supply Line. \nThis noise is likely already very small, because of the LDO usage, but this \nfilter reduces the dependency between the ADC input and \nVref, as expected in the error model used (Vref only influences the Reference \nVoltage of the ADC, but not the Input Voltage)\n\nThe Filter has the following Cutoff frequency (exact frequency is not important, \nbut it must have have a small enough cutoff in order to efficently filter \nhigh frequency noises that can come from other subsystems):\n	Req = 47kOhm / 2 = 23.5 kOhm\n	f_cutoff = 1 / (2*pi*Req*C) = 68 Hz"
 		(exclude_from_sim no)
 		(at 163.576 126.746 0)
@@ -1404,6 +1393,12 @@
 		(uuid "0769aa5e-cce0-4abf-b448-fe880f12d71a")
 	)
 	(junction
+		(at 101.6 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1ed5cdcf-d7e9-4019-840d-7b83053ab467")
+	)
+	(junction
 		(at 87.63 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1425,7 +1420,7 @@
 		(at 102.87 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "408984dd-fa0a-4d2f-b874-4bfa75d29ed1")
+		(uuid "442a8ab0-c517-40f7-bbbb-b4e8a05acca8")
 	)
 	(junction
 		(at 86.36 168.91)
@@ -1446,10 +1441,10 @@
 		(uuid "4cf5f912-155c-4697-aaa7-216ceb01eb00")
 	)
 	(junction
-		(at 101.6 218.44)
+		(at 102.87 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "593ab7ed-0955-4120-95dd-ba9137c73fa8")
+		(uuid "4d16de51-b282-4ff5-8d7c-1a6ccaabfd25")
 	)
 	(junction
 		(at 63.5 179.07)
@@ -1482,28 +1477,22 @@
 		(uuid "67407a3e-992c-4bef-83a5-199af44db87a")
 	)
 	(junction
+		(at 102.87 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6cc52e09-e506-47db-8f9a-ee06370ca1fb")
+	)
+	(junction
 		(at 102.87 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "70ea07e3-924f-40db-895d-dacd9f42c8da")
 	)
 	(junction
-		(at 101.6 208.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7f1a52bb-69a8-4e9d-a5d8-5f05b4b3210e")
-	)
-	(junction
 		(at 342.9 208.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "80dae286-9e21-4195-bab8-d36a069bc2e5")
-	)
-	(junction
-		(at 101.6 168.91)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "81de6afc-64f4-4e13-9bc1-9fa848232c15")
 	)
 	(junction
 		(at 255.27 74.93)
@@ -1536,6 +1525,12 @@
 		(uuid "9df2b372-6e24-4d18-8210-bbf31c394782")
 	)
 	(junction
+		(at 101.6 168.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9f734b06-3063-4f91-8bb9-4c41aee54fd0")
+	)
+	(junction
 		(at 64.77 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1546,12 +1541,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a6df99b1-0e95-4900-9cf6-b8d551dff04b")
-	)
-	(junction
-		(at 102.87 114.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a866aadd-d3c1-4564-9f7c-3fc645ac9543")
 	)
 	(junction
 		(at 224.79 55.88)
@@ -1566,22 +1555,16 @@
 		(uuid "b660be2b-3c62-451c-8d1f-91b0f751a777")
 	)
 	(junction
-		(at 102.87 73.66)
+		(at 101.6 208.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b6632720-c7ce-4a80-8e99-6faad3b542a4")
+		(uuid "bc4fa796-f868-4491-95e4-e1ac01f2e013")
 	)
 	(junction
 		(at 256.54 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bdaf3817-5900-4dea-9921-62c557d45eb5")
-	)
-	(junction
-		(at 101.6 179.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bdd079c6-bae7-41d2-8d2a-596e058f203d")
 	)
 	(junction
 		(at 64.77 104.14)
@@ -1600,6 +1583,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f3861dac-0502-4d72-8a5a-ce14f2b95764")
+	)
+	(junction
+		(at 101.6 218.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f76428c5-dff2-4f17-9f61-cb505d4ce2ec")
 	)
 	(junction
 		(at 87.63 104.14)
@@ -1695,7 +1684,7 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 208.28) (xy 123.19 208.28)
+			(xy 81.28 208.28) (xy 101.6 208.28)
 		)
 		(stroke
 			(width 0)
@@ -1772,6 +1761,16 @@
 			(type default)
 		)
 		(uuid "20de0287-7f49-4aa5-a710-e8ba670c6f77")
+	)
+	(wire
+		(pts
+			(xy 102.87 114.3) (xy 124.46 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22d6991a-9a53-418d-9907-c7eab83a57d5")
 	)
 	(wire
 		(pts
@@ -1915,13 +1914,33 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 168.91) (xy 123.19 168.91)
+			(xy 101.6 208.28) (xy 123.19 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d13c111-899d-48dc-a3c0-c682b29b44d3")
+	)
+	(wire
+		(pts
+			(xy 81.28 168.91) (xy 101.6 168.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "3ea78e8a-6056-4427-a66f-4fc3121b4a71")
+	)
+	(wire
+		(pts
+			(xy 101.6 218.44) (xy 123.19 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ee6694c-7abc-4c42-b17d-aaeaa1f7780c")
 	)
 	(wire
 		(pts
@@ -1975,7 +1994,7 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 179.07) (xy 123.19 179.07)
+			(xy 81.28 179.07) (xy 101.6 179.07)
 		)
 		(stroke
 			(width 0)
@@ -2045,7 +2064,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 114.3) (xy 124.46 114.3)
+			(xy 82.55 114.3) (xy 102.87 114.3)
 		)
 		(stroke
 			(width 0)
@@ -2095,7 +2114,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 104.14) (xy 124.46 104.14)
+			(xy 82.55 104.14) (xy 102.87 104.14)
 		)
 		(stroke
 			(width 0)
@@ -2202,6 +2221,16 @@
 			(type default)
 		)
 		(uuid "75cccf77-47ec-472b-9f9d-3f3b27cda2a8")
+	)
+	(wire
+		(pts
+			(xy 101.6 168.91) (xy 123.19 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cb7768e-901d-4a84-a16c-182850ca35ac")
 	)
 	(wire
 		(pts
@@ -2365,7 +2394,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 73.66) (xy 124.46 73.66)
+			(xy 82.55 73.66) (xy 102.87 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2385,7 +2414,7 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 218.44) (xy 123.19 218.44)
+			(xy 81.28 218.44) (xy 101.6 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2775,6 +2804,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 104.14) (xy 124.46 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee67c1dd-d83f-4940-8757-96c881970b3c")
+	)
+	(wire
+		(pts
 			(xy 176.53 53.34) (xy 186.69 53.34)
 		)
 		(stroke
@@ -2845,6 +2884,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 179.07) (xy 123.19 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb0c65ea-eb77-47ea-9271-180e717047b1")
+	)
+	(wire
+		(pts
 			(xy 264.16 74.93) (xy 264.16 73.66)
 		)
 		(stroke
@@ -2872,6 +2921,16 @@
 			(type default)
 		)
 		(uuid "feba1e24-b9bf-4633-81cd-975a945be215")
+	)
+	(wire
+		(pts
+			(xy 102.87 73.66) (xy 124.46 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffa24c41-0768-41ee-ae35-b75794d96258")
 	)
 	(label "CH1_COS-_FILTERED"
 		(at 124.46 114.3 0)
@@ -3367,7 +3426,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "008fcc1c-99a1-4416-82a0-4d40489d25d7")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR060"
 			(at 266.7 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -3427,7 +3486,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR059")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -3526,94 +3585,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 78.74 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "014dee86-ddd8-4df1-a66c-3ad9fd977559")
-		(property "Reference" "R34"
-			(at 78.74 109.982 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 78.74 112.014 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 78.74 116.078 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 78.74 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 78.74 114.3 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "d1ed75ab-38c1-4e32-a78f-ad5bce6215cd")
-		)
-		(pin "1"
-			(uuid "f054bce1-d672-4deb-afbe-a151e81a874f")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R34")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 101.6 226.06 0)
 		(unit 1)
@@ -3624,7 +3595,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03b53d25-ed20-40c3-a11e-a195c45fbdae")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR039"
 			(at 101.6 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -3684,7 +3655,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR038")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -3807,7 +3778,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0a0c6ccc-78cc-4761-b926-12e25fba61ed")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR061"
 			(at 342.9 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -3867,7 +3838,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR060")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -3885,7 +3856,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0a69dd2e-12ba-46b3-9aa0-dba394393b53")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR052"
 			(at 213.36 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -3945,7 +3916,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR051")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -3963,7 +3934,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0d9d9c46-f2c9-48b6-9ea9-539fa7a7a2b4")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR051"
 			(at 212.09 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -4023,95 +3994,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR050")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 77.47 208.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "14c58cc2-f37d-4671-b3cc-3840a7ec09dc")
-		(property "Reference" "R29"
-			(at 77.216 203.962 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 77.47 205.994 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 77.47 210.058 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 77.47 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 77.47 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 77.47 208.28 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "93c62735-0b79-4018-8e7e-d113c64a650d")
-		)
-		(pin "1"
-			(uuid "3510c125-47e2-46b6-ab91-258ccbd42027")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R29")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -4221,94 +4104,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 78.74 63.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1d78b62b-1981-4bfc-8947-1bcb1e44ec1f")
-		(property "Reference" "R31"
-			(at 78.486 59.182 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 78.74 61.214 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 78.74 65.278 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 78.74 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 78.74 63.5 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "22b9c8f3-db36-46fe-81b6-718fe6a2dc4a")
-		)
-		(pin "1"
-			(uuid "380d3b24-e47f-433b-aec2-c802701cb025")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R31")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 354.33 208.28 0)
 		(unit 1)
@@ -4320,7 +4115,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1df84129-6583-4405-b8d8-49f25dcce96b")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR064"
 			(at 354.33 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -4380,7 +4175,187 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR063")
+					(reference "#PWR064")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 77.47 168.91 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e65fc28-2fe2-4404-a283-5d9c3d57ea8e")
+		(property "Reference" "R27"
+			(at 77.216 164.592 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 77.47 166.624 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 77.47 170.688 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 77.47 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 77.47 168.91 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "48096fcc-beff-4ff1-a32b-1597adb1d4a4")
+		)
+		(pin "1"
+			(uuid "f90fe3bd-7532-46f8-ba99-aae02132f078")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 54.61 218.44 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "23eddce6-75dd-4852-9f12-e823ae9ab50e")
+		(property "Reference" "R22"
+			(at 54.356 214.122 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 54.61 216.154 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 54.61 220.218 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 54.61 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 54.61 218.44 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2ba9c95d-d583-4af3-93fe-b5c2f794b379")
+		)
+		(pin "1"
+			(uuid "61de8169-4d97-423a-880b-89909a88f74f")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -4509,7 +4484,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
+		(property "Value" "2.2nF"
 			(at 106.68 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4542,7 +4517,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 102.87 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
 			(at 102.87 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4579,7 +4565,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "271f72e5-f393-4f8a-bd00-fbe741dae251")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR042"
 			(at 102.87 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4639,7 +4625,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR041")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -4749,8 +4735,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 77.47 179.07 90)
+		(lib_id "Device:C")
+		(at 63.5 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4758,29 +4744,32 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2a0087fa-4ee3-40bc-8337-672002cb8ac7")
-		(property "Reference" "R28"
-			(at 77.47 174.752 90)
+		(fields_autoplaced yes)
+		(uuid "2ead90ef-8beb-4f70-943e-7147960310b0")
+		(property "Reference" "C14"
+			(at 67.31 212.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "0R"
-			(at 77.47 176.784 90)
+		(property "Value" "33nF"
+			(at 67.31 214.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 77.47 180.848 90)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 64.4652 217.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4791,7 +4780,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 77.47 179.07 0)
+			(at 63.5 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4801,8 +4790,8 @@
 				)
 			)
 		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 77.47 179.07 0)
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 63.5 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4812,192 +4801,27 @@
 				)
 			)
 		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 77.47 179.07 90)
+		(property "PN" "0805B333J500CT"
+			(at 63.5 213.36 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "2"
-			(uuid "ab536b5b-0d69-473d-918f-eeb4f37b52bb")
 		)
 		(pin "1"
-			(uuid "c7b1f322-36a8-4a80-a0cc-860f7b398ba3")
+			(uuid "40252d74-599b-4846-a00d-02f6b63b1c52")
+		)
+		(pin "2"
+			(uuid "d799cbcd-6e73-4f12-a8c6-7ffd2ff207f5")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 54.61 218.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2a92dd36-eb23-477a-a347-be54bcdb9eb5")
-		(property "Reference" "R22"
-			(at 54.61 214.122 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "R"
-			(at 54.61 216.154 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 54.61 220.218 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 54.61 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 54.61 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "7feb2ad9-9d1a-44d9-a437-05e7af93e37f")
-		)
-		(pin "1"
-			(uuid "5fce6079-fe6b-4295-b117-bd49dfb1b55f")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 78.74 104.14 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "33c6b5e9-12e7-4664-9f6d-bf7d3f47840f")
-		(property "Reference" "R33"
-			(at 78.486 99.822 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 78.74 101.854 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 78.74 105.918 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 78.74 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 78.74 104.14 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "be32bcfc-18d1-4120-90ef-7d45dc272776")
-		)
-		(pin "1"
-			(uuid "b2dc0fbf-4a1b-4b48-8ffb-2b0a7a679cc2")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R33")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -5015,7 +4839,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3558ee5e-021c-4876-a028-329948869ed7")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR059"
 			(at 265.43 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -5075,7 +4899,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR058")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -5092,7 +4916,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38093b1e-79c8-4b69-94ec-d6c24e5ac6ff")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR040"
 			(at 102.87 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5152,7 +4976,100 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR039")
+					(reference "#PWR040")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 102.87 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "388de250-d3a4-4d7b-96ce-0de983050820")
+		(property "Reference" "C26"
+			(at 106.68 76.1999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 106.68 78.7399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 103.8352 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 102.87 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
+			(at 102.87 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7f1dfd52-9aba-4a26-9f38-1b1427af69db")
+		)
+		(pin "2"
+			(uuid "b7beda91-9c2b-4813-895b-aefde7c3514e")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -5252,7 +5169,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 77.47 168.91 90)
+		(at 78.74 73.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5260,9 +5177,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3a99eefe-4878-4eaa-9e96-3e3c953e3135")
-		(property "Reference" "R27"
-			(at 77.216 164.592 90)
+		(uuid "3a18a7be-918a-4731-bc57-ac3501dce560")
+		(property "Reference" "R32"
+			(at 78.486 69.342 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5271,8 +5188,8 @@
 				)
 			)
 		)
-		(property "Value" "0R"
-			(at 77.47 166.624 90)
+		(property "Value" "680R"
+			(at 78.74 71.374 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5282,7 +5199,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 77.47 170.688 90)
+			(at 78.74 75.438 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5293,7 +5210,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 77.47 168.91 0)
+			(at 78.74 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5303,8 +5220,8 @@
 				)
 			)
 		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 77.47 168.91 0)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 78.74 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5314,9 +5231,11 @@
 				)
 			)
 		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 77.47 168.91 90)
+		(property "PN" "RT0805FRE07680RL"
+			(at 78.74 73.66 90)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5324,15 +5243,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "13ad0143-20e8-4444-95f2-8d9d5c188932")
+			(uuid "628e403d-d336-4561-add8-c3379cbd3eeb")
 		)
 		(pin "1"
-			(uuid "8a2084eb-5926-4976-827b-539886866c06")
+			(uuid "9e2d1f06-2c9b-4168-a521-984c09cb671f")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R27")
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -5349,7 +5268,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3b186960-9142-409a-bfac-8ad9c122a02d")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR044"
 			(at 125.73 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5409,7 +5328,100 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR043")
+					(reference "#PWR044")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 102.87 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3bdea51a-d4f0-4cee-9d3f-8a0a78da205f")
+		(property "Reference" "C27"
+			(at 106.68 99.0599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 106.68 101.5999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 103.8352 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 102.87 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
+			(at 102.87 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "48e5f83e-df10-433a-8909-e420bfbcd82d")
+		)
+		(pin "2"
+			(uuid "b3f8471a-a7c2-4e67-be72-84ad93c75a2e")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -5427,7 +5439,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3c32472a-927d-4c4a-bdee-d737483a369a")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR063"
 			(at 354.33 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -5487,7 +5499,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR062")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -5793,7 +5805,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 86.36 173.99 0)
+		(at 87.63 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5802,9 +5814,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "4084ad7e-bc63-4267-8218-3a6872d07ac5")
-		(property "Reference" "C17"
-			(at 90.17 172.7199 0)
+		(uuid "40962231-56af-4e9d-ad8a-89e33f5a3b85")
+		(property "Reference" "C19"
+			(at 91.44 67.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5814,8 +5826,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 90.17 175.2599 0)
+		(property "Value" "33nF"
+			(at 91.44 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5826,7 +5838,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 87.3252 177.8 0)
+			(at 88.5952 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5837,7 +5849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 173.99 0)
+			(at 87.63 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5847,8 +5859,19 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 86.36 173.99 0)
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 87.63 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805B333J500CT"
+			(at 87.63 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5859,15 +5882,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "790cac64-c010-4a2a-a681-e812e36f8297")
+			(uuid "76f3b421-8be4-4f48-9243-1fab97b67a9e")
 		)
 		(pin "2"
-			(uuid "62b7b888-cf17-4c61-a606-fa0b8e102891")
+			(uuid "1ac0572d-8afd-4cc6-8a15-5e4b3edd7bd8")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C17")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -5884,7 +5907,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42021878-7f89-4764-a141-37128b7e9be9")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR037"
 			(at 101.6 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -5944,7 +5967,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR036")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -6054,7 +6077,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4a2f57c5-4588-4e7d-b8e1-a4a16013c3dd")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR056"
 			(at 257.81 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -6114,7 +6137,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR055")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -6141,7 +6164,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "680R"
 			(at 55.88 61.214 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6173,8 +6196,19 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
 			(at 55.88 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 55.88 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6392,85 +6426,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 54.61 208.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "570380a9-8a46-453d-9a0c-f290d0d8e638")
-		(property "Reference" "R21"
-			(at 54.356 203.962 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "R"
-			(at 54.61 205.994 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 54.61 210.058 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 54.61 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 54.61 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "e5897f44-05a5-4c2f-86f0-a1b8a8556cec")
-		)
-		(pin "1"
-			(uuid "b5e9f25b-c36f-4ed7-961f-4f1a10ff5ca0")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 64.77 68.58 0)
 		(unit 1)
@@ -6493,7 +6448,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
+		(property "Value" "33nF"
 			(at 68.58 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6526,7 +6481,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 64.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805B333J500CT"
 			(at 64.77 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -6553,176 +6519,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 78.74 73.66 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5ab50b05-3218-446e-bc11-804820b72989")
-		(property "Reference" "R32"
-			(at 78.74 69.342 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 78.74 71.374 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 78.74 75.438 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 78.74 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 78.74 73.66 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "e14621a9-f62c-4945-b26a-143c3463aa40")
-		)
-		(pin "1"
-			(uuid "72dd06a7-b324-4606-80dd-8b00f58d9ba1")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 102.87 77.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "60c5ab48-f4eb-485f-91be-cc6de08f8d0d")
-		(property "Reference" "C26"
-			(at 106.68 76.1999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 106.68 78.7399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 103.8352 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 102.87 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 102.87 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b576f95-7977-4f42-80d6-46a9fea9e4bd")
-		)
-		(pin "2"
-			(uuid "9e7ee5a1-90e2-4515-b19b-d5e297b57782")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 102.87 121.92 0)
 		(unit 1)
@@ -6733,7 +6529,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "618a5176-1488-481f-822c-c0979e5fbf03")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR043"
 			(at 102.87 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -6793,89 +6589,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR042")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 102.87 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6209a576-71c2-4fc2-a9cd-6080b02a93b8")
-		(property "Reference" "C28"
-			(at 106.68 116.8399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 106.68 119.3799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 103.8352 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 102.87 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 102.87 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "26e9b9ee-5a29-49aa-8bb4-00717f7ab43a")
-		)
-		(pin "2"
-			(uuid "949fb81d-84ec-40be-a9bd-617453d43a62")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C28")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -7074,7 +6788,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72bb5f25-7e36-4f6a-9895-ecf5b25c8535")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR046"
 			(at 177.8 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7134,15 +6848,15 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR045")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 55.88 73.66 90)
+		(lib_id "Device:C")
+		(at 64.77 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7150,29 +6864,32 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "761a0e25-ea88-4ef9-a2f8-39856fa402a3")
-		(property "Reference" "R24"
-			(at 55.88 69.342 90)
+		(fields_autoplaced yes)
+		(uuid "7c3d30b0-7766-4eb0-9519-f5391b984ed2")
+		(property "Reference" "C16"
+			(at 68.58 107.9499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "R"
-			(at 55.88 71.374 90)
+		(property "Value" "33nF"
+			(at 68.58 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 55.88 75.438 90)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 65.7352 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7183,7 +6900,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 73.66 0)
+			(at 64.77 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7193,8 +6910,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 55.88 73.66 0)
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 64.77 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7204,16 +6921,27 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "64e965ce-0161-404b-a27d-419ded0680db")
+		(property "PN" "0805B333J500CT"
+			(at 64.77 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
-			(uuid "52852c59-c11d-4697-aa93-16f90210bd8c")
+			(uuid "e17aaa53-2887-4416-b3fb-a6842127e10b")
+		)
+		(pin "2"
+			(uuid "9b6fc8ba-db39-4f4b-86be-0bba3140339a")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R24")
+					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -7221,7 +6949,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 54.61 168.91 90)
+		(at 77.47 218.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7229,9 +6957,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7f5cdcf4-b1bb-4ce8-abc4-b4573242388f")
-		(property "Reference" "R19"
-			(at 54.356 164.592 90)
+		(uuid "7e162b8f-c9b0-439e-9871-5fbfa8346e45")
+		(property "Reference" "R30"
+			(at 77.216 214.122 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7240,8 +6968,8 @@
 				)
 			)
 		)
-		(property "Value" "R"
-			(at 54.61 166.624 90)
+		(property "Value" "680R"
+			(at 77.47 216.154 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7251,7 +6979,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 54.61 170.688 90)
+			(at 77.47 220.218 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7262,7 +6990,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 168.91 0)
+			(at 77.47 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7272,8 +7000,19 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 54.61 168.91 0)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 77.47 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 77.47 218.44 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7284,15 +7023,108 @@
 			)
 		)
 		(pin "2"
-			(uuid "cdb482a5-e74d-409d-8d8e-42f1785071d6")
+			(uuid "12fa9649-fdca-473f-921e-83ab37a452d5")
 		)
 		(pin "1"
-			(uuid "e05c1a89-ba4a-454a-880c-ae2580a5184c")
+			(uuid "58a6dbd8-7b2d-4b63-93c7-67c55d7ad7cb")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R19")
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 101.6 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7e28fad8-87ee-493f-a721-be50c4c0607e")
+		(property "Reference" "C21"
+			(at 105.41 163.8299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 105.41 166.3699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 102.5652 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 101.6 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
+			(at 101.6 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d38c6045-f1b5-49fb-91e1-8607672572d1")
+		)
+		(pin "2"
+			(uuid "2c43f9cd-3897-4345-b570-4ee1693d17f6")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -7385,6 +7217,279 @@
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
 					(reference "C33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 102.87 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "85249fbb-3c13-4ed6-9537-1439554017f0")
+		(property "Reference" "C28"
+			(at 106.68 116.8399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 106.68 119.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 103.8352 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 102.87 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
+			(at 102.87 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26bd08bd-6d0c-4df4-9941-9cbe14c40b90")
+		)
+		(pin "2"
+			(uuid "65f9e16e-2159-4857-a8d4-93ae84e4df88")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 55.88 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "870703d7-bc54-41ff-aecb-f057c3fc16d4")
+		(property "Reference" "R25"
+			(at 55.626 99.822 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 55.88 101.854 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 55.88 105.918 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 55.88 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 55.88 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "85d8bf0a-56bd-48b3-bf35-a06856d3a4c6")
+		)
+		(pin "1"
+			(uuid "183d2a85-22fc-41a9-8ed7-d728eaccd8cb")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 78.74 63.5 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8955a05d-6d83-41c7-a9ad-8e2ce0c2f2aa")
+		(property "Reference" "R31"
+			(at 78.486 59.182 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 78.74 61.214 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 78.74 65.278 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 78.74 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 78.74 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0501c436-e0d1-46e0-9c75-71444b257655")
+		)
+		(pin "1"
+			(uuid "66804f7d-faac-494b-8c7c-16ee0d7e1fc0")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -7493,7 +7598,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f862285-6f1f-4ed6-96fb-e319b8282bce")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR036"
 			(at 101.6 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -7553,89 +7658,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR035")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 63.5 213.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "90592406-6ee1-4d7c-b65e-7f3f002b9bf6")
-		(property "Reference" "C14"
-			(at 67.31 212.0899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 67.31 214.6299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 64.4652 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 63.5 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "766ff0f9-5fee-4800-a933-abac9f48ea71")
-		)
-		(pin "2"
-			(uuid "c0379a5b-9b8e-4c80-a6f9-e7e6c43f7b5a")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C14")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -7824,170 +7847,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 87.63 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "91853dcd-9bd2-4a5a-8e4f-3bd7227b2a75")
-		(property "Reference" "C20"
-			(at 91.44 107.9499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 91.44 110.4899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 88.5952 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 87.63 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1e323184-3662-4fbe-bb62-7e6e4c721268")
-		)
-		(pin "2"
-			(uuid "2776a371-33af-4c07-ab29-c0a3ffd0922f")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 101.6 222.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "92f602cf-4ffe-4916-9493-7328d489cc9b")
-		(property "Reference" "C24"
-			(at 105.41 220.9799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 105.41 223.5199 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 102.5652 226.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8716fa36-d590-4b6b-8cb5-3c8e0947947d")
-		)
-		(pin "2"
-			(uuid "efa41060-ef1a-459e-a062-96e8aa5cf8f8")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 102.87 81.28 0)
 		(unit 1)
@@ -7998,7 +7857,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "94a2bf05-5a93-4e5c-9144-6683400746db")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR041"
 			(at 102.87 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -8058,7 +7917,277 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR040")
+					(reference "#PWR041")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 77.47 208.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "98da6f9d-0229-430e-8070-b205c1cab280")
+		(property "Reference" "R29"
+			(at 77.216 203.962 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 77.47 205.994 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 77.47 210.058 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 77.47 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 77.47 208.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8d527944-dd5d-4ca0-a19a-449c09f5740f")
+		)
+		(pin "1"
+			(uuid "80bd7b0b-078a-4686-9e9f-eb8a3e953fd5")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 55.88 73.66 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9c041a78-e44a-46d5-9679-4c6fda247946")
+		(property "Reference" "R24"
+			(at 55.626 69.342 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 55.88 71.374 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 55.88 75.438 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 55.88 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 55.88 73.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "5372a075-39c6-4d77-9572-54125bc0f2fd")
+		)
+		(pin "1"
+			(uuid "f65c8e95-f2a7-4d25-b744-cc4da30cf73d")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 77.47 179.07 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9c56021d-b99a-4ac2-a39e-d0a94ee514f0")
+		(property "Reference" "R28"
+			(at 77.216 174.752 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 77.47 176.784 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 77.47 180.848 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 77.47 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 77.47 179.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1124665a-c7b8-4d6f-9a11-5f49ef0b1bcc")
+		)
+		(pin "1"
+			(uuid "c1df6d99-a76f-4623-9433-78e4c5486034")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -8075,7 +8204,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "9a871ccf-81f8-4f72-b4c0-cf2f7a08ceac")
+		(uuid "a240c182-d8a4-4a93-8c41-080998f642c2")
 		(property "Reference" "C13"
 			(at 67.31 172.7199 0)
 			(show_name no)
@@ -8087,7 +8216,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
+		(property "Value" "33nF"
 			(at 67.31 175.2599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8120,7 +8249,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 63.5 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805B333J500CT"
 			(at 63.5 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8132,103 +8272,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac6d02f9-9fb4-45fd-9659-e51da36fb5c3")
+			(uuid "b728728a-8d6d-40b2-8d51-be12ef5ed8cc")
 		)
 		(pin "2"
-			(uuid "2c0728d8-6077-45a9-8c24-f126e7973b38")
+			(uuid "b17b4d84-a974-4bc4-a068-c8f38b3239e2")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
 					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 77.47 218.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9f619cdf-5b5c-45c5-84b8-d5801d004c90")
-		(property "Reference" "R30"
-			(at 77.47 214.122 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 77.47 216.154 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 77.47 220.218 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 77.47 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Res 0Ohm, 0.125W, 0805"
-			(at 77.47 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PN" "RMCF0805ZT0R00"
-			(at 77.47 218.44 90)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "a1da4b89-b519-44ba-bb83-a61abc7ba906")
-		)
-		(pin "1"
-			(uuid "b0cbb92f-44db-4cf8-9afb-ab44fa684ae4")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -8246,7 +8298,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a65e4b04-6d22-427a-b342-c0417d6e1a68")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR058"
 			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -8306,7 +8358,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR057")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -8323,7 +8375,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "aa6f302a-cf5f-4690-902a-a7547b94303f")
+		(uuid "a855913c-c32b-4d97-ad2f-0c2bd7f9c3e0")
 		(property "Reference" "C22"
 			(at 105.41 181.6099 0)
 			(show_name no)
@@ -8335,7 +8387,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
+		(property "Value" "2.2nF"
 			(at 105.41 184.1499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8368,7 +8420,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 101.6 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
 			(at 101.6 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -8380,10 +8443,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c846e05-afb4-4ad7-b52d-db77247ab388")
+			(uuid "f8f3b5d8-2058-4171-86c9-5e144399605f")
 		)
 		(pin "2"
-			(uuid "e0d9edc9-9a4b-42a2-b083-57cc08bac169")
+			(uuid "c4820c0f-c09b-43b6-b03a-b64d5abcde22")
 		)
 		(instances
 			(project "PCB_Sensor"
@@ -8405,7 +8468,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ae0645cd-2fc0-4b16-97bf-605ac0d88c32")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR048"
 			(at 187.96 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -8465,7 +8528,190 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR047")
+					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 78.74 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "af3cab79-e91c-42b9-889f-b97f0bdf49fc")
+		(property "Reference" "R33"
+			(at 78.486 99.822 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 78.74 101.854 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 78.74 105.918 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 78.74 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 78.74 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a46e635c-c6b6-4e1d-8066-e81b4501106e")
+		)
+		(pin "1"
+			(uuid "8dd890d9-960e-4593-8f55-42b8a3a4b75a")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 101.6 222.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b1c38fac-d8db-4008-9be1-999ee7d27259")
+		(property "Reference" "C24"
+			(at 105.41 220.9799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 105.41 223.5199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 102.5652 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 101.6 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
+			(at 101.6 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b0b668e0-cf1b-4ca2-83fd-cd7f12947977")
+		)
+		(pin "2"
+			(uuid "1adedb78-8a02-4b52-8c52-20c74e701224")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -8585,7 +8831,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b8504ed0-8a4d-469a-a0a7-87bc1aeb139e")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR038"
 			(at 101.6 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -8645,7 +8891,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR037")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -8744,8 +8990,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 87.63 68.58 0)
+		(lib_id "Device:R")
+		(at 54.61 168.91 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8753,32 +8999,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "cc70c874-adc6-4f6d-90d2-dd64268bdbd9")
-		(property "Reference" "C19"
-			(at 91.44 67.3099 0)
+		(uuid "bd57134d-7b38-47f6-af17-6ac1e4dc4df3")
+		(property "Reference" "R19"
+			(at 54.356 164.592 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 91.44 69.8499 0)
+		(property "Value" "680R"
+			(at 54.61 166.624 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 88.5952 72.39 0)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 54.61 170.688 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8789,7 +9032,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 87.63 68.58 0)
+			(at 54.61 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8799,8 +9042,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 87.63 68.58 0)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 54.61 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8810,16 +9053,27 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "c7492969-0bbb-4610-8714-b6d5bf34dc4f")
+		(property "PN" "RT0805FRE07680RL"
+			(at 54.61 168.91 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
-			(uuid "d9df4eca-b3e9-4e51-aa8b-da65d3d132da")
+			(uuid "d297a9da-067e-4d46-a825-ad3e23cc3fbd")
+		)
+		(pin "1"
+			(uuid "a6d00f06-b9d2-40e8-9ae9-09a756a7ebd7")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C19")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -8827,7 +9081,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 102.87 100.33 0)
+		(at 87.63 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8836,9 +9090,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ccba6f84-7915-4055-9cda-ac9a8787994c")
-		(property "Reference" "C27"
-			(at 106.68 99.0599 0)
+		(uuid "bd8e476f-952b-4553-9fb4-caf810304e51")
+		(property "Reference" "C20"
+			(at 91.44 107.9499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8848,8 +9102,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 106.68 101.5999 0)
+		(property "Value" "33nF"
+			(at 91.44 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8860,7 +9114,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 103.8352 104.14 0)
+			(at 88.5952 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8871,7 +9125,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 102.87 100.33 0)
+			(at 87.63 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8881,8 +9135,19 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 102.87 100.33 0)
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 87.63 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805B333J500CT"
+			(at 87.63 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8893,15 +9158,288 @@
 			)
 		)
 		(pin "1"
-			(uuid "4dbdcb4c-b635-4eac-887f-13642337cea2")
+			(uuid "4fbaf4e2-d0fa-4d6a-8de1-89444363b4be")
 		)
 		(pin "2"
-			(uuid "f5320735-1a50-498f-a1a7-98b23c9d81e7")
+			(uuid "c7db770d-8775-47e2-b3f8-e8edab2a4862")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C27")
+					(reference "C20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 54.61 179.07 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c4569e28-3605-4ba0-90ea-c1b014fde5de")
+		(property "Reference" "R20"
+			(at 54.356 174.752 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 54.61 176.784 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 54.61 180.848 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 54.61 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 54.61 179.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8827ddf5-104c-4e58-b06a-015b71f9fdcb")
+		)
+		(pin "1"
+			(uuid "81334f74-7ba0-443b-9a49-9e6bb3deda49")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 101.6 204.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c54d2882-7573-4f90-851e-553884cd1ea0")
+		(property "Reference" "C23"
+			(at 105.41 203.1999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2nF"
+			(at 105.41 205.7399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 102.5652 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap. 2.2nF, 5%, 50V, X7R, 0805"
+			(at 101.6 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CL21B222JBANNNC"
+			(at 101.6 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6c12ce61-0a60-4e60-8a9e-c58e377121b4")
+		)
+		(pin "2"
+			(uuid "00c4a8e1-a6d2-4669-8ad1-1f1d85591e8e")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 55.88 114.3 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cdf68e06-ad09-407f-b1b9-a61dfdfa972c")
+		(property "Reference" "R26"
+			(at 55.626 109.982 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 55.88 112.014 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 55.88 116.078 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 55.88 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 55.88 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c1f4d7b1-1d44-4866-a331-65e314754654")
+		)
+		(pin "1"
+			(uuid "f2bcf73c-4a56-4c65-b99a-d2d7bd3e4698")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -8919,7 +9457,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ceeb6dbc-2daa-4740-bb42-5bae633ea688")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR054"
 			(at 256.54 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -8979,7 +9517,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR053")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -8996,7 +9534,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cf444547-da37-4f8f-8f1f-ab1b58da4b11")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR045"
 			(at 176.53 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -9056,7 +9594,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR044")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -9163,7 +9701,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d2e46125-7d43-4903-954c-8d7a14e390b2")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR047"
 			(at 186.69 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -9223,7 +9761,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR046")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -9241,7 +9779,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d81c9292-b502-4be4-9f43-295e1ed31575")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR050"
 			(at 204.47 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -9301,7 +9839,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR049")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -9318,7 +9856,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dd7240ac-9b55-408e-9a0a-f2669a0b93ba")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR053"
 			(at 255.27 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -9378,7 +9916,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR052")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -9490,7 +10028,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df390605-7769-4aff-81a1-2c428db2d392")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR055"
 			(at 256.54 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -9550,7 +10088,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR054")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -9558,7 +10096,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 101.6 165.1 0)
+		(at 86.36 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9567,9 +10105,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e13e18ef-34db-4d78-8c00-d1286013754e")
-		(property "Reference" "C21"
-			(at 105.41 163.8299 0)
+		(uuid "e02c4781-5190-4da8-97bd-f5e3e7948ecf")
+		(property "Reference" "C18"
+			(at 90.17 212.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9579,8 +10117,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 105.41 166.3699 0)
+		(property "Value" "33nF"
+			(at 90.17 214.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9591,7 +10129,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 102.5652 168.91 0)
+			(at 87.3252 217.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9602,7 +10140,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 165.1 0)
+			(at 86.36 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9612,8 +10150,19 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 101.6 165.1 0)
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 86.36 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805B333J500CT"
+			(at 86.36 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9624,15 +10173,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c9857cc-a83d-42de-a145-ee4576fc6ca0")
+			(uuid "c5b3ad58-f395-4158-9a03-72562088201b")
 		)
 		(pin "2"
-			(uuid "ea1e94db-5b0e-40b7-a2b0-7db9fe7fcc7b")
+			(uuid "47629ad0-ebd9-4439-b196-2f72c3bfcb56")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C21")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -9742,7 +10291,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e838b522-6fd2-4f27-8644-a37b10b78ab5")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR057"
 			(at 264.16 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -9802,15 +10351,15 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR056")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 55.88 114.3 90)
+		(lib_id "Device:C")
+		(at 86.36 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9818,9 +10367,33 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ee6b6698-8e6b-44f9-833f-39420b664f78")
-		(property "Reference" "R26"
-			(at 55.88 109.982 90)
+		(fields_autoplaced yes)
+		(uuid "ed455e11-d5a4-4ab9-80cd-d66819f76c26")
+		(property "Reference" "C17"
+			(at 90.17 172.7199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "33nF"
+			(at 90.17 175.2599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 87.3252 177.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9829,8 +10402,77 @@
 				)
 			)
 		)
-		(property "Value" "R"
-			(at 55.88 112.014 90)
+		(property "Datasheet" ""
+			(at 86.36 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cap 33nF, 5%, 50V, X7R, 0805"
+			(at 86.36 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "0805B333J500CT"
+			(at 86.36 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "59ebba32-b974-4f53-aadd-7ccf338949b7")
+		)
+		(pin "2"
+			(uuid "0a717956-acab-4541-a44a-c1273bfe4a8a")
+		)
+		(instances
+			(project "PCB_Sensor"
+				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
+					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 78.74 114.3 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ef9d0e6b-fc57-4a39-bd9d-02337e933df7")
+		(property "Reference" "R34"
+			(at 78.486 109.982 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680R"
+			(at 78.74 112.014 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9840,7 +10482,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 55.88 116.078 90)
+			(at 78.74 116.078 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9851,7 +10493,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 114.3 0)
+			(at 78.74 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9861,8 +10503,19 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 55.88 114.3 0)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 78.74 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "RT0805FRE07680RL"
+			(at 78.74 114.3 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9873,179 +10526,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "e4066a30-c5a0-466c-92e4-b99089655def")
+			(uuid "7ee27844-6746-4ee3-befc-27c2edf23052")
 		)
 		(pin "1"
-			(uuid "cda30c7d-6acf-4e91-a949-60c5c5b85183")
+			(uuid "646ffe92-854f-4c49-b8ec-998c2325422f")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 86.36 213.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f21c3a74-2cc7-4c2f-a481-9fce3916fff9")
-		(property "Reference" "C18"
-			(at 90.17 212.0899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 90.17 214.6299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 87.3252 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 86.36 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 86.36 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d0c6fb50-624a-4aa9-9ce6-4fce35f43662")
-		)
-		(pin "2"
-			(uuid "5ebb8299-e372-4880-b139-d166db8bda9e")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 64.77 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f313bf1e-540a-4dd2-ad99-c8de32343f9e")
-		(property "Reference" "C16"
-			(at 68.58 107.9499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 68.58 110.4899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 65.7352 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 64.77 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 64.77 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ab43cf3e-5688-404a-95fd-be2b6584071e")
-		)
-		(pin "2"
-			(uuid "da3d4583-6890-421d-b889-ef04666c0344")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C16")
+					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -10063,7 +10552,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f47b82a8-e574-48fb-9ab0-4242015ad21c")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR049"
 			(at 203.2 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -10123,89 +10612,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 101.6 204.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fbbd719e-afeb-4d5f-8d73-d789f60e245d")
-		(property "Reference" "C23"
-			(at 105.41 203.1999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 105.41 205.7399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 102.5652 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 204.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 204.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b518b553-a793-4fa2-9fd6-7589d7428145")
-		)
-		(pin "2"
-			(uuid "a3adf6d9-573d-436c-9d92-29eacb36c1eb")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "C23")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -10213,7 +10620,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 54.61 179.07 90)
+		(at 54.61 208.28 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10221,9 +10628,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fcd97d45-b1ab-47cc-aa7d-f732d86dc222")
-		(property "Reference" "R20"
-			(at 54.61 174.752 90)
+		(uuid "f646cb55-c24d-4f93-87e9-706763f3627a")
+		(property "Reference" "R21"
+			(at 54.356 203.962 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10232,8 +10639,8 @@
 				)
 			)
 		)
-		(property "Value" "R"
-			(at 54.61 176.784 90)
+		(property "Value" "680R"
+			(at 54.61 205.994 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10243,7 +10650,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 54.61 180.848 90)
+			(at 54.61 210.058 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10254,7 +10661,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 179.07 0)
+			(at 54.61 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10264,8 +10671,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 54.61 179.07 0)
+		(property "Description" "Res. 680Ohm, 1%, 0.125W, 0805"
+			(at 54.61 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10275,76 +10682,8 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "0115e6a0-ab7d-4043-95f0-75eddfa2ff24")
-		)
-		(pin "1"
-			(uuid "26ec7eb9-5456-4909-ba2d-7337a97f7c78")
-		)
-		(instances
-			(project "PCB_Sensor"
-				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 55.88 104.14 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffc2fcdc-1bb0-497a-8042-0b47707d7efe")
-		(property "Reference" "R25"
-			(at 55.626 99.822 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "R"
-			(at 55.88 101.854 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 55.88 105.918 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 55.88 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 55.88 104.14 0)
+		(property "PN" "RT0805FRE07680RL"
+			(at 54.61 208.28 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10355,15 +10694,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "df84c1c5-dbfd-40bb-9dea-1699d8ea868d")
+			(uuid "b76a2614-6dcb-4639-a2ca-6e81c5988c16")
 		)
 		(pin "1"
-			(uuid "449f4a9d-6b15-4db4-b4d9-7402d41a60a3")
+			(uuid "9a6389ce-7c5c-4193-a66d-dd50e23dd659")
 		)
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "R25")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -10381,7 +10720,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ffd02614-15ad-49ea-8ced-aa45f3d4a11c")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR062"
 			(at 342.9 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -10441,7 +10780,7 @@
 		(instances
 			(project "PCB_Sensor"
 				(path "/8261578e-0f21-4c35-a524-b77707078f5d/486c0fa3-6753-448a-a79a-53c086a8ee6c"
-					(reference "#PWR061")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)

@@ -39,7 +39,7 @@ bool button_hasOverflow			(void);
 void button_clearOverflow		(void);
 void button_clearEvents			(void);
 
-/* Called only for TIM7 from the shared HAL timer callback. */
+/* Called only for TIM7 from the shared HAL timer callback */
 void button_timerElapsedISR		(void);
 
 #endif

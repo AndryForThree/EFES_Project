@@ -122,8 +122,8 @@ void UI_Process(void) {
 
 void UI_SetRefreshPeriod(uint16_t period_ms) {
 	// TIM6 is initialize with CubeMX, in order to generate and internal clock frequency of
-	// 10 kHz, by prescaling the main MCU clock with the PSC prescaler register.
-	// In practice, this timer can only count time multiples of 0.1ms.
+	// 10 kHz, by prescaling the main MCU clock with the PSC prescaler register
+	// In practice, this timer can only count time multiples of 0.1ms
 
 	// Check that the requested period in ms can be actually implemented by the timer,
 	// without over or underflow!

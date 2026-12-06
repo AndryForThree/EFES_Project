@@ -37,7 +37,12 @@
     {
       "name": "RAJDHANI_BOLD_28",
       "file": "baseFonts/Rajdhani/Rajdhani-Bold.ttf",
-      "size": 28
+      "size": 28,
+      "uppercase": 0,
+      "lowercase": 0,
+      "digits": 0,
+      "symbols": 0,
+      "characters": " 0123456789+-./ACEFMNOPRST"
     },
     {
       "name": "RAJDHANI_SEMIBOLD_28",

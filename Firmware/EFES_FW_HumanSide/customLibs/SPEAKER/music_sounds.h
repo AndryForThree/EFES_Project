@@ -8,9 +8,9 @@
 // ------------------ Synthesizable sound data structures --------------------
 // For the music library, a synthesizable sound (basically a sound that the
 // library will generate at run-time from sinusoidal components at different 
-// frequencies), is a series of notes generated in succession. 
+// frequencies), is a series of notes generated in succession 
 // Each note is the composition (just the sum) of different tones that play 
-// for a specific amount of time (duration).
+// for a specific amount of time (duration)
 // Each tone is a sine at difefernt ferquency, with a specific attack and 
 // relase time, and a specific gain
 // ===========================================================================

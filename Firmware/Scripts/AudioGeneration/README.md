@@ -1,41 +1,61 @@
-# Audio di startup della Human Side
+# Generatore audio
 
-`mono_audio.py` combina più voci sinusoidali in un solo canale PCM.
-Il preset **Accoglienza lenta** è definito in `generate_audio.py` con le
-frequenze, gli ingressi, le ampiezze e gli inviluppi approvati nell'anteprima.
+Preparazione completa, dalla radice del progetto:
 
-Dalla radice del progetto, con Python 3 e la sola libreria standard:
+```sh
+make -C Firmware/Scripts
+```
+
+Per rigenerare soltanto l'audio:
 
 ```sh
 python3 Firmware/Scripts/AudioGeneration/generate_audio.py
 ```
 
-Il generatore scrive `Firmware/ExternalFlash/Audio/SBW_STARTUP_AUDIO.bin`.
-`--output` permette di scegliere un altro percorso.
+`generate_audio.py` converte gli audio elencati in `audio.json` in PCM raw e
+scrive l'indice `Firmware/ExternalFlash/Audio/assets.json`. Non assegna indirizzi
+e non genera il catalogo Flash: se ne occupa `../prepare_assets.py`.
+I binari individuali sono intermedi; il file da trasferire è
+`Firmware/ExternalFlash/assets.bin`, prodotto dal comando completo.
 
-| Proprietà | Valore |
-| --- | --- |
-| Formato | PCM raw mono, 16 bit con segno, little-endian |
-| Frequenza di campionamento | 24.000 Hz |
-| Durata | 3.400 ms |
-| Campioni e dimensione | 81.600 campioni, 163.200 byte |
+## Sorgenti modificabili
 
-Per ottenere l'asset che la libreria Music legge dalla W25Q32:
+- WAV in `source/`, referenziati con `file` in `audio.json`
+- Suoni sintetizzati definiti con `voices`, `duration_ms` e `overtones` nello stesso JSON
+- `output_dir` nel JSON per scegliere dove scrivere i risultati
 
-```sh
-python3 Firmware/Scripts/AudioGeneration/generate_audio.py \
-  --slot-output Firmware/ExternalFlash/Audio/SBW_STARTUP_SLOT.bin
+Ogni voce ha `name` e `id`. Gli ID sono condivisi con le immagini: non duplicarli,
+non cambiarli e non riutilizzarli. `enabled: false` esclude un suono dal pacchetto
+mantenendone l'ID nell'header generato, senza leggerne il sorgente.
+Per aggiungere un WAV non serve modificare il Python:
+
+```json
+{
+  "name": "MY_SOUND",
+  "id": 8,
+  "file": "source/my_sound.wav"
+}
 ```
 
-`SBW_STARTUP_SLOT.bin` è il file da scrivere a **`0x003D0000`** nella W25Q32.
-L'area riservata allo startup audio va da `0x003D0000` a `0x003FFFFF`.
-L'intestazione di 12 byte contiene il magic ASCII `EFMA`, la frequenza e il
-numero di campioni (due `uint32` little-endian). Subito dopo c'è il PCM raw.
+Un suono usa `file` oppure `voices`, mai entrambi. Tutti gli audio sono
+**mono PCM con segno, 16 bit little-endian, 24000 Hz**. WAV diversi vengono
+rifiutati; il contenitore RIFF non viene incluso nei binari. `mono_audio.py`
+si occupa soltanto di sintetizzare e quantizzare le voci.
 
-Il firmware genera i beep operativi direttamente, a 24 kHz. Lo startup
-legge il PCM da SPI2 in blocchi da 512 campioni e lo riproduce con TIM2,
-DMA1 Channel 2 e DAC1 OUT1. La libreria usa la stessa scala di ampiezza per
-beep e PCM e spegne il PAM8301 quando il suono termina.
+## Audio esistenti
 
-L'animazione di startup usa l'inizio dell'audio come riferimento. Lo sfondo
-entra a 0 ms, il simbolo a 650 ms e la scritta a 1.600 ms.
+| Asset | Sorgente | Durata | Byte PCM |
+| --- | --- | --- | --- |
+| `SBW_STARTUP_AUDIO`, ID 5 | Preset Accoglienza lenta in `audio.json` | 3400 ms | 163200 |
+| `SBW_ERROR_AUDIO`, ID 6 | `source/SBW_ERROR.wav` | Circa 3271 ms | 157024 |
+
+Il preset di startup mantiene frequenze, ingressi, ampiezze e inviluppi originali.
+I beep operativi sono sintetizzati direttamente dalla libreria Music nel C;
+questo generatore non li modifica. La preparazione del WAV di errore non cambia
+il suono scelto dal firmware.
+
+Il vecchio slot con intestazione EFMA e indirizzo fisso non viene più generato.
+Il firmware attuale usa ancora quell'indirizzo; la lettura del nuovo catalogo
+verrà integrata successivamente insieme al caricatore e al display.
+
+Vedi [la guida generale](../README.md) per catalogo, destinazioni e verifiche.

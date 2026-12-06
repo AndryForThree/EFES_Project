@@ -28,13 +28,13 @@ typedef struct {
 } RoadFeedback_State;
 
 typedef struct {
-	int16_t			steering_angle_deci_deg; /* Tenths of a degree; positive = right. */
+	int16_t			steering_angle_deci_deg; /* Tenths of a degree; positive = right */
 	
 	// Both in the same road-wheel reference; the App provides the target and
 	// the actual feedback from the road-side ECU. No steering ratio in the UI
 	int16_t			road_requested_angle_deci_deg;
-	uint16_t		vehicle_speed_kmh;     /* Integer km/h, 0..999. */
-	uint16_t		steering_ratio_deci;   /* Ratio in tenths: 128 means 12.8:1. */
+	uint16_t		vehicle_speed_kmh;     /* Integer km/h, 0..999 */
+	uint16_t		steering_ratio_deci;   /* Ratio in tenths: 128 means 12.8:1 */
 	bool			can_online;
 	bool			actuator_ready;
 	bool			speed_simulated;
@@ -44,7 +44,7 @@ typedef struct {
  * Publish on reception or a status change (including a stale timeout).
  * Repeated publications before TakeUpdate replace the previous state.
  * Pointers must be non-NULL. Publication is also allowed from an ISR;
- * Init and TakeUpdate are called from main. Init precedes App_Init.
+ * Init and TakeUpdate are called from main. Init precedes App_Init
  */
 void Communication_Init(void);
 

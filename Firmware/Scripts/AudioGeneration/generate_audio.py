@@ -1,48 +1,81 @@
 #!/usr/bin/env python3
-"""Generate the raw PCM clip for the Human Side startup screen."""
+"""Convert WAV inputs or synthesized voices to raw PCM for the Flash packer."""
 
 import argparse
-import struct
+import json
+import re
+import wave
 from pathlib import Path
 
 from mono_audio import Voice, encode_pcm_s16le, render_mono
 
 
-SAMPLE_RATE_HZ = 24_000
-STARTUP_DURATION_MS = 3400
-STARTUP_OVERTONES = (0.17, 0.035)
-STARTUP_VOICES = (
-    Voice(start_ms=0, end_ms=2630, frequency_hz=587, gain=0.043, attack_ms=515),
-    Voice(start_ms=650, end_ms=3400, frequency_hz=880, gain=0.037, attack_ms=540),
-    Voice(start_ms=785, end_ms=3220, frequency_hz=740, gain=0.041, attack_ms=610),
-    Voice(start_ms=1600, end_ms=3300, frequency_hz=1175, gain=0.021, attack_ms=220),
-)
+SCRIPT_DIR = Path(__file__).resolve().parent
+SAMPLE_RATE_HZ = 24000
 
-DEFAULT_OUTPUT = (
-    Path(__file__).resolve().parents[2] / "ExternalFlash/Audio/SBW_STARTUP_AUDIO.bin"
-)
-SLOT_HEADER = struct.Struct("<4sII")
+
+def generate_audio(spec, base_dir):
+    if ('file' in spec) == ('voices' in spec):
+        raise ValueError(f'Choose file or voices for {spec["name"]}')
+    if 'file' in spec:
+        with wave.open(str(base_dir / spec['file']), 'rb') as source:
+            if (source.getnchannels(), source.getsampwidth(), source.getframerate(), source.getcomptype()) != (1, 2, SAMPLE_RATE_HZ, 'NONE'):
+                raise ValueError(f'WAV must be mono PCM 16-bit at 24000 Hz: {spec["file"]}')
+            expected = source.getnframes() * 2
+            data = source.readframes(source.getnframes())
+            if len(data) != expected:
+                raise ValueError(f'Truncated WAV: {spec["file"]}')
+    else:
+        voices = [Voice(**voice) for voice in spec['voices']]
+        samples = render_mono(voices, spec['duration_ms'], SAMPLE_RATE_HZ, spec.get('overtones', []))
+        data = encode_pcm_s16le(samples)
+    if not data:
+        raise ValueError(f'Empty audio: {spec["name"]}')
+    return data
+
+
+def generate(config):
+    settings = json.loads(config.read_text())
+    output = config.parent / settings['output_dir']
+    entries, binaries, names = [], {}, set()
+    for spec in settings['assets']:
+        name = spec['name']
+        if not re.fullmatch(r'[A-Z][A-Z0-9_]*', name) or name in ('INVALID', 'COUNT') or name in names:
+            raise ValueError(f'Invalid or duplicate audio name: {name}')
+        if type(spec.get('enabled', True)) is not bool:
+            raise ValueError(f'enabled must be true or false: {name}')
+        names.add(name)
+        entry = {'id': spec['id'], 'name': name, 'enabled': spec.get('enabled', True),
+                 'format': 'pcm_s16le_mono_24000'}
+        if entry['enabled']:
+            filename = name + '.bin'
+            binaries[filename] = generate_audio(spec, config.parent)
+            entry.update(file=filename, width=0, height=0)
+        entries.append(entry)
+    index = output / 'assets.json'
+    previous = set()
+    if index.exists():
+        previous = {entry['file'] for entry in json.loads(index.read_text())['assets'] if 'file' in entry}
+        if any(not re.fullmatch(r'[A-Z][A-Z0-9_]*\.bin', name) for name in previous):
+            raise ValueError(f'Invalid audio index: {index}')
+    output.mkdir(parents=True, exist_ok=True)
+    for filename, data in binaries.items():
+        (output / filename).write_bytes(data)
+        print(f'Generated {output / filename}: {len(data)} bytes')
+    for filename in previous - binaries.keys():
+        (output / filename).unlink(missing_ok=True)
+    index.write_text(json.dumps({'assets': entries}, indent=2) + '\n')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output PCM binary.")
-    parser.add_argument("--slot-output", type=Path, help="Also write the framed SPI flash asset.")
+    parser.add_argument('--config', type=Path, default=SCRIPT_DIR / 'audio.json')
     args = parser.parse_args()
-    if args.slot_output and args.slot_output.resolve() == args.output.resolve():
-        parser.error("--slot-output and --output must be different files")
-
-    samples = render_mono(STARTUP_VOICES, STARTUP_DURATION_MS, SAMPLE_RATE_HZ, STARTUP_OVERTONES)
-    binary = encode_pcm_s16le(samples)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(binary)
-    print(f"Generated {args.output} ({len(samples)} samples, {len(binary)} bytes)")
-    if args.slot_output:
-        header = SLOT_HEADER.pack(b"EFMA", SAMPLE_RATE_HZ, len(samples))
-        args.slot_output.parent.mkdir(parents=True, exist_ok=True)
-        args.slot_output.write_bytes(header + binary)
-        print(f"Generated {args.slot_output} ({len(header) + len(binary)} bytes)")
+    try:
+        generate(args.config.resolve())
+    except (OSError, ValueError, KeyError, TypeError, wave.Error) as error:
+        parser.exit(1, f'Audio generation failed: {error}\n')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

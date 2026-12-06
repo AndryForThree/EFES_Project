@@ -31100,7 +31100,7 @@
 				)
 			)
 		)
-		(property "PN" "UMK316BBJ106ML-T"
+		(property "PN" "MSASU31LBB5106MTNA01"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31261,7 +31261,7 @@
 				)
 			)
 		)
-		(property "PN" "CL21B105KOFNNNE"
+		(property "PN" "CL21B105KOFNNNG"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -97301,7 +97301,7 @@
 				)
 			)
 		)
-		(property "PN" "UMK316BBJ106ML-T"
+		(property "PN" "MSASU31LBB5106MTNA01"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

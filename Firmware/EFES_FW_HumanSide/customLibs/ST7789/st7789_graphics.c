@@ -1,7 +1,7 @@
 #include "st7789_graphics.h"
 #include "st7789_transport.h"
 /* Short critical sections protect publication of buffers and DMA launches.
- * Preserve PRIMASK: these helpers are also used from callbacks.
+ * Preserve PRIMASK: these helpers are also used from callbacks
  */
 #include "main.h"
 #include <math.h>
@@ -41,7 +41,7 @@ typedef struct {
 	int32_t text_x, text_y, text_offset;
 	const char *line_start, *line_end;
 	uint16_t field_width;
-	uint16_t number_cell; /* Zero for proportional text. */
+	uint16_t number_cell; /* Zero for proportional text */
 	ST7789_TextAlign text_align;
 	int32_t cosine, sine;
 	uint16_t accent;
@@ -105,7 +105,7 @@ static uint8_t OnScreen(uint16_t x, uint16_t y)
 
 static void NewJob(JobKind kind, uint16_t color)
 {
-	/* Main is the only producer; this is called only when IDLE. */
+	/* Main is the only producer; this is called only when IDLE */
 	job.kind = kind;
 	job.number_cell = 0;
 	job.asset_tinted = 0;
@@ -115,7 +115,7 @@ static void NewJob(JobKind kind, uint16_t color)
 	drawing_state = ST7789_STATE_BUSY;
 }
 
-/* Called only while IDLE, before accepting a text job. */
+/* Called only while IDLE, before accepting a text job */
 static bool CopyText(const char *text)
 {
 	if (text == NULL) {
@@ -130,7 +130,7 @@ static bool CopyText(const char *text)
 	return false;
 }
 
-/* Only 16 foreground/background blends per text request, not per pixel. */
+/* Only 16 foreground/background blends per text request, not per pixel */
 static void PrepareTextPalette(void)
 {
 	for (uint32_t coverage = 0; coverage < 16; coverage++) {
@@ -169,7 +169,7 @@ static void InitLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
 	}
 }
 
-/* Windows are contiguous pixels only. Clipping never changes the background. */
+/* Windows are contiguous pixels only. Clipping never changes the background */
 static uint8_t SolidWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
 {
 	x0 = Max(x0, 0); y0 = Max(y0, 0);
@@ -190,7 +190,7 @@ static uint8_t NextLineWindow(void)
 		return 0;
 	}
 	int32_t start = line->x, minor = line->y;
-	/* Merge the entire horizontal/vertical run from Bresenham. */
+	/* Merge the entire horizontal/vertical run from Bresenham */
 	do {
 		line->x++;
 		line->error -= line->dy;
@@ -236,7 +236,7 @@ static int NextFilledTriangleWindow(void)
 		if (y < ya || y > yb) {
 			continue;
 		}
-		/* Horizontal edges contribute both endpoints on their own row. */
+		/* Horizontal edges contribute both endpoints on their own row */
 		uint8_t samples = 1;
 		if (ya == yb) {
 			samples = 2;
@@ -458,7 +458,7 @@ static int NextWindow(void)
 		case LINE:
 			return NextLineWindow();
 		case RECTANGLE:
-			/* Do not transmit corner pixels twice. Degenerate rectangles work. */
+			/* Do not transmit corner pixels twice. Degenerate rectangles work */
 			while (job.stage < 4) {
 				uint8_t edge = job.stage++;
 				if (edge == 0) {
@@ -512,7 +512,7 @@ static uint16_t GradientColor(uint32_t position)
 	const uint32_t middle = (ST7789_WIDTH - 1U) / 2U;
 	uint32_t edge_weight = middle - distance;
 	/* Interpolate the RGB565 components independently, rounding to nearest.
-	 * Both outer columns are edge_color; both central columns are center_color.
+	 * Both outer columns are edge_color; both central columns are center_color
 	 */
 	uint32_t r = (((job.color >> 11) & 31U) * edge_weight +
 					((job.background >> 11) & 31U) * distance + middle / 2U) / middle;
@@ -539,7 +539,7 @@ static uint16_t WheelColor(uint32_t position)
 	}
 
 	/* Inverse rotation: two integer dot products per pixel. Trigonometry
-	 * is evaluated only once, when the drawing request is accepted.
+	 * is evaluated only once, when the drawing request is accepted
 	 */
 	int32_t local_x = (x * job.cosine + y * job.sine) / 1024;
 	int32_t local_y = (-x * job.sine + y * job.cosine) / 1024;
@@ -578,7 +578,7 @@ static uint16_t AssetPixel(int32_t x, int32_t y)
 		return color;
 	}
 
-	/* Composite before interpolation, so transparent RGB cannot create halos. */
+	/* Composite before interpolation, so transparent RGB cannot create halos */
 	uint32_t background = 15U - alpha;
 	uint32_t red = (((color >> 11) & 31U) * alpha +
 					((job.background >> 11) & 31U) * background + 7U) / 15U;
@@ -593,7 +593,7 @@ static uint16_t AssetColor(uint32_t position)
 {
 	const GraphicAsset *asset = job.asset;
 	int32_t side = job.x[1] - job.x[0] + 1;
-	/* Doubled coordinates preserve half-pixel centers for even image sizes. */
+	/* Doubled coordinates preserve half-pixel centers for even image sizes */
 	int32_t dx = 2 * (int32_t)(position % side) - (side - 1);
 	int32_t dy = 2 * (int32_t)(position / side) - (side - 1);
 	int32_t sx = dx * job.cosine + dy * job.sine + (asset->width - 1) * 1024;
@@ -605,7 +605,7 @@ static uint16_t AssetColor(uint32_t position)
 
 	/* Floor also for negative coordinates, then fractions in 1/256 steps.
 	 * Four weights sum to 65536. Interpolate RGB565 channels independently,
-	 * rounding only once; mixing packed RGB565 words would corrupt colors.
+	 * rounding only once; mixing packed RGB565 words would corrupt colors
 	 */
 	int32_t x = FloorDivide(sx, 2048);
 	int32_t y = FloorDivide(sy, 2048);
@@ -631,7 +631,7 @@ static uint16_t AssetColor(uint32_t position)
 }
 
 /* Coordinates use eighths of a pixel. Only the one-pixel boundary band
- * needs the 4x4 samples; solid interior/exterior pixels take a fast path.
+ * needs the 4x4 samples; solid interior/exterior pixels take a fast path
  */
 static uint32_t DiskCoverage(int32_t x, int32_t y, int32_t radius)
 {
@@ -657,7 +657,7 @@ static uint32_t DiskCoverage(int32_t x, int32_t y, int32_t radius)
 	return coverage;
 }
 
-/* All weights sum to 16: accumulate RGB channels before rounding once. */
+/* All weights sum to 16: accumulate RGB channels before rounding once */
 static uint16_t ShapeColor(uint32_t border, uint32_t fill, uint32_t background)
 {
 	uint32_t red = (((job.color >> 11) & 31U) * border +
@@ -680,7 +680,7 @@ static uint32_t RoundedCoverage(int32_t x, int32_t y, int32_t w,
 	if (radius == 0) {
 		return 16;
 	}
-	/* Straight edges are aligned to pixel boundaries and need no sampling. */
+	/* Straight edges are aligned to pixel boundaries and need no sampling */
 	if ((x >= radius && x < w - radius) ||
 		(y >= radius && y < h - radius)) {
 		return 16;
@@ -738,7 +738,7 @@ static uint16_t CircleColor(uint32_t position)
 
 /* Compose coverage directly in the unpublished DMA block, then map it to
  * RGB565. Overlapping glyphs keep the strongest coverage. The buffer is only
- * published after conversion, so DMA never sees intermediate coverage values.
+ * published after conversion, so DMA never sees intermediate coverage values
  */
 static void PrepareTextPixels(uint8_t *data, uint16_t pixels)
 {
@@ -797,7 +797,7 @@ static void PreparePixels(uint8_t *data, uint16_t pixels)
 	for (uint16_t i = 0; i < pixels; i++) {
 		uint32_t position = source_offset + i;
 		if (window.source == IMAGE_BYTES) {
-			/* Preserve the original API's preformatted SPI byte order. */
+			/* Preserve the original API's preformatted SPI byte order */
 			data[2U * i] = job.image[2U * position];
 			data[2U * i + 1U] = job.image[2U * position + 1U];
 			continue;
@@ -829,7 +829,7 @@ static void PreparePixels(uint8_t *data, uint16_t pixels)
 	}
 }
 
-/* Called under a short critical section; never prepares pixels or commands. */
+/* Called under a short critical section; never prepares pixels or commands */
 static void StartReadyBuffer(void)
 {
 	if (drawing_state != ST7789_STATE_BUSY || active_buffer >= 0) {
@@ -845,12 +845,14 @@ static void StartReadyBuffer(void)
 	ST7789_TransportStartDMA(buffer->data, buffer->pixels * 2U);
 }
 
+static void CompletePixelBuffer(void);
+
 bool ST7789_NeedsProcess(void)
 {
 	uint32_t mask = lock();
 	bool pending = false;
 	if (drawing_state == ST7789_STATE_BUSY) {
-		pending = !window_active ||
+		pending = ST7789_TransportDMAFinished() || !window_active ||
 			(active_buffer < 0 && buffers[send_index].state == READY) ||
 			(remaining_pixels != 0 && buffers[prepare_index].state == FREE);
 	}
@@ -863,6 +865,11 @@ void ST7789_Process(void)
 	if (drawing_state != ST7789_STATE_BUSY) {
 		return;
 	}
+	if (ST7789_TransportDMAFinished()) {
+		ST7789_TransportFinishDMA();
+		CompletePixelBuffer();
+	}
+
 	if (!window_active) {
 		int next = NextWindow();
 		if (next == 0) {
@@ -884,7 +891,7 @@ void ST7789_Process(void)
 		source_offset = 0;
 		completed_pixels = 0;
 		window_active = 1;
-		/* Tiny segments run only in main, not in a DMA completion interrupt. */
+		/* Tiny segments run only in main, not in a DMA completion interrupt */
 		if (total_pixels <= ST7789_BLOCKING_MAX_PIXELS && total_pixels <= ST7789_BUFFER_PIXELS) {
 			PreparePixels(buffers[0].data, (uint16_t)total_pixels);
 			ST7789_TransportPixelsBlocking(buffers[0].data,
@@ -924,7 +931,7 @@ void ST7789_Process(void)
 	unlock(mask);
 }
 
-void ST7789_PixelsCompleteISR(void)
+static void CompletePixelBuffer(void)
 {
 	uint32_t mask = lock();
 	if (drawing_state == ST7789_STATE_BUSY && active_buffer >= 0) {
@@ -934,7 +941,7 @@ void ST7789_PixelsCompleteISR(void)
 		active_buffer = -1;
 		if (completed_pixels == total_pixels) {
 			ST7789_TransportEndPixels();
-			/* Main selects the next window, or publishes IDLE at end of job. */
+			/* Main selects the next window, or publishes IDLE at end of job */
 			window_active = 0;
 		} else {
 			StartReadyBuffer();
@@ -1020,7 +1027,7 @@ ST7789_Result ST7789_DrawAsset(uint16_t x, uint16_t y, GraphicAssetId asset,
 	return ST7789_OK;
 }
 
-/* Monochrome symbols reuse the asset alpha and ignore its original palette. */
+/* Monochrome symbols reuse the asset alpha and ignore its original palette */
 ST7789_Result ST7789_DrawSymbol(uint16_t x, uint16_t y, GraphicAssetId asset,
 								uint16_t color, uint16_t background)
 {
@@ -1091,7 +1098,7 @@ ST7789_Result ST7789_DrawPixel_4px(uint16_t x, uint16_t y, uint16_t color)
 	if (x == 0 || y == 0 || !OnScreen(x, y)) {
 		Error_Handler();
 	}
-	/* Preserve the original primitive's actual 3x3 footprint. */
+	/* Preserve the original primitive's actual 3x3 footprint */
 	return ST7789_Fill(x - 1, y - 1, Min(x + 1, ST7789_WIDTH - 1),
 						Min(y + 1, ST7789_HEIGHT - 1), color);
 }
@@ -1173,7 +1180,7 @@ static ST7789_Result TriangleJob(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t
 	job.x[2] = x2; job.y[2] = y2;
 	job.row = Min(y0, Min(y1, y2));
 	InitLine(x0, y0, x1, y1);
-	/* A filled collinear triangle becomes its longest segment. */
+	/* A filled collinear triangle becomes its longest segment */
 	int32_t area = ((int32_t)x1 - x0) * ((int32_t)y2 - y0) -
 					((int32_t)x2 - x0) * ((int32_t)y1 - y0);
 	if (kind == FILLED_TRIANGLE && area == 0) {
@@ -1297,7 +1304,7 @@ ST7789_Result ST7789_WriteNumberField(uint16_t x, uint16_t y, uint16_t width,
 		Error_Handler();
 	}
 
-	/* One slot wide enough for every digit and sign, computed once per job. */
+	/* One slot wide enough for every digit and sign, computed once per job */
 	uint16_t cell = 0;
 	const char *symbols = "0123456789+-";
 	for (const char *p = symbols; *p != '\0'; p++) {

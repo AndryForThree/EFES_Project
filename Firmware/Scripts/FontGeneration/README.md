@@ -34,9 +34,18 @@ python3 generate_font.py --config /percorso/fonts.json --output /percorso/Fonts
 - `name`: nome C maiuscolo e univoco, senza il prefisso `FONT_`.
 - `file`: percorso TTF/OTF relativo al JSON oppure assoluto. Deve esistere.
 - `size`: dimensione richiesta a Pillow in pixel. L'altezza effettiva della
-  riga dipende dal font e dai caratteri esportati, ed è stampata alla fine.
+  riga dipende dal font e dall'intervallo configurato, ed è stampata alla fine.
 - `first_char`, `last_char`: intervallo inclusivo opzionale; default 32..126,
   valori ammessi 0..255. Per il grado usare `last_char: 176`.
+- `uppercase`, `lowercase`, `digits`, `symbols`: flag 0 o 1 per includere
+  maiuscole, minuscole, cifre o segni. I segni includono lo spazio e i
+  caratteri stampabili che non sono lettere o numeri.
+- `characters`: stringa con i singoli caratteri da includere, ad esempio
+  `"0123456789+-."`. Viene usata quando tutti i flag valgono 0.
+
+Se almeno un flag vale 1, il generatore usa tutte le categorie abilitate e
+ignora `characters`. I flag omessi valgono 0. Un font senza campi di
+selezione esporta tutto l'intervallo.
 
 Il formato è unico: font proporzionali antialias con 4 bit di copertura per
 pixel. La scala di grigi prodotta da Pillow viene quantizzata in 16 livelli:
@@ -66,6 +75,8 @@ uint8_t coverage = (x & 1U) ? packed & 0x0F : packed >> 4;
 Gli ID enum seguono l'ordine del JSON, non sono identificatori persistenti.
 Il renderer riceve caratteri a un byte, non UTF-8: il grado si passa con `"\xB0"`.
 Un carattere fuori dall'intervallo del font viene rifiutato dal renderer.
+Un carattere escluso dal filtro mantiene il proprio slot e l'avanzamento,
+con larghezza e altezza a zero. Sul display occupa spazio senza essere disegnato.
 
 ## Uso dal firmware
 
