@@ -51,7 +51,7 @@ void 		SPI_device_setup_dma(SPI_Device* device, DMA_Channel_TypeDef* rx_channel,
 // =========================================================================
 // Function for Devices (SPI Slaves) to claim the exclusivity of the 
 // communication with the SPI Master
-// Returns false if the bus is already selected
+// Returns true for the device already selected and false if another device owns the bus
 bool	SPI_select	(const SPI_Device* device);
 void	SPI_deselect(const SPI_Device* device);
 
@@ -60,9 +60,16 @@ void	SPI_deselect(const SPI_Device* device);
 // =========================================================================
 
 // Select the device first, a NULL TX sends 0xFF and a NULL RX discards data
+// Returns false if the device is not selected
 void	SPI_transfer(const SPI_Device* device, const uint8_t* tx, uint8_t* rx, size_t length_bytes);
 void	SPI_send	(const SPI_Device* device, const uint8_t* tx, size_t length_bytes);
 void	SPI_receive	(const SPI_Device* device, uint8_t* rx, size_t length_bytes);
+
+// Select or reuse the current selection, then deselect when the transfer finishes
+// Returns false if another device owns the bus
+bool	SPI_transfer_auto(const SPI_Device* device, const uint8_t* tx, uint8_t* rx, size_t length_bytes);
+bool	SPI_send_auto	(const SPI_Device* device, const uint8_t* tx, size_t length_bytes);
+bool	SPI_receive_auto(const SPI_Device* device, uint8_t* rx, size_t length_bytes);
 
 // =========================================================================
 // ------------------------- DMA SPI COMMUNICATION -------------------------
@@ -70,9 +77,17 @@ void	SPI_receive	(const SPI_Device* device, uint8_t* rx, size_t length_bytes);
 
 // Select the device first and keep the buffers valid until SPI_DMA_busy is false
 // A NULL TX sends 0xFF and a NULL RX discards data
-bool	SPI_DMA_transfer(SPI_Device* device, const uint8_t* tx_buffer, uint8_t* rx_buffer, size_t length_bytes);
-bool	SPI_DMA_send	(SPI_Device* device, const uint8_t* tx, size_t length_bytes);
-bool	SPI_DMA_receive	(SPI_Device* device, uint8_t* rx, size_t length_bytes);
+// Returns false if the device is not selected
+void	SPI_DMA_transfer(SPI_Device* device, const uint8_t* tx_buffer, uint8_t* rx_buffer, size_t length_bytes);
+void	SPI_DMA_send	(SPI_Device* device, const uint8_t* tx, size_t length_bytes);
+void	SPI_DMA_receive	(SPI_Device* device, uint8_t* rx, size_t length_bytes);
+
+// Select or reuse the current selection and release CS on completion
+// Keep the buffers valid until SPI_DMA_busy is false
+// Returns false if another device owns the bus
+bool	SPI_DMA_transfer_auto(SPI_Device* device, const uint8_t* tx, uint8_t* rx, size_t length_bytes);
+bool	SPI_DMA_send_auto	(SPI_Device* device, const uint8_t* tx, size_t length_bytes);
+bool	SPI_DMA_receive_auto(SPI_Device* device, uint8_t* rx, size_t length_bytes);
 
 // Returns true while DMA or SPI is still busy
 bool	SPI_DMA_busy	(const SPI_Device* device);

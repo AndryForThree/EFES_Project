@@ -34,9 +34,9 @@ class PackageTests(unittest.TestCase):
                             'width': width, 'height': height, 'format': fmt})
         data, catalog = make_package(self.write_index(list(reversed(entries))))
         self.assertEqual(struct.unpack_from('<I', data)[0], 3)
-        offset = 46
+        offset = 64
         for i, payload in enumerate(payloads):
-            record = struct.unpack_from('<BIIHHB', data, 4+14*i)
+            record = struct.unpack_from('<IIIHHI', data, 4+20*i)
             self.assertEqual(record, (i+1, offset, len(payload), entries[i]['width'], entries[i]['height'], i+1))
             self.assertEqual(data[offset:offset+len(payload)], payload)
             self.assertEqual(catalog[i]['offset'], offset)
@@ -71,7 +71,7 @@ class PackageTests(unittest.TestCase):
         source = self.root / 'check.c'
         source.write_text('#include "flash_assets_generated.h"\n'
                           '_Static_assert(FLASH_ASSET_OPTIONAL == 255, "ID");\n'
-                          '_Static_assert(FLASH_CATALOG_ENTRY_BYTES == 14, "size");\n'
+                          '_Static_assert(FLASH_CATALOG_ENTRY_BYTES == 20, "size");\n'
                           '_Static_assert(FLASH_FORMAT_PCM_S16LE_MONO_24000 == 3, "format");\n')
         subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-c', str(source),
                         '-o', str(self.root / 'check.o')], check=True)
@@ -106,7 +106,7 @@ class PackageTests(unittest.TestCase):
         header = self.root / settings['header']
         before, definitions = package.read_bytes(), header.read_bytes()
         self.assertEqual(struct.unpack_from('<I', before)[0], 2)
-        self.assertEqual(before[32:], bytes.fromhex('f800f800') + struct.pack('<2h', -100, 100))
+        self.assertEqual(before[44:], bytes.fromhex('f800f800') + struct.pack('<2h', -100, 100))
         subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
         self.assertEqual(package.read_bytes(), before)
         self.assertEqual(header.read_bytes(), definitions)
@@ -125,7 +125,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(struct.unpack_from('<I', package.read_bytes())[0], 1)
         self.assertEqual(header.read_bytes(), definitions)
         self.assertFalse((self.root / 'audio/SOUND.bin').exists())
-        self.assertEqual(struct.unpack_from('<BIIHHB', package.read_bytes(), 4), (1, 18, 4, 2, 1, 2))
+        self.assertEqual(struct.unpack_from('<IIIHHI', package.read_bytes(), 4), (1, 24, 4, 2, 1, 2))
         single = package.read_bytes()
         settings['flash_size_bytes'] = 4
         config.write_text(json.dumps(settings))

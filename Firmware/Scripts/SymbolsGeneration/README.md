@@ -160,8 +160,8 @@ Le due varianti PoliTO usano un solo master: `source/PolitoLogo.svg`,
 estratto dallo [SVG del sito ufficiale PoliTO](https://www.polito.it/themes/custom/polito_customizations/polito_logo_desktop.svg).
 È stato omesso il gruppo separato della tagline “International University”;
 i tracciati dello stemma e della scritta sono conservati senza ridisegno.
-La versione solo stemma usa `crop` nel JSON. I PNG forniti rimangono come
-riferimenti, ma non alimentano più questi footprint.
+La versione solo stemma usa `crop` nel JSON. I precedenti PNG PoliTO sono stati
+rimossi: l'unico sorgente per entrambe le versioni è lo SVG ufficiale.
 
 Il campo `source` di ciascuna variante sostituisce quello generale della
 sezione `kicad`. Le curve SVG vengono suddivise adattivamente in segmenti

@@ -36,7 +36,7 @@
 #include "App.h"
 #include "button.h"
 #include "music.h"
-#include "w25_flash.h"
+#include "FlashManager.h"
 #include "leds.h"
 
 /* USER CODE END Includes */
@@ -248,7 +248,7 @@ static void Demo_Process(void)
 int main(void)
 {
 
-  /* USER CODE BEGIN 1 */
+  /* USER CODE BEGpN 1 */
 
   /* USER CODE END 1 */
 
@@ -285,6 +285,7 @@ int main(void)
   MX_TIM16_Init();
   MX_TIM17_Init();
 	MX_TIM2_Init();
+	MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
 	SPI_init(SPI1, false, false, false);
 	leds_init();
@@ -296,7 +297,7 @@ int main(void)
 	Communication_Init();
 	App_Init();
 	Demo_Init();
-	(void)w25_flash_init();
+	FlashManager_init();
 	music_init();
 
   /* USER CODE END 2 */
@@ -310,6 +311,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 	Demo_Process();
 	App_Process();
+	FlashManager_process();
 	music_process();
 	leds_process();
 

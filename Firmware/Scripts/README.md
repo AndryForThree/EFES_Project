@@ -120,18 +120,18 @@ La destinazione è indipendente dal formato grafico.
 
 ```text
 [uint32_t: numero di asset attivi]
-[catalogo: 14 byte per asset, ordinato per ID]
+[catalogo: 20 byte per asset, ordinato per ID]
 [dati contigui di immagini e audio]
 ```
 
 | Offset nella voce | Campo | Tipo |
 | --- | --- | --- |
-| 0 | id | uint8_t |
-| 1 | offset | uint32_t |
-| 5 | length | uint32_t |
-| 9 | width | uint16_t |
-| 11 | height | uint16_t |
-| 13 | format | uint8_t |
+| 0 | id | uint32_t |
+| 4 | offset | uint32_t |
+| 8 | length | uint32_t |
+| 12 | width | uint16_t |
+| 14 | height | uint16_t |
+| 16 | format | uint32_t |
 
 Conteggio e campi multibyte del catalogo sono little-endian, senza padding.
 Gli offset sono relativi all'inizio del pacchetto. `length` comprende soltanto
@@ -146,14 +146,18 @@ i dati dell'asset, senza intestazioni individuali:
 Il pacchetto vuoto contiene quattro byte zero. Non ci sono versioni, firme,
 CRC o allineamenti aggiuntivi. Il preparatore controlla ID, formati, dimensioni,
 lunghezze e capacità della Flash prima di scrivere il pacchetto finale.
-Nel C, usare l'enum generato per identificare gli asset; leggere il catalogo
-campo per campo, senza dipendere da `sizeof(enum)` o dal padding delle struct.
+FlashManager legge le voci direttamente nell'array di `FlashAsset`. La compilazione
+verifica la dimensione degli enum e la posizione dei campi. Per usare questo formato
+serve rigenerare e ricaricare il pacchetto sulla Flash.
 
 ## Stato dell'integrazione
 
-Questo flusso prepara i dati sul PC. Il caricatore UART e il lettore del catalogo
-nel firmware restano da realizzare usando l'unica libreria Flash condivisa.
-Il caricatore dovrà verificare i dati rileggendoli dopo la scrittura.
+Questo flusso prepara i dati sul PC. Il lettore del catalogo e delle porzioni
+di asset è in [FlashManager](../EFES_FW_HumanSide/customLibs/FLASH/README.md),
+sopra il driver W25Q32 condiviso. Non è ancora attivato nel firmware:
+prima bisogna caricare il pacchetto e adattare Music e Display.
+Il caricatore UART resta da realizzare e dovrà verificare i dati rileggendoli
+dopo la scrittura.
 
 La Music attuale legge ancora lo startup dall'indirizzo fisso `0x003D000C`:
 **non legge ancora questo pacchetto**. Il nuovo flusso non genera più lo slot EFMA
@@ -161,7 +165,7 @@ legato a quell'indirizzo. Quando integreremo il catalogo, Music ricaverà posizi
 e numero di campioni dall'ID, mentre il display userà formato e dimensioni.
 Il WAV di errore è preparato come asset, ma non sostituisce automaticamente il beep del firmware.
 
-Test di pacchetto, audio, immagini e geometrie KiCad:
+Test di FlashManager, pacchetto, audio, immagini e geometrie KiCad:
 
 ```sh
 make -C Firmware/Scripts check

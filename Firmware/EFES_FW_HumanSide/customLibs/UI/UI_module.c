@@ -8,6 +8,20 @@
 #include "UI_steering.h"
 #include "UI_settings.h"
 #include "st7789.h"
+#include "FlashManager.h"
+#include "music.h"
+
+#define STARTUP_WIDTH 320
+#define STARTUP_HEIGHT 240
+#define STARTUP_ROWS_PER_READ 4
+
+typedef enum {
+	STARTUP_READ,
+	STARTUP_DRAW,
+	STARTUP_PLAY_AUDIO,
+	STARTUP_WAIT_AUDIO,
+	STARTUP_DONE
+} UI_StartupPhase;
 
 typedef enum {
 	RENDER_IDLE,
@@ -28,6 +42,53 @@ typedef struct {
 } UI_Context;
 
 static UI_Context ui;
+static UI_StartupPhase startup_phase;
+static uint16_t startup_row;
+static bool startup_ready;
+static uint16_t startup_pixels[STARTUP_WIDTH * STARTUP_ROWS_PER_READ];
+
+static void process_startup(void) {
+	if (ST7789_GetState() != ST7789_STATE_IDLE) {
+		return;
+	}
+
+	switch (startup_phase) {
+		case STARTUP_READ:
+			// The previous display transfer has released the strip buffer
+			startup_ready = false;
+			if (FlashManager_read(FLASH_ASSET_SBW_STARTUP,
+					(uint32_t)startup_row * STARTUP_WIDTH * sizeof(startup_pixels[0]),
+					startup_pixels, sizeof(startup_pixels), &startup_ready)) {
+				startup_phase = STARTUP_DRAW;
+			}
+			break;
+		case STARTUP_DRAW:
+			if (!startup_ready) {
+				break;
+			}
+			ST7789_DrawImage(0, startup_row, STARTUP_WIDTH, STARTUP_ROWS_PER_READ, startup_pixels);
+			startup_row += STARTUP_ROWS_PER_READ;
+			if (startup_row == STARTUP_HEIGHT) {
+				startup_phase = STARTUP_PLAY_AUDIO;
+			} else {
+				startup_phase = STARTUP_READ;
+			}
+			break;
+		case STARTUP_PLAY_AUDIO:
+			music_play(MUSIC_SOUND_STARTUP, UINT8_MAX, false, 0);
+			startup_phase = STARTUP_WAIT_AUDIO;
+			break;
+		case STARTUP_WAIT_AUDIO:
+			if (!music_is_playing(MUSIC_SOUND_STARTUP)) {
+				startup_phase = STARTUP_DONE;
+			}
+			break;
+		case STARTUP_DONE:
+			break;
+		default:
+			Error_Handler();
+	}
+}
 
 // =======================================================================
 // UI public API
@@ -36,6 +97,9 @@ static UI_Context ui;
 void UI_Init(void) {
 	ui				= (UI_Context){0};	// Initialize the UI status as all 0's
 	ui.phase		= RENDER_CLEAR;		// Start by clearing the Display
+	startup_phase = STARTUP_READ;
+	startup_row = 0;
+	startup_ready = false;
 
 	// Initialize every page and its presentation data
 	UI_Home_Init		(APP_PAGE_HOME);
@@ -58,6 +122,10 @@ void UI_Init(void) {
 
 
 void UI_Process(void) {
+	if (startup_phase != STARTUP_DONE) {
+		process_startup();
+		return;
+	}
 
 	// Retrive the most recent App state
 	App_View view;
@@ -156,6 +224,18 @@ void UI_RequestRefreshISR(void) {
 }
 
 bool UI_NeedsProcess(void) {
+	if (startup_phase != STARTUP_DONE) {
+		if (ST7789_GetState() != ST7789_STATE_IDLE) {
+			return false;
+		}
+		if (startup_phase == STARTUP_DRAW) {
+			return startup_ready;
+		}
+		if (startup_phase == STARTUP_WAIT_AUDIO) {
+			return !music_is_playing(MUSIC_SOUND_STARTUP);
+		}
+		return true;
+	}
 	return 	(ST7789_GetState() == ST7789_STATE_IDLE)			&&	// The ST7789 is free (it is possible to draw on display)
 			((ui.phase != RENDER_IDLE) || (ui.refresh_pending));	// UI is not rendering anything OR a new render is requested
 }

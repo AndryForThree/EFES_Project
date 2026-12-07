@@ -275,4 +275,12 @@ void DMA1_Channel4_IRQHandler(void) {
 	SPI_DMA_IRQHandler(DMA1_Channel4);
 }
 
+void DMA1_Channel5_IRQHandler(void) {
+	SPI_DMA_IRQHandler(DMA1_Channel5);
+}
+
+void DMA1_Channel6_IRQHandler(void) {
+	SPI_DMA_IRQHandler(DMA1_Channel6);
+}
+
 /* USER CODE END 1 */

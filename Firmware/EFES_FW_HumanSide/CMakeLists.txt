@@ -66,7 +66,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/SPEAKER/music_sounds.c
 	customLibs/LEDS/leds.c
 	"${EFES_PWM_DIR}/PWM.c"
-	customLibs/FLASH/w25_flash.c
+	customLibs/FLASH/W25Q32_flash.c
+	customLibs/FLASH/FlashManager.c
 	customLibs/SPI/SPI-Master.c
     ${EFES_DISPLAY_SOURCES}
 )
@@ -102,6 +103,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/LEDS
 	"${EFES_PWM_DIR}"
 	customLibs/FLASH
+	customLibs/ST7789/Assets
 	customLibs/SPI
 )
 
@@ -120,3 +122,5 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+
+add_subdirectory(FlashLoader)

@@ -5,7 +5,7 @@
 
 #include "music.h"
 #include "music_sounds.h"
-#include "w25_flash.h"
+#include "FlashManager.h"
 #include "main.h"
 #include "stm32g4xx_ll_dac.h"
 #include "stm32g4xx_ll_dma.h"
@@ -89,12 +89,24 @@ static tone_sine_state_t 	tone_sine_state[MUSIC_TONES_PER_NOTE];	// State of all
 
 // Status for Mono Sounds
 static uint32_t sample_rate_hz;
-static uint32_t mono_flash_address;		// Address where Mono next samples are stored in flash
+static uint32_t mono_offset;				// Byte offset of the next PCM samples
+// Keep Flash DMA away from the DAC buffers when playback is interrupted
+static uint16_t pcm_samples[BLOCK_SAMPLES];
+static bool pcm_read_pending;
+static bool pcm_ready;
+static bool discard_pcm_read;
 
 // DMA Status
 static uint16_t dma_samples[2][BLOCK_SAMPLES];	// 2 Alternating Buffers where the Samples to be played are stored
 static uint16_t block_length[2];				// How many valid samples thare are in each one of the 2 Alternating Buffers?
+static uint16_t block_samples_written;
+static uint8_t blocks_prefilled;
 
+typedef enum {
+	AUDIO_FILL_PENDING,
+	AUDIO_FILL_READY,
+	AUDIO_FILL_FAILED
+} audio_fill_result_t;
 
 // =========================================================================
 // ---------------------------- PRIVATE HELPER -----------------------------
@@ -268,7 +280,7 @@ static void rewindSound(void) {
 	loop_delay_current_ticks = 0;
 	if (isSoundMono(current_sound)) {
 		const music_mono_t *mono = &music_mono_sounds[current_sound - MUSIC_SYNTH_COUNT];
-		mono_flash_address = mono->flash_address;
+		mono_offset = 0;
 		audio_ticks_left = mono->sample_count;
 	} else {
 		const music_sound_t *sound = &music_sounds[current_sound];
@@ -294,7 +306,7 @@ static void fillSilence(uint16_t *output, uint16_t count) {
 
 
 
-static bool fillAudio(uint16_t *output, uint16_t count) {
+static audio_fill_result_t fillAudio(uint16_t* output, uint16_t count) {
 	if (count == 0) {
 		Error_Handler();
 	}
@@ -305,29 +317,40 @@ static bool fillAudio(uint16_t *output, uint16_t count) {
 		uint16_t byte_count = count * sizeof(*output);
 
 		// Read from flash, and put the result in the buffer
-		if (!w25_flash_read(mono_flash_address, output, byte_count)) {
-			return false;
+		if (!pcm_read_pending) {
+			const music_mono_t* mono = &music_mono_sounds[current_sound - MUSIC_SYNTH_COUNT];
+			pcm_read_pending = FlashManager_read(mono->asset_id, mono_offset, pcm_samples, byte_count, &pcm_ready);
+			return AUDIO_FILL_PENDING;
+		}
+		if (discard_pcm_read) {
+			return AUDIO_FILL_PENDING;
 		}
 
-		// Advance the flash address with how many bytes were read
-		mono_flash_address += byte_count;
-		for (uint16_t i = 0; i < count; i++) {
-			output[i] = pcm16ToDac12((int16_t)output[i]);
+		if (!pcm_ready) {
+			return AUDIO_FILL_PENDING;
 		}
+		pcm_read_pending = false;
+
+		// Advance the flash address with how many bytes were read
+		mono_offset += byte_count;
+		for (uint16_t i = 0; i < count; i++) {
+			output[i] = pcm16ToDac12((int16_t)pcm_samples[i]);
+		}
+		pcm_ready = false;
 	} else {
 		// If the audio is synthesizable, generate how many samples as required
 		for (uint16_t i = 0; i < count; i++) {
 			output[i] = pcm16ToDac12(nextSample());
 		}
 	}
-	return true;
+	return AUDIO_FILL_READY;
 }
 
 // Prepare one buffer for DMA usage
-static bool fillBlock(uint16_t* output, uint16_t* length) {
+static audio_fill_result_t fillBlock(uint16_t* output, uint16_t* length) {
 	
 	// Fill the block with active samples (active sound sample, or loop pause silence)
-	uint16_t	samples_written	= 0;
+	uint16_t	samples_written	= block_samples_written;
 	bool		sample_ended	= false;
 	while (samples_written < BLOCK_SAMPLES && !sample_ended) {
 		uint16_t space = BLOCK_SAMPLES - samples_written;
@@ -347,10 +370,12 @@ static bool fillBlock(uint16_t* output, uint16_t* length) {
 			}
 
 			// Fill the block with how many samples I defined earlier
-			if (!fillAudio(output + samples_written, count)) {
+			audio_fill_result_t result = fillAudio(output + samples_written, count);
+			if (result != AUDIO_FILL_READY) {
 				// If the fill failed, it means that Audio trace could not be retrived
 				// --> runtime error, just report the fail	
-				return false;
+				block_samples_written = samples_written;
+				return result;
 			}
 
 			// Update the counters with the samples added to the block
@@ -400,7 +425,8 @@ static bool fillBlock(uint16_t* output, uint16_t* length) {
 		fillSilence(output + samples_written, BLOCK_SAMPLES - samples_written);
 	}
 	
-	return true;
+	block_samples_written = 0;
+	return AUDIO_FILL_READY;
 }
 
 static void stopStream(void) {
@@ -437,6 +463,33 @@ static void startStream(void) {
 
 	// Start the main Tick timer
 	LL_TIM_EnableCounter(MUSIC_TIMER);
+}
+
+static void resetFill(void) {
+	discard_pcm_read = pcm_read_pending;
+	block_samples_written = 0;
+	blocks_prefilled = 0;
+}
+
+static void prefillStream(void) {
+	// Fill both DMA halves before starting the sample stream
+	// If only 1 Block is needed, the second one will have block_legth[1] = 0, and so the
+	// music_process will be able to recognise that and stop the stream
+	while (blocks_prefilled < 2) {
+		audio_fill_result_t result = fillBlock(dma_samples[blocks_prefilled],
+											   &block_length[blocks_prefilled]);
+		if (result == AUDIO_FILL_PENDING) {
+			return;
+		}
+		if (result == AUDIO_FILL_FAILED) {
+			music_stop();
+			return;
+		}
+		blocks_prefilled++;
+	}
+
+	// Start the DMA stream to DAC
+	startStream();
 }
 
 
@@ -490,9 +543,23 @@ void music_init(void) {
 }
 
 
+bool music_is_playing(music_sound_id_t sound) {
+	return isSoundActive && current_sound == sound;
+}
+
 void music_process(void) {
+	if (discard_pcm_read && pcm_ready) {
+		pcm_ready = false;
+		pcm_read_pending = false;
+		discard_pcm_read = false;
+	}
+
 	// If there is no sound to be generated, just do nothing
 	if (!isSoundActive) {
+		return;
+	}
+	if (blocks_prefilled < 2) {
+		prefillStream();
 		return;
 	}
 
@@ -533,8 +600,11 @@ void music_process(void) {
 
 	// Refill the half buffer that the DMA has just finished reading
 	// Stop playback if the next block could not be prepared because of a run time error
-	bool success = fillBlock(dma_samples[finished], &block_length[finished]); 
-	if (!success) {
+	audio_fill_result_t result = fillBlock(dma_samples[finished], &block_length[finished]);
+	if (result == AUDIO_FILL_PENDING) {
+		return;
+	}
+	if (result == AUDIO_FILL_FAILED) {
 		music_stop();
 		return;
 	}
@@ -555,9 +625,7 @@ void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, u
 	if (isSoundMono(sound)) {
 		const music_mono_t *mono = &music_mono_sounds[sound - MUSIC_SYNTH_COUNT];
 		if ((mono->sample_rate_hz != sample_rate_hz)	||	// Sample rate of the Mono Track must be the same as the DAC update (so it will be reproduced at the expeded speed)		
-			(mono->flash_address >= W25_FLASH_SIZE_BYTES)	||	// Can the Mono Address be part of the Flash?
-			(mono->sample_count == 0)					||	// Does the Mono track have at least one valid sample?
-			(mono->sample_count > (W25_FLASH_SIZE_BYTES - mono->flash_address) / sizeof(int16_t))) {	// Can the Mono track fit in Flash, starting from the starting address of the Track?
+			(mono->sample_count == 0)) {	// Does the Mono track have at least one valid sample?
 			Error_Handler();
 		}
 	} else {
@@ -579,6 +647,7 @@ void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, u
 
 	// Stop the previous stream before changing the state of the music library
 	stopStream();
+	resetFill();
 
 	// Set up the state of the Music Library in order to accept the new sound
 	priority					= requested_priority;
@@ -593,17 +662,7 @@ void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, u
 	isSoundActive = true;
 	
 
-	// Fill both DMA halves before starting the sample stream
-	// If only 1 Block is needed, the second one will have block_legth[1] = 0, and so the
-	// music_process will be able to recognise that and stop the stream
-	if (!fillBlock(dma_samples[0], &block_length[0]) ||
-		!fillBlock(dma_samples[1], &block_length[1])) {
-		music_stop();
-		return;
-	}
-
-	// Start the DMA stream to DAC
-	startStream();
+	prefillStream();
 }
 
 void music_stop(void) {
@@ -617,4 +676,5 @@ void music_stop(void) {
 	// Set the Music Library state so that no sound is played
 	isSoundActive = false;
 	loop_active = false;
+	resetFill();
 }

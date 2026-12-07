@@ -62,11 +62,8 @@ token.json
 !/Firmware/Scripts/FontGeneration/baseFonts/**/README*
 !/Firmware/Scripts/FontGeneration/baseFonts/**/OFL.txt
 !/Firmware/Scripts/FontGeneration/baseFonts/**/LICENSE*
-!/Firmware/Scripts/FontGeneration/baseFonts/Barlow_Condensed/BarlowCondensed-Bold.ttf
 !/Firmware/Scripts/FontGeneration/baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf
-!/Firmware/Scripts/FontGeneration/baseFonts/Exo_2/static/Exo2-Bold.ttf
 !/Firmware/Scripts/FontGeneration/baseFonts/Inter/static/Inter_18pt-Medium.ttf
-!/Firmware/Scripts/FontGeneration/baseFonts/Inter/static/Inter_18pt-SemiBold.ttf
 !/Firmware/Scripts/FontGeneration/baseFonts/Rajdhani/Rajdhani-Bold.ttf
 !/Firmware/Scripts/FontGeneration/baseFonts/Rajdhani/Rajdhani-SemiBold.ttf
 

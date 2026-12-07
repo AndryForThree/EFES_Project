@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include "music.h"
+#include "flash_assets_generated.h"
 
 // ===========================================================================
 // ------------------ Synthesizable sound data structures --------------------
@@ -41,7 +42,7 @@ typedef struct {
 // ===========================================================================
 
 typedef struct {
-	uint32_t flash_address;
+	FlashAssetId asset_id;
 	uint32_t sample_count;
 	uint32_t sample_rate_hz;
 } music_mono_t;

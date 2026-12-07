@@ -21,6 +21,7 @@ typedef enum {
 // Public API
 void music_init(void);
 void music_process(void);
+bool music_is_playing(music_sound_id_t sound);
 void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, uint16_t loop_wait_ms);
 void music_stop(void);
 

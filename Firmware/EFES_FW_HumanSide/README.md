@@ -44,3 +44,28 @@ rimuovere un file dall'indice Git non lo cancella dal disco.
 Per il comportamento della libreria e delle API asincrone, vedere
 [`customLibs/ST7789/README.md`](customLibs/ST7789/README.md).
 Per il modulo UI vedere [`customLibs/UI/README.md`](customLibs/UI/README.md).
+
+## Caricare gli asset via ST-LINK
+
+Dalla radice del progetto, generare il pacchetto e compilare il target separato
+usando la build HumanSide già configurata:
+
+```sh
+make -C Firmware/Scripts
+cmake --build Firmware/EFES_FW_HumanSide/build/Debug --target EFES_FlashLoader
+```
+
+Se si configura la build per la prima volta, generare gli asset prima della
+configurazione CMake. Il loader usa la dimensione del pacchetto della build
+per sapere quando accendere `Board_LED`.
+
+```sh
+STM32_Programmer_CLI -c port=SWD \
+  -w Firmware/ExternalFlash/assets.bin 0x90000000 \
+  -el Firmware/EFES_FW_HumanSide/build/Debug/FlashLoader/EFES_FlashLoader.stldr
+```
+
+`0x90000000` corrisponde all'offset zero della W25Q32 per CubeProgrammer.
+Il loader gira in RAM, rilegge ogni pagina scritta e accende il LED dopo la
+verifica dell'intero intervallo del pacchetto. Per riavviare HumanSide dopo
+il caricamento, usare `STM32_Programmer_CLI -c port=SWD -rst`.

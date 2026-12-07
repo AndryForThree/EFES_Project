@@ -16,6 +16,7 @@ typedef struct {
 	size_t remaining_bytes;
 	bool rx_done;
 	bool tx_done;
+	bool deselect_on_complete;
 	uint8_t dummy_tx; // Generate clock when only receiving
 	uint8_t discard_rx; // Drain the RX FIFO when only sending
 } SPI_DMA_State;
@@ -228,6 +229,7 @@ SPI_Device* SPI_device_create(SPI_TypeDef* spi, GPIO_TypeDef* nCS_port, uint16_t
 	device->rx_dma			= NULL;
 	device->tx_dma			= NULL;
 	device->dma.dummy_tx	= SPI_DUMMY_TX_BYTE;
+	device->dma.deselect_on_complete = false;
 	device->bus				= bus;
 	bus->device_count++;
 	unlock(mask);
@@ -306,8 +308,12 @@ bool SPI_select(const SPI_Device* device) {
 
 	// Check if the SPI peripheral was aready selected
 	if (bus->selected_device != NULL) {
+		// Check if the selected device is the device that is asking for selection 
+		// (in this case selection process is succesfull)
+		bool already_selected = (bus->selected_device == registered_device);
+		
 		unlock(mask);	// Finish the Critical Section
-		return false;	// Inform the caller that SPI was not selected by the request
+		return already_selected;
 	}
 
 	// Apply the device prescaler while SPI is disabled and nCS is high
@@ -356,11 +362,11 @@ void SPI_deselect(const SPI_Device* device) {
 
 void SPI_transfer(const SPI_Device* device, const uint8_t* tx_buffer, uint8_t* rx_buffer, size_t length_bytes) {
 	// Sanity and Validity checks on input parameters
-	if (	(device == NULL)								||	// A device handle is required
-			!is_device_selected(device)						||	// The device must have claimed the bus
+	if (	!is_device_valid(device)						||	// A device handle is required
+			!is_device_selected(device) 					|| 	// The device must have claimed the bus
 			((tx_buffer == NULL) && (rx_buffer == NULL))	||	// Check if the transfer is at least sending OR receiving 
 			(length_bytes == 0)								||	// Transfer must contain data
-			SPI_DMA_busy(device)) {								// A DMA transfer must finish first
+			SPI_DMA_busy(device)							) {	// SPI must be free and not busy with other communications			
 		Error_Handler();
 	}
 
@@ -408,23 +414,31 @@ void SPI_transfer(const SPI_Device* device, const uint8_t* tx_buffer, uint8_t* r
 }
 
 void SPI_send(const SPI_Device* device, const uint8_t* tx_buffer, size_t length_bytes) {
-	// Check if the target TX buffer is valid
-	// Other sanity checks performed by SPI_Transfer!
-	if (tx_buffer == NULL) {
-		Error_Handler();
-	}
-	
 	SPI_transfer(device, tx_buffer, NULL, length_bytes);
 }
 
 void SPI_receive(const SPI_Device* device, uint8_t* rx_buffer, size_t length_bytes) {
-	// Check if the target RX buffer is valid
-	// Other sanity checks performed by SPI_Transfer!
-	if (rx_buffer == NULL) {
-		Error_Handler();
+	SPI_transfer(device, NULL, rx_buffer, length_bytes);
+}
+
+bool SPI_transfer_auto(const SPI_Device* device, const uint8_t* tx, uint8_t* rx, size_t length_bytes) {
+	// Check if the Device can be selected
+	if (!SPI_select(device)) {
+		return false;
 	}
 
-	SPI_transfer(device, NULL, rx_buffer, length_bytes);
+	SPI_transfer(device, tx, rx, length_bytes);
+	SPI_deselect(device);
+
+	return true;
+}
+
+bool SPI_send_auto(const SPI_Device* device, const uint8_t* tx, size_t length_bytes) {
+	return SPI_transfer_auto(device, tx, NULL, length_bytes);
+}
+
+bool SPI_receive_auto(const SPI_Device* device, uint8_t* rx, size_t length_bytes) {
+	return SPI_transfer_auto(device, NULL, rx, length_bytes);
 }
 
 static void set_dma_request(DMA_TypeDef* controller, uint32_t channel, uint32_t request) {
@@ -432,12 +446,14 @@ static void set_dma_request(DMA_TypeDef* controller, uint32_t channel, uint32_t 
 	// The DMAMUX has 1 config register for EACH DMA Channel, because it must define the Triggers
 	// for each DMA!!
 	uint32_t mux_channel = channel;
+	uint32_t overrun_bit = channel;
 	if (controller == DMA2) {
 		mux_channel += 8; // DMA2 starts at DMAMUX register slot 8 on STM32G431
+		overrun_bit += 6;
 	}
 
 	(DMAMUX1_Channel0 + mux_channel)->CCR = request;
-	DMAMUX1_ChannelStatus->CFR = 1 << mux_channel;	// Delete the trigger Over-run flag (basically if a request was ignored) 
+	DMAMUX1_ChannelStatus->CFR = 1 << overrun_bit;	// Delete the trigger Over-run flag (basically if a request was ignored) 
 }
 
 static void init_dma(const SPI_Device* device) {
@@ -544,9 +560,9 @@ bool SPI_DMA_busy(const SPI_Device* device) {
 		// Check whether the SPI has free TX and RX FIFOs, and if the 
 		// SPI is not Busy
 		uint32_t status = bus->spi->SR;
-		busy = ((status & (3 << 11)) != 0) ||	// FTLVL: The TX FIFO still contains data
-			   ((status & (1 << 7)) != 0);		// BSY: The SPI is still shifting data
-	}
+		busy = ((status & (3 << 11))	!= 0) ||	// FTLVL: The TX FIFO still contains data
+			   ((status & (1 << 7))		!= 0);		// BSY: The SPI is still shifting data
+	}	
 	unlock(mask);
 	return busy;
 }
@@ -647,6 +663,15 @@ static void complete_dma_chunk(SPI_Device* selected_device) {
 	// to 0 and exit immediately
 	if (dma->remaining_bytes == chunk_bytes) {
 		dma->remaining_bytes = 0;
+		if (dma->deselect_on_complete) {
+			// Wait for the SPI to finish shifting the last frame before releasing CS
+			SPI_TypeDef* spi = selected_device->bus->spi;
+			while (	((spi->SR & (3 << 11)) != 0) ||	// FTLVL: The TX FIFO still contains data
+					((spi->SR & (1 << 7)) != 0)) {	// BSY: The SPI is still shifting data
+			}
+			dma->deselect_on_complete = false;
+			SPI_deselect(selected_device);
+		}
 		return;
 	}
 
@@ -710,19 +735,20 @@ void SPI_DMA_IRQHandler(DMA_Channel_TypeDef* channel) {
 	unlock(mask);
 }
 
-bool SPI_DMA_transfer(SPI_Device* device, const uint8_t* tx_buffer, uint8_t* rx_buffer, size_t length_bytes) {
+void SPI_DMA_transfer(SPI_Device* device, const uint8_t* tx_buffer, uint8_t* rx_buffer, size_t length_bytes) {
 	// Prevent DMA reconfiguration until the transfer has started
 	uint32_t mask = lock();
 
 	// Sanity and Validity checks on input parameters
-	if (	(device == NULL)								||	// A device handle is required
+	if (	!is_device_valid(device)						||	// A device handle is required
+			!is_device_selected(device)						||	// The device must have claimed the bus
 			((tx_buffer == NULL) && (rx_buffer == NULL))	||	// At least one of the RX and TX Buffers must be valid
 			(length_bytes == 0)								||	// Transfer must contain data
-			!is_device_selected(device)						||	// The device must have claimed the bus
 			SPI_DMA_busy(device)							||	// The device must not be already SPI communicating via DMA
 			(device->rx_dma == NULL)						||	// The device must have DMA already set up
 			((device->rx_dma->CCR & (1 << 0)) != 0)			||	// DMA EN: RX DMA channel must be free (not alrady used/enabled)
-			((device->tx_dma->CCR & (1 << 0)) != 0)) {			// DMA EN: TX DMA channel must be free (not alrady used/enabled))
+			((device->tx_dma->CCR & (1 << 0)) != 0)) {
+		unlock(mask);
 		Error_Handler();
 	}
 
@@ -735,15 +761,36 @@ bool SPI_DMA_transfer(SPI_Device* device, const uint8_t* tx_buffer, uint8_t* rx_
 	init_dma		(device);
 	start_dma_chunk	(device);
 	unlock(mask);
+}
+
+void SPI_DMA_send(SPI_Device* device, const uint8_t* tx_buffer, size_t length_bytes) {
+	SPI_DMA_transfer(device, tx_buffer, NULL, length_bytes);
+}
+
+void SPI_DMA_receive(SPI_Device* device, uint8_t* rx_buffer, size_t length_bytes) {
+	SPI_DMA_transfer(device, NULL, rx_buffer, length_bytes);
+}
+
+bool SPI_DMA_transfer_auto(SPI_Device* device, const uint8_t* tx, uint8_t* rx, size_t length_bytes) {
+	if (!SPI_select(device)) {
+		return false;
+	}
+
+	// Keep the completion interrupt pending until the CS release is configured
+	uint32_t mask = lock();
+	SPI_DMA_transfer(device, tx, rx, length_bytes);
+	device->dma.deselect_on_complete = true;
+
+	unlock(mask);
+	
 	return true;
 }
 
-bool SPI_DMA_send(SPI_Device* device, const uint8_t* tx_buffer, size_t length_bytes) {
-	return SPI_DMA_transfer(device, tx_buffer, NULL, length_bytes);
+bool SPI_DMA_send_auto(SPI_Device* device, const uint8_t* tx, size_t length_bytes) {
+	return SPI_DMA_transfer_auto(device, tx, NULL, length_bytes);
 }
 
-bool SPI_DMA_receive(SPI_Device* device, uint8_t* rx_buffer, size_t length_bytes) {
-	return SPI_DMA_transfer(device, NULL, rx_buffer, length_bytes);
+bool SPI_DMA_receive_auto(SPI_Device* device, uint8_t* rx, size_t length_bytes) {
+	return SPI_DMA_transfer_auto(device, NULL, rx, length_bytes);
 }
-
 
