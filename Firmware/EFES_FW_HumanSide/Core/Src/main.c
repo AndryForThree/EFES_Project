@@ -292,38 +292,6 @@ int main(void)
   if (ST7789_Init() != ST7789_OK) {
     Error_Handler();
   }
-#if 0
-	// Temporary display test before starting the UI
-	enum { TEST_BANDS = 4, TEST_ROWS = 4 };
-	const uint16_t band_width = ST7789_WIDTH / TEST_BANDS;
-	const uint16_t half_height = ST7789_HEIGHT / 2;
-	static uint8_t test_strip[ST7789_WIDTH * TEST_ROWS * 3];
-
-	for (uint16_t band = 0; band < TEST_BANDS; band++) {
-		uint16_t x = band * band_width;
-		uint16_t blue = (64 + band * 4) >> 3;
-		ST7789_Fill(x, 0, x + band_width - 1, half_height - 1, blue);
-		while (ST7789_GetState() == ST7789_STATE_BUSY) {
-			ST7789_Process();
-		}
-	}
-
-	// RGB666 sends one byte per channel with the six bits left-aligned
-	for (uint16_t row = 0; row < TEST_ROWS; row++) {
-		for (uint16_t x = 0; x < ST7789_WIDTH; x++) {
-			test_strip[(row * ST7789_WIDTH + x) * 3 + 2] = 64 + (x / band_width) * 4;
-		}
-	}
-
-	ST7789_SetRGB666(true);
-	for (uint16_t y = half_height; y < ST7789_HEIGHT; y += TEST_ROWS) {
-		ST7789_DrawRGB666Strip(y, TEST_ROWS, test_strip);
-	}
-
-	while (1) {
-		__WFI();
-	}
-#endif
   UI_Init();
 
 	Communication_Init();

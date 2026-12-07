@@ -113,29 +113,12 @@ void ST7789_SetRGB666(bool enabled) {
 	ST7789_WriteSmallData(mode);
 }
 
-void ST7789_DrawRGB666Strip(uint16_t y, uint16_t height, const uint8_t* pixels) {
-	uint32_t bytes = ST7789_WIDTH * height * 3;
-	if (bytes > UINT16_MAX) {
-		Error_Handler();
-	}
-	ST7789_BeginRGB666(0, y, ST7789_WIDTH, height);
-	ST7789_SendRGB666(pixels, bytes);
-	ST7789_EndRGB666();
-}
-
 void ST7789_BeginRGB666(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
 	ST7789_GraphicsReady();
 	if (width == 0 || height == 0 || x + width > ST7789_WIDTH || y + height > ST7789_HEIGHT) {
 		Error_Handler();
 	}
 	ST7789_BeginWindow(x, y, x + width - 1, y + height - 1);
-}
-
-void ST7789_SendRGB666(const uint8_t* pixels, uint16_t bytes) {
-	ST7789_StartRGB666DMA(pixels, bytes);
-	while (!ST7789_RGB666DMAFinished()) {
-	}
-	ST7789_FinishRGB666DMA();
 }
 
 void ST7789_StartRGB666DMA(const uint8_t* pixels, uint16_t bytes) {
