@@ -12,11 +12,6 @@
         {"start_ms": 785, "end_ms": 3220, "frequency_hz": 740, "gain": 0.041, "attack_ms": 610},
         {"start_ms": 1600, "end_ms": 3300, "frequency_hz": 1175, "gain": 0.021, "attack_ms": 220}
       ]
-    },
-    {
-      "name": "SBW_ERROR_AUDIO",
-      "id": 6,
-      "file": "source/SBW_ERROR.wav"
     }
   ]
 }

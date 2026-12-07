@@ -71,54 +71,20 @@
       "size": 16,
       "output": "c",
       "format": "palette4_alpha4"
-    },
-    {
-      "name": "SBW_SYMBOL_64",
-      "id": 1,
-      "file": "source/SBW/symbol.png",
-      "size": 64,
-      "output": "bin",
-      "format": "palette4_alpha4",
-      "background": "#ffffff",
-      "preview": true
-    },
-    {
-      "name": "SBW_SYMBOL_96",
-      "id": 2,
-      "file": "source/SBW/symbol.png",
-      "size": 96,
-      "output": "bin",
-      "format": "palette4_alpha4",
-      "background": "#ffffff",
-      "preview": true
-    },
-    {
-      "name": "SBW_LOGO",
-      "id": 3,
-      "file": "source/SBW/logo.png",
-      "size": [
-        240,
-        180
-      ],
-      "output": "bin",
-      "format": "rgb565",
-      "background": "#ffffff",
-      "preview": true
-    },
-    {
-      "name": "SBW_STARTUP",
-      "id": 4,
-      "file": "source/SBW/startup.png",
-      "size": [
-        320,
-        240
-      ],
-      "output": "bin",
-      "format": "rgb565",
-      "background": "#ffffff",
-      "preview": true
     }
   ],
+  "startup": {
+    "size": [320, 240],
+    "split_y": 152,
+    "fade_frames": 9,
+    "background": "source/InkScape_sourceCode/output/startup_background.svg",
+    "full": "source/InkScape_sourceCode/output/startup_full.svg",
+    "assets": [
+      {"name": "SBW_STARTUP_BACKGROUND", "id": 8, "output": "bin", "format": "rgb666", "region": "screen"},
+      {"name": "SBW_STARTUP_SYMBOL", "id": 9, "output": "bin", "format": "rgb666", "region": "symbol"},
+      {"name": "SBW_STARTUP_TEXT", "id": 10, "output": "bin", "format": "rgb666", "region": "text"}
+    ]
+  },
   "preview_dir": "generated/preview",
   "kicad": {
     "source": "source/SBW/pcb.svg",

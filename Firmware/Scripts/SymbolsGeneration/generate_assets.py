@@ -5,15 +5,17 @@ import argparse
 import io
 import json
 import re
+import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = SCRIPT_DIR.parents[1] / "EFES_FW_HumanSide/customLibs/ST7789/Assets"
 DEFAULT_BINARY_OUTPUT = SCRIPT_DIR.parents[1] / "ExternalFlash/Images"
-FORMATS = ('palette4_alpha4', 'rgb565')
+FORMATS = ('palette4_alpha4', 'rgb565', 'rgb666')
 
 
 def normalize_size(size):
@@ -64,36 +66,124 @@ def generate_asset(spec, base_dir, size):
     size = size if size is not None else spec.get("size")
     dims = normalize_size(size)
     output, fmt = spec.get('output', 'c'), spec.get('format', 'palette4_alpha4')
-    if output not in ('c', 'bin') or fmt not in FORMATS:
+    if output not in ('c', 'bin') or fmt not in FORMATS or (fmt == 'rgb666' and output != 'bin'):
         raise SystemExit(f'Output/formato non valido per {name}: {output}/{fmt}')
     image = load_image(path, dims)
+    placement = None
+    if 'placement' in spec:
+        placement = json.loads((base_dir / spec['placement']).read_text())[path.name]
+        x, y = placement['x'], placement['y']
+        if (type(x) is not int or type(y) is not int or x < 0 or y < 0
+                or image.size != (placement['width'], placement['height'])
+                or (dims is not None and dims != image.size)):
+            raise SystemExit(f'Posizione o dimensioni non valide per {name}')
     if dims is not None:
         resized = ImageOps.contain(image, dims, Image.Resampling.LANCZOS)
         image = Image.new("RGBA", dims, (0, 0, 0, 0))
         image.paste(resized, ((dims[0] - resized.width) // 2, (dims[1] - resized.height) // 2))
 
-    asset = encode_image(name, image) if fmt == 'palette4_alpha4' else encode_rgb565(name, image, spec.get('background', '#000000'))
+    if fmt == 'palette4_alpha4':
+        asset = encode_image(name, image)
+    else:
+        origin = (0, 0)
+        if placement is not None:
+            origin = placement['x'], placement['y']
+        asset = encode_rgb(name, image, spec.get('background', '#000000'), fmt, spec.get('dither', False), origin)
+    if placement is not None:
+        asset.update(x=placement['x'], y=placement['y'])
     asset.update(output=output, format=fmt)
     return asset
 
 
-def encode_rgb565(name, image, background):
+def encode_rgb(name, image, background, fmt, dither=False, origin=(0, 0)):
     width, height = image.size
     if width > 65535 or height > 65535:
         raise SystemExit(f'Asset troppo grande: {name}')
     frame = Image.new('RGB', image.size, background).convert('RGBA')
     frame = Image.alpha_composite(frame, image).convert('RGB')
     data = bytearray()
-    for r, g, b in frame.getdata():
-        data.extend(rgb565(r, g, b).to_bytes(2, 'big'))
-    return {'name': name, 'width': width, 'height': height, 'stride': width * 2,
+    if fmt == 'rgb666':
+        if dither:
+            # Use neighboring RGB666 levels to preserve the local average color.
+            thresholds = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+            for i, pixel in enumerate(frame.getdata()):
+                y, x = divmod(i, width)
+                threshold = thresholds[(y + origin[1]) % 4][(x + origin[0]) % 4]
+                for channel in pixel:
+                    level = (channel * 63 * 32 + (2 * threshold + 1) * 255) // (255 * 32)
+                    data.append(level << 2)
+        else:
+            data.extend(channel & 0xfc for pixel in frame.getdata() for channel in pixel)
+    else:
+        for r, g, b in frame.getdata():
+            data.extend(rgb565(r, g, b).to_bytes(2, 'big'))
+    return {'name': name, 'width': width, 'height': height, 'stride': len(data) // height,
             'palette': [], 'data': list(data)}
+
+
+def generate_startup(settings, base_dir):
+    width, height = settings['size']
+    frames = {}
+    with TemporaryDirectory(prefix='sbw-startup-') as tmp:
+        for key in ('background', 'full'):
+            png = Path(tmp) / f'{key}.png'
+            subprocess.run(['inkscape', str(base_dir / settings[key]),
+                            f'--export-filename={png}', f'--export-width={width}',
+                            f'--export-height={height}'], check=True)
+            with Image.open(png) as image:
+                frames[key] = image.convert('RGB')
+
+    diff = ImageChops.difference(frames['background'], frames['full'])
+    split = settings['split_y']
+    if not 0 < split < height or diff.crop((0, split, width, split + 1)).getbbox():
+        raise SystemExit('La separazione dello startup deve cadere tra simbolo e scritta')
+    bounds = {'screen': (0, 0, width, height)}
+    for key, top, bottom in [('symbol', 0, split), ('text', split, height)]:
+        box = diff.crop((0, top, width, bottom)).getbbox()
+        if box is None:
+            raise SystemExit(f'Nessuna differenza nel ritaglio startup: {key}')
+        x0, y0, x1, y1 = box
+        bounds[key] = x0, top + y0, x1, top + y1
+
+    assets = []
+    for spec in settings['assets']:
+        if not spec.get('enabled', True):
+            continue
+        box = bounds[spec['region']]
+        origin = box[:2]
+        background = frames['background'].crop(box)
+        if spec['region'] == 'screen':
+            asset = encode_rgb(spec['name'], background.convert('RGBA'), '#000000',
+                               'rgb666', dither=True, origin=origin)
+            asset['frames'] = 1
+        else:
+            count = settings['fade_frames']
+            if type(count) is not int or count < 1 or background.height * count > 65535:
+                raise SystemExit('Numero di fotogrammi startup non valido')
+            final = frames['full'].crop(box)
+            asset = None
+            for step in range(1, count + 1):
+                frame = Image.blend(background, final, step / count)
+                encoded = encode_rgb(spec['name'], frame.convert('RGBA'), '#000000',
+                                     'rgb666', dither=True, origin=origin)
+                if asset is None:
+                    asset = encoded
+                else:
+                    asset['data'].extend(encoded['data'])
+            asset.update(height=background.height * count, frames=count)
+        asset.update(output='bin', format='rgb666', x=origin[0], y=origin[1])
+        assets.append(asset)
+    return assets
 
 
 def asset_preview(asset):
     """Decode the actual exported pixels for visual review on the PC."""
     pixels = []
     data = asset['data']
+    if asset['format'] == 'rgb666':
+        preview = Image.frombytes('RGB', (asset['width'], asset['height']),
+                                  bytes((channel >> 2) * 255 // 63 for channel in data))
+        return preview.convert('RGBA')
     for i in range(asset['width'] * asset['height']):
         if asset['format'] == 'palette4_alpha4':
             code = data[i]
@@ -249,6 +339,10 @@ def write_binaries(specs, assets, output):
             data = b''.join(color.to_bytes(2, 'big') for color in asset['palette']) + bytes(asset['data'])
             (output / filename).write_bytes(data)
             entry.update(file=filename, width=asset['width'], height=asset['height'])
+            if 'x' in asset:
+                entry.update(x=asset['x'], y=asset['y'])
+            if 'frames' in asset:
+                entry['frames'] = asset['frames']
         entries.append(entry)
     for filename in previous - {entry['file'] for entry in entries if 'file' in entry}:
         (output / filename).unlink(missing_ok=True)
@@ -269,7 +363,11 @@ def main():
         parser.error("--size must be between 1 and 65535")
     config = args.config.expanduser().resolve()
     settings = json.loads(config.read_text(encoding="utf-8"))
-    specs = settings['assets']
+    startup = settings.get('startup')
+    startup_specs = []
+    if startup:
+        startup_specs = startup['assets']
+    specs = settings['assets'] + startup_specs
     names = [spec["name"] for spec in specs]
     if len(names) != len(set(names)):
         parser.error("Each asset must have a unique name")
@@ -284,9 +382,13 @@ def main():
             parser.error(f'Missing Flash ID for {spec["name"]}')
     active_specs = [spec for spec in specs if spec.get('enabled', True)]
     assets = []
-    for spec in active_specs:
+    for spec in settings['assets']:
+        if not spec.get('enabled', True):
+            continue
         asset = generate_asset(spec, config.parent, args.size)
         assets.append(asset)
+    if startup:
+        assets.extend(generate_startup(startup, config.parent))
     output = (args.output or config.parent / settings.get('output_dir', DEFAULT_OUTPUT)).expanduser().resolve()
     binary_output = (args.binary_output or config.parent / settings.get('binary_output_dir', DEFAULT_BINARY_OUTPUT)).expanduser().resolve()
     c_assets = [a for a in assets if a['output'] == 'c']

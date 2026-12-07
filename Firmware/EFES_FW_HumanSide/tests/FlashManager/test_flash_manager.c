@@ -7,7 +7,6 @@
 #include <string.h>
 
 static uint8_t flash_data[W25Q32_FLASH_SIZE_BYTES];
-static size_t flash_length;
 static bool driver_initialized;
 static bool complete_on_poll;
 static unsigned read_count;
@@ -15,7 +14,11 @@ static bool driver_busy;
 static bool driver_refuse;
 static uint32_t driver_address;
 static void* driver_buffer;
+static const void* program_buffer;
 static size_t driver_length;
+static unsigned chip_busy_polls;
+static unsigned program_count;
+static unsigned erase_count;
 
 _Noreturn void Error_Handler(void) {
 	exit(42);
@@ -31,8 +34,14 @@ bool W25Q32_read(uint32_t address, void* buffer, size_t length_bytes) {
 	if (driver_busy || driver_refuse) {
 		return false;
 	}
-	assert(address <= flash_length && length_bytes <= flash_length - address);
-	read_count++;
+	if (chip_busy_polls != 0) {
+		chip_busy_polls--;
+		return false;
+	}
+	assert(address <= sizeof(flash_data) && length_bytes <= sizeof(flash_data) - address);
+	if (address < FLASH_ASSET_LIMIT_BYTES) {
+		read_count++;
+	}
 	driver_address = address;
 	driver_buffer = buffer;
 	driver_length = length_bytes;
@@ -42,8 +51,53 @@ bool W25Q32_read(uint32_t address, void* buffer, size_t length_bytes) {
 
 static void complete_transfer(void) {
 	assert(driver_busy);
-	memcpy(driver_buffer, flash_data + driver_address, driver_length);
+	if (program_buffer != NULL) {
+		const uint8_t* source = program_buffer;
+		for (size_t i = 0; i < driver_length; i++) {
+			assert((flash_data[driver_address + i] & source[i]) == source[i]);
+			flash_data[driver_address + i] &= source[i];
+		}
+		program_buffer = NULL;
+		chip_busy_polls = 2;
+	} else {
+		memcpy(driver_buffer, flash_data + driver_address, driver_length);
+	}
 	driver_busy = false;
+}
+
+bool W25Q32_program(uint32_t address, const void* buffer, size_t length_bytes) {
+	if (driver_busy || driver_refuse) {
+		return false;
+	}
+	if (chip_busy_polls != 0) {
+		chip_busy_polls--;
+		return false;
+	}
+	assert(address >= FLASH_ASSET_LIMIT_BYTES && address < sizeof(flash_data));
+	assert(length_bytes <= W25Q32_PAGE_BYTES - address % W25Q32_PAGE_BYTES);
+	program_count++;
+	driver_address = address;
+	program_buffer = buffer;
+	driver_length = length_bytes;
+	driver_busy = true;
+	return true;
+}
+
+bool W25Q32_erase(W25Q32_erase_type_t type, uint32_t address) {
+	assert(type == W25Q32_ERASE_SECTOR);
+	assert(address >= FLASH_ASSET_LIMIT_BYTES && address < sizeof(flash_data));
+	assert(address % W25Q32_FLASH_SECTOR_BYTES == 0);
+	if (driver_busy || driver_refuse) {
+		return false;
+	}
+	if (chip_busy_polls != 0) {
+		chip_busy_polls--;
+		return false;
+	}
+	erase_count++;
+	memset(flash_data + address, 0xff, W25Q32_FLASH_SECTOR_BYTES);
+	chip_busy_polls = 2;
+	return true;
 }
 
 bool W25Q32_transfer_busy(void) {
@@ -60,10 +114,89 @@ static void load_catalog(void) {
 	assert(!driver_busy);
 }
 
+static void finish_save(bool* ready) {
+	for (unsigned i = 0; i < 100 && !*ready; i++) {
+		FlashManager_process();
+		if (driver_busy) {
+			complete_transfer();
+			assert(!*ready);
+		}
+	}
+	assert(*ready);
+}
+
+static void setup_ring(size_t block_bytes, size_t total_bytes) {
+	complete_on_poll = true;
+	FlashManager_ringSetup(block_bytes, total_bytes);
+	complete_on_poll = false;
+}
+
+static bool load_ring(void* buffer) {
+	complete_on_poll = true;
+	bool found = FlashManager_ringLoad(buffer);
+	complete_on_poll = false;
+	return found;
+}
+
+static void test_ring_rotation(size_t total_bytes) {
+	load_catalog();
+	uint32_t value = 0;
+	bool ready = false;
+	setup_ring(sizeof(value), total_bytes);
+	assert(!load_ring(&value));
+	assert(FlashManager_ringSave(&value, &ready));
+	assert(!ready);
+	value = UINT32_MAX;
+	bool other_ready = false;
+	assert(!FlashManager_ringSave(&value, &other_ready));
+	uint8_t asset = 0;
+	assert(!FlashManager_read(FLASH_ASSET_TEST_2, 0, &asset, sizeof(asset), &other_ready));
+	finish_save(&ready);
+	assert(load_ring(&value) && value == 0);
+	assert(driver_address == FLASH_ASSET_LIMIT_BYTES && driver_length == 20);
+	ready = false;
+	assert(FlashManager_ringSave(&value, &ready));
+	finish_save(&ready);
+	assert(program_count == 1 && erase_count == 0);
+
+	if (total_bytes == FLASH_MANAGER_RING_ALL_BYTES) {
+		total_bytes = W25Q32_FLASH_SIZE_BYTES - FLASH_ASSET_LIMIT_BYTES;
+	}
+	const uint32_t slots_per_page = W25Q32_PAGE_BYTES / 20;
+	const uint32_t slots = total_bytes / W25Q32_PAGE_BYTES * slots_per_page;
+	for (uint32_t i = 1; i < slots; i++) {
+		ready = false;
+		assert(FlashManager_ringSave(&i, &ready));
+		finish_save(&ready);
+	}
+	assert(erase_count == 0 && program_count == slots);
+	assert(driver_address == FLASH_ASSET_LIMIT_BYTES + total_bytes - W25Q32_PAGE_BYTES + (slots_per_page - 1) * 20);
+	value = slots;
+	ready = false;
+	assert(FlashManager_ringSave(&value, &ready));
+	finish_save(&ready);
+	assert(erase_count == 1 && program_count == slots + 1);
+	assert(driver_address == FLASH_ASSET_LIMIT_BYTES);
+}
+
+static void test_ring_recovery(void) {
+	load_catalog();
+	uint32_t value = 0;
+	setup_ring(sizeof(value), FLASH_MANAGER_RING_ALL_BYTES);
+	assert(load_ring(&value) && value == 42);
+	value = 43;
+	bool ready = false;
+	assert(FlashManager_ringSave(&value, &ready));
+	finish_save(&ready);
+	assert(erase_count == 0 && program_count == 1);
+	assert(driver_address == FLASH_ASSET_LIMIT_BYTES + 2 * 20);
+	flash_data[driver_address] = 0;
+	assert(!load_ring(&value));
+}
+
 static void test_read(void) {
 	load_catalog();
 	assert(read_count == 2);
-	assert(driver_address == 4 && driver_length == 3 * 20);
 
 	uint8_t first[3] = {0};
 	uint8_t second[4] = {0};
@@ -99,12 +232,25 @@ int main(int argc, char** argv) {
 	assert(argc == 3);
 	FILE* input = fopen(argv[2], "rb");
 	assert(input != NULL);
-	flash_length = fread(flash_data, 1, sizeof(flash_data), input);
+	memset(flash_data, 0xff, sizeof(flash_data));
+	assert(fread(flash_data, 1, sizeof(flash_data), input) >= FLASH_CATALOG_COUNT_BYTES);
 	assert(!ferror(input));
 	fclose(input);
 	uint8_t buffer[8];
 	bool ready = false;
 	const char* scenario = argv[1];
+	if (strcmp(scenario, "ring_rotation") == 0) {
+		test_ring_rotation(FLASH_MANAGER_RING_ALL_BYTES);
+		return 0;
+	}
+	if (strcmp(scenario, "ring_two_sectors") == 0) {
+		test_ring_rotation(2 * W25Q32_FLASH_SECTOR_BYTES);
+		return 0;
+	}
+	if (strcmp(scenario, "ring_recovery") == 0) {
+		test_ring_recovery();
+		return 0;
+	}
 	if (strcmp(scenario, "read") == 0) {
 		test_read();
 		return 0;

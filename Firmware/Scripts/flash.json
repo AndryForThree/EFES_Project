@@ -3,5 +3,6 @@
   "audio": "AudioGeneration/audio.json",
   "output_dir": "../ExternalFlash",
   "header": "../EFES_FW_HumanSide/customLibs/ST7789/Assets/flash_assets_generated.h",
-  "flash_size_bytes": 4194304
+  "flash_size_bytes": 4194304,
+  "config_start_bytes": 4161536
 }

@@ -392,15 +392,21 @@ void SPI_transfer(const SPI_Device* device, const uint8_t* tx_buffer, uint8_t* r
 		*data = TX_data;
 
 
-		// Wait for the Recive buffer to contain at least 1 byte (RXNE of Reg. SR goes
-		// to 1 as soon as 1 byte is in RX FIFO, because we set this behavior in SPI_init)
-		while ((spi->SR & (1 << 0)) == 0) { // RXNE
-		}
-
-		// Read the RX Data onlly if there is a valid RX buffer where to store it!
-		uint8_t RX_data = *data;
 		if (rx_buffer != NULL) {
-			rx_buffer[i] = RX_data;
+			// Wait for the Recive buffer to contain at least 1 byte (RXNE of Reg. SR goes
+			// to 1 as soon as 1 byte is in RX FIFO, because we set this behavior in SPI_init)
+			while ((spi->SR & SPI_SR_RXNE) == 0) {
+			}
+
+			// Read the RX Data onlly if there is a valid RX buffer where to store it!
+			rx_buffer[i] = *data;
+		} else {
+			// Wait for the frame to finish, then discard any data received during the send
+			while ((spi->SR & (SPI_SR_FTLVL | SPI_SR_BSY)) != 0) {
+			}
+			while ((spi->SR & SPI_SR_RXNE) != 0) {
+				(void)*data;
+			}
 		}
 	}
 

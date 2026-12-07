@@ -74,7 +74,7 @@ void ST7789_TransportStartDMA(const uint8_t *data, uint16_t bytes)
 	if (dma_active) {
 		Error_Handler();
 	}
-	if (!pixels_open || data == NULL || bytes == 0 || (bytes & 1U)) {
+	if (!pixels_open || data == NULL || bytes == 0) {
 		Error_Handler();
 	}
 	/* Set before enabling DMA: a short transfer may complete immediately */

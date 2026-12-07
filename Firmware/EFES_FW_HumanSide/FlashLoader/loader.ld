@@ -14,8 +14,11 @@ SECTIONS {
     /* CubeProgrammer reads this segment from the ELF */
     .Dev_Info : { KEEP(*(.Dev_Info)) } > INFO :device
 
+    /* CubeProgrammer uploads the executable segment at 0x20000004 */
+    .loader_init : { KEEP(*(.text.Init)) } > RAM :loader
+
     .text : {
-        KEEP(*(.text.Init .text.Read .text.Write .text.SectorErase))
+        KEEP(*(.text.Read .text.Write .text.SectorErase))
         *(.text .text.* .rodata .rodata.*)
     } > RAM :loader
 

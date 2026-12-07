@@ -19,6 +19,7 @@
 #define ST7789_MADCTL_MV  0x20
 #define ST7789_MADCTL_RGB 0x00
 #define ST7789_COLOR_MODE_16bit 0x55
+#define ST7789_COLOR_MODE_18bit 0x66
 /**
  * @brief Write command to ST7789 controller
  * @param cmd -> command to write
@@ -100,6 +101,60 @@ void ST7789_BeginWindow(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
 	/* Write to RAM */
 	ST7789_WriteCommand(ST7789_RAMWR);
 	ST7789_TransportBeginPixels();
+}
+
+void ST7789_SetRGB666(bool enabled) {
+	ST7789_GraphicsReady();
+	uint8_t mode = ST7789_COLOR_MODE_16bit;
+	if (enabled) {
+		mode = ST7789_COLOR_MODE_18bit;
+	}
+	ST7789_WriteCommand(ST7789_COLMOD);
+	ST7789_WriteSmallData(mode);
+}
+
+void ST7789_DrawRGB666Strip(uint16_t y, uint16_t height, const uint8_t* pixels) {
+	uint32_t bytes = ST7789_WIDTH * height * 3;
+	if (bytes > UINT16_MAX) {
+		Error_Handler();
+	}
+	ST7789_BeginRGB666(0, y, ST7789_WIDTH, height);
+	ST7789_SendRGB666(pixels, bytes);
+	ST7789_EndRGB666();
+}
+
+void ST7789_BeginRGB666(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
+	ST7789_GraphicsReady();
+	if (width == 0 || height == 0 || x + width > ST7789_WIDTH || y + height > ST7789_HEIGHT) {
+		Error_Handler();
+	}
+	ST7789_BeginWindow(x, y, x + width - 1, y + height - 1);
+}
+
+void ST7789_SendRGB666(const uint8_t* pixels, uint16_t bytes) {
+	ST7789_StartRGB666DMA(pixels, bytes);
+	while (!ST7789_RGB666DMAFinished()) {
+	}
+	ST7789_FinishRGB666DMA();
+}
+
+void ST7789_StartRGB666DMA(const uint8_t* pixels, uint16_t bytes) {
+	if (bytes % 3 != 0) {
+		Error_Handler();
+	}
+	ST7789_TransportStartDMA(pixels, bytes);
+}
+
+bool ST7789_RGB666DMAFinished(void) {
+	return ST7789_TransportDMAFinished();
+}
+
+void ST7789_FinishRGB666DMA(void) {
+	ST7789_TransportFinishDMA();
+}
+
+void ST7789_EndRGB666(void) {
+	ST7789_TransportEndPixels();
 }
 
 /**

@@ -3,6 +3,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 from prepare_assets import make_flash_header
@@ -15,8 +16,9 @@ class FlashManagerTests(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.root = Path(cls.temp.name)
         firmware = Path(__file__).resolve().parent.parent / 'EFES_FW_HumanSide'
+        cls.config_start = json.loads((Path(__file__).parent / 'flash.json').read_text())['config_start_bytes']
         entries = [{'id': i, 'name': f'TEST_{i}'} for i in range(1, 4)]
-        (cls.root / 'flash_assets_generated.h').write_text(make_flash_header(entries))
+        (cls.root / 'flash_assets_generated.h').write_text(make_flash_header(entries, cls.config_start))
         (cls.root / 'main.h').write_text('void Error_Handler(void);\nuint32_t HAL_GetTick(void);\n')
         cls.binary = cls.root / 'flash_manager_test'
         subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic', '-fshort-enums',
@@ -50,6 +52,17 @@ class FlashManagerTests(unittest.TestCase):
     def test_async_read_busy_retry_and_independent_ready_flags(self):
         self.run_case('read')
 
+    def test_ring_uses_all_slots_before_erasing_and_skips_identical_saves(self):
+        self.run_case('ring_rotation')
+        self.run_case('ring_two_sectors')
+
+    def test_ring_recovers_from_a_torn_save(self):
+        body = struct.pack('<III', 0xffffffff, 4, 42)
+        record = struct.pack('<II', 0x31474E52, zlib.crc32(body)) + body
+        torn = struct.pack('<IIII', 0x31474E52, 0xffffffff, 0, 4)
+        data = self.package.ljust(self.config_start, b'\xff') + record + torn
+        self.run_case('ring_recovery', data)
+
     def test_misuse_and_missing_assets_are_fatal(self):
         for scenario in ('before_init', 'read_before_init', 'init_twice', 'missing',
                          'invalid_id', 'null_buffer', 'null_ready', 'zero_length', 'range',
@@ -71,6 +84,8 @@ class FlashManagerTests(unittest.TestCase):
         for i, data in enumerate(cases):
             with self.subTest(case=i):
                 self.run_case('catalog', data, expected=42)
+        crossing_partition = struct.pack('<IIIIHHI', 1, 1, self.config_start - 1, 2, 1, 1, 2)
+        self.run_case('catalog', crossing_partition, expected=42)
 
     def test_pcm_ignores_image_dimensions(self):
         data = bytearray(self.package)

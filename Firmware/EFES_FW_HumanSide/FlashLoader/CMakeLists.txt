@@ -24,7 +24,10 @@ add_executable(EFES_FlashLoader EXCLUDE_FROM_ALL
 set_target_properties(EFES_FlashLoader PROPERTIES SUFFIX ".stldr")
 get_target_property(humanside_includes ${CMAKE_PROJECT_NAME} INCLUDE_DIRECTORIES)
 target_include_directories(EFES_FlashLoader PRIVATE ${humanside_includes})
-target_compile_definitions(EFES_FlashLoader PRIVATE ASSET_PACKAGE_BYTES=${package_bytes})
+target_compile_definitions(EFES_FlashLoader PRIVATE
+    ASSET_PACKAGE_BYTES=${package_bytes}
+    W25Q32_FLASH_MAX_SCK_KHZ=5000
+)
 target_compile_options(EFES_FlashLoader PRIVATE -Os)
 target_link_libraries(EFES_FlashLoader PRIVATE STM32_Drivers)
 target_link_options(EFES_FlashLoader PRIVATE -nostartfiles --specs=nano.specs

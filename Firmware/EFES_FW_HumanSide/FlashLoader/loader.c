@@ -5,16 +5,23 @@
 #include "tim.h"
 #include "stm32g4xx_it.h"
 #include "W25Q32_flash.h"
+#include "flash_assets_generated.h"
 
 #include <string.h>
 
 #define LOADER_BASE 0x90000000
 #define LOADER_NOR_TYPE 3
 #define FLASH_TIMEOUT_MS 3000
+#define PAGE_PROGRAM_ATTEMPTS 8
 
 #if ASSET_PACKAGE_BYTES == 0
 #error Generate assets.bin before configuring the Flash Loader target
 #endif
+#if ASSET_PACKAGE_BYTES > FLASH_ASSET_LIMIT_BYTES
+#error Asset package overlaps the configuration partition
+#endif
+
+_Static_assert(FLASH_ASSET_LIMIT_BYTES % W25Q32_FLASH_SECTOR_BYTES == 0, "Asset partition must be sector aligned");
 
 // CubeProgrammer's external NOR descriptor
 typedef struct {
@@ -35,12 +42,12 @@ const LoaderStorageInfo StorageInfo = {
 	.name = "EFES HumanSide W25Q32",
 	.type = LOADER_NOR_TYPE,
 	.address = LOADER_BASE,
-	.size = W25Q32_FLASH_SIZE_BYTES,
+	.size = FLASH_ASSET_LIMIT_BYTES,
 	.page_size = W25Q32_PAGE_BYTES,
 	.erased_value = 0xff,
 	.sectors = {
 		{
-			.count = W25Q32_FLASH_SIZE_BYTES / W25Q32_FLASH_SECTOR_BYTES,
+			.count = FLASH_ASSET_LIMIT_BYTES / W25Q32_FLASH_SECTOR_BYTES,
 			.size = W25Q32_FLASH_SECTOR_BYTES
 		}
 	}
@@ -94,10 +101,10 @@ int Init(void) {
 }
 
 static bool valid_range(uint32_t address, uint32_t size) {
-	if (address < LOADER_BASE || address >= LOADER_BASE + W25Q32_FLASH_SIZE_BYTES) {
+	if (address < LOADER_BASE || address >= LOADER_BASE + FLASH_ASSET_LIMIT_BYTES) {
 		return false;
 	}
-	return size <= LOADER_BASE + W25Q32_FLASH_SIZE_BYTES - address;
+	return size <= LOADER_BASE + FLASH_ASSET_LIMIT_BYTES - address;
 }
 
 static bool read_flash(uint32_t offset, void* buffer, uint32_t size) {
@@ -159,14 +166,24 @@ int Write(uint32_t address, uint32_t size, uint8_t* buffer) {
 		if (size < length) {
 			length = size;
 		}
-		uint32_t started_ms = HAL_GetTick();
-		while (!W25Q32_program(offset, buffer, length)) {
-			if (HAL_GetTick() - started_ms >= FLASH_TIMEOUT_MS) {
+		bool verified = false;
+		for (unsigned int attempt = 0; attempt < PAGE_PROGRAM_ATTEMPTS; attempt++) {
+			uint32_t started_ms = HAL_GetTick();
+			while (!W25Q32_program(offset, buffer, length)) {
+				if (HAL_GetTick() - started_ms >= FLASH_TIMEOUT_MS) {
+					return 0;
+				}
+			}
+			// Read waits for the page program to finish
+			if (!read_flash(offset, readback, length)) {
 				return 0;
 			}
+			if (memcmp(readback, buffer, length) == 0) {
+				verified = true;
+				break;
+			}
 		}
-		// Read waits for the page program to finish and verifies the actual bytes
-		if (!read_flash(offset, readback, length) || memcmp(readback, buffer, length) != 0) {
+		if (!verified) {
 			return 0;
 		}
 		offset += length;

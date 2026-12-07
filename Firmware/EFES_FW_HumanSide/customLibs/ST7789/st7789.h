@@ -61,6 +61,14 @@ bool ST7789_NeedsProcess(void);
  * Circle jobs clip to the screen; line/triangle endpoints must be on screen
  */
 ST7789_Result ST7789_Init(void);
+void ST7789_SetRGB666(bool enabled);
+void ST7789_DrawRGB666Strip(uint16_t y, uint16_t height, const uint8_t* pixels);
+void ST7789_BeginRGB666(uint16_t x, uint16_t y, uint16_t width, uint16_t height);
+void ST7789_SendRGB666(const uint8_t* pixels, uint16_t bytes);
+void ST7789_StartRGB666DMA(const uint8_t* pixels, uint16_t bytes);
+bool ST7789_RGB666DMAFinished(void);
+void ST7789_FinishRGB666DMA(void);
+void ST7789_EndRGB666(void);
 ST7789_Result ST7789_SetRotation(uint8_t m);
 ST7789_Result ST7789_Fill_Color(uint16_t color);
 /* Full-screen, symmetric horizontal fade: edge_color -> center_color -> edge_color */
