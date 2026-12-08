@@ -543,10 +543,6 @@ void music_init(void) {
 }
 
 
-bool music_is_playing(music_sound_id_t sound) {
-	return isSoundActive && current_sound == sound;
-}
-
 void music_process(void) {
 	if (discard_pcm_read && pcm_ready) {
 		pcm_ready = false;
