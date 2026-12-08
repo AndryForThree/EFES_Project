@@ -111,6 +111,7 @@ static bool prepare_SPI (void) {
 
 void W25Q32_init(void) {
 	if (	initialized									||		// Initialize the driver only once
+			W25Q32_FLASH_SECTOR_BYTES % W25Q32_PAGE_BYTES != 0	||	// Each sector must contain whole pages
 			W25Q32_FLASH_MAX_SCK_KHZ <= 0					||		// The requested SPI clock must be positive
 			W25Q32_FLASH_MAX_SCK_KHZ > SPI_MASTER_MAX_SCK_KHZ) {	// The SPI master limit is below the flash limit
 		Error_Handler();

@@ -36,7 +36,9 @@
 #include "App.h"
 #include "button.h"
 #include "music.h"
-#include "FlashManager.h"
+#include "FlashAssetManager.h"
+#include "FlashRingManager.h"
+#include "W25Q32_flash.h"
 #include "leds.h"
 
 /* USER CODE END Includes */
@@ -297,7 +299,9 @@ int main(void)
 	Communication_Init();
 	App_Init();
 	Demo_Init();
-	FlashManager_init();
+	// Initialize the Flash 
+	W25Q32_init();
+	FlashAssetManager_init();
 	music_init();
 
   /* USER CODE END 2 */
@@ -311,7 +315,8 @@ int main(void)
     /* USER CODE BEGIN 3 */
 	Demo_Process();
 	App_Process();
-	FlashManager_process();
+	FlashAssetManager_process();
+	FlashRingManager_process();
 	music_process();
 	leds_process();
 
@@ -333,7 +338,6 @@ int main(void)
 			(!Road_HasUpdate())		&&
 			(!Operating_HasUpdate())	&& 
 			(!leds_needs_process())	&&
-			(!FlashManager_readNeedsProcess()) &&
 			(!display_pending)) {
 		__DSB();
 		HAL_PWR_EnterSLEEPMode(

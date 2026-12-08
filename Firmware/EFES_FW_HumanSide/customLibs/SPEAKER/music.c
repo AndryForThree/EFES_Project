@@ -5,7 +5,7 @@
 
 #include "music.h"
 #include "music_sounds.h"
-#include "FlashManager.h"
+#include "FlashAssetManager.h"
 #include "main.h"
 #include "stm32g4xx_ll_dac.h"
 #include "stm32g4xx_ll_dma.h"
@@ -319,7 +319,7 @@ static audio_fill_result_t fillAudio(uint16_t* output, uint16_t count) {
 		// Read from flash, and put the result in the buffer
 		if (!pcm_read_pending) {
 			const music_mono_t* mono = &music_mono_sounds[current_sound - MUSIC_SYNTH_COUNT];
-			pcm_read_pending = FlashManager_read(mono->asset_id, mono_offset, pcm_samples, byte_count, &pcm_ready);
+			pcm_read_pending = FlashAssetManager_read(mono->asset_id, mono_offset, pcm_samples, byte_count, &pcm_ready);
 			return AUDIO_FILL_PENDING;
 		}
 		if (discard_pcm_read) {

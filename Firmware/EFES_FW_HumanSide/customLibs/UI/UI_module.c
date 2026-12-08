@@ -8,7 +8,7 @@
 #include "UI_steering.h"
 #include "UI_settings.h"
 #include "st7789.h"
-#include "FlashManager.h"
+#include "FlashAssetManager.h"
 
 #define STARTUP_ROWS_PER_READ 2
 #define STARTUP_SYMBOL_MS 650
@@ -126,7 +126,7 @@ static bool stream_startup_frame(const UI_StartupLayer* layer) {
 	if (startup_next_read_row == startup_row && startup_next_read_row < layer->height) {
 		uint16_t rows = startup_strip_rows(layer->height, startup_next_read_row);
 		uint32_t offset = ((uint32_t)startup_frame * layer->height + startup_next_read_row) * row_bytes;
-		if (FlashManager_read(layer->asset, offset, startup_strip_buffer(startup_next_read_row),
+		if (FlashAssetManager_read(layer->asset, offset, startup_strip_buffer(startup_next_read_row),
 				rows * row_bytes, &startup_ready)) {
 			startup_next_read_row += rows;
 		}
