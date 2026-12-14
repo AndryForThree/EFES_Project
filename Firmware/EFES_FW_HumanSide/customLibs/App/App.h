@@ -3,7 +3,56 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include "../Communication/Communication.h"
+#include "SteeringSensor.h"
+
+// ==============================================================================
+// Device state owned by the App
+// ==============================================================================
+
+// Steering wheel sensor sample, updated by its driver
+typedef struct {
+	uint32_t	received_at_ms;				// Sensor sample reception time
+	int16_t		channel_a_angle_deci_deg;	// Channel A reading (deci degree)
+	int16_t		channel_b_angle_deci_deg;	// Channel B reading (deci degree)
+	uint16_t	deviation_limit_deci_deg;
+	bool		channel_a_valid;			// Channel A valid flag
+	bool		channel_b_valid;			// Channel B valid flag
+	bool		plausibility_fault; 		// Plausibility check result
+	bool		valid;						// Sample is valid and usable
+	bool		stale;						// No fresh sample received
+} Sensor_State;
+
+// Road wheel feedback, updated from the CAN bus
+typedef struct {
+	uint32_t	received_at_ms; 			// Last update reception time
+	int16_t		actual_angle_deci_deg;
+	bool		valid;
+	bool		stale;
+} RoadFeedback_State;
+
+// Available driving Modes implemented by the App
+typedef enum {
+	APP_DRIVE_PARK,
+	APP_DRIVE_NORMAL,
+	APP_DRIVE_ECO,
+	APP_DRIVE_SPORT,
+	APP_DRIVE_COUNT
+} App_DriveMode;
+
+// Operating state of the vehicle
+typedef struct {
+	int16_t			steering_angle_deci_deg; /* Tenths of a degree; positive = right */
+	
+	// Both in the same road-wheel reference; the App provides the target and
+	// the actual feedback from the road-side ECU. No steering ratio in the UI
+	int16_t			road_requested_angle_deci_deg;
+	uint16_t		vehicle_speed_kmh;     /* Integer km/h, 0..999 */
+	uint16_t		steering_ratio_deci;   /* Ratio in tenths: 128 means 12.8:1 */
+	bool			can_online;
+	bool			actuator_ready;
+	bool			speed_simulated;
+	App_DriveMode	drive_mode;				/* Selected by MODE */
+} Operating_State;
 
 // ==============================================================================
 // Steer By Wire Application parameter that can be personalizable
@@ -15,6 +64,9 @@
 #define APP_REFRESH_MAX_MS		1000
 #define APP_REFRESH_STEP_MS		5
 
+// Period of the automatic step repetition while UP or DOWN is held in edit mode
+#define APP_EDIT_REPEAT_PERIOD_MS	100
+
 #define APP_DEVELOPER_MODE_DEFAULT	1
 
 
@@ -22,19 +74,12 @@
 // Steer By Wire Application data structures
 // ==============================================================================
 
-// Available driving Modes implemeted by the App
-typedef enum {
-	APP_DRIVE_NORMAL,
-	APP_DRIVE_ECO,
-	APP_DRIVE_SPORT,
-	APP_DRIVE_COUNT
-} App_DriveMode;
-
 // Pages avaiable in the Steer by Wire UI
 typedef enum {
 	APP_PAGE_HOME,
 	APP_PAGE_SENSOR,
 	APP_PAGE_STEERING,
+	APP_PAGE_CAN,
 	APP_PAGE_SETTINGS,
 	APP_PAGE_COUNT
 } App_Page;
@@ -53,7 +98,8 @@ typedef enum {
 	APP_MENU_CLOSED,	// Menu navigation not yet opened
 	APP_MENU_LIST,		// Navigate the items of the current menu
 	APP_MENU_EDIT,		// Edit a parameter value
-	APP_MENU_CONFIRM	// Choose OK or CANCEL before executing an action
+	APP_MENU_CONFIRM,	// Choose OK or CANCEL before executing an action
+	APP_MENU_STEERING_CALIBRATION
 } App_MenuMode;
 
 
@@ -101,11 +147,16 @@ typedef struct {
 	int32_t				UI_refresh_period_ms;	// UI refersh rate
 	int32_t				developer_mode;			// 0: disabled, 1: active
 
+	// CAN page navigation, kept here so it survives redraws and page changes
+	int8_t				can_selected;			// Flattened list row, 0 is the status row
+	int32_t				can_open_id;			// Expanded message id, -1 when none
+	bool				can_status_open;		// Error counters under the status row
+
 	// Device state exposed to readers
+	SteeringSensor_State	steering_calibration;
 	Sensor_State		sensor;
 	RoadFeedback_State	road;
 	Operating_State		operating;
-	App_DriveMode		drive_mode; /* App-owned: selected by MODE */
 
 } App_View;
 

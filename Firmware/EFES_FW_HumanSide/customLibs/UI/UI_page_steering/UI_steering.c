@@ -82,7 +82,7 @@ void UI_Steering_Init(App_Page page)
 
 static void PrepareRender(void)
 {
-	UI_Header_startRendering(&response.header, response.page, "STEERING RESPONSE");
+	UI_Header_startUpdate(&response.header, response.page, "STEERING RESPONSE");
 	response.rendering = false;
 	response.step = RESPONSE_PANELS;
 	response.item = 0;
@@ -113,6 +113,10 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 		response.rendering = false;
 		return false;
 	}
+	if (UI_FullRedrawRequested()) {
+		response.first_frame = true;
+		response.rendering = false;
+	}
 	if (!draw) {
 		response.rendering = false;
 		return false;
@@ -131,8 +135,8 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 		if (!response.first_frame && response.drawn_state.developer_mode && !current->developer_mode) {
 			UI_Header_startRendering(&response.header, response.page, "STEERING RESPONSE");
 		}
-		if (response.first_frame || response.driving_mode.driving_mode != current->drive_mode) {
-			UI_DrivingMode_startRendering(&response.driving_mode, current->drive_mode);
+		if (response.first_frame || response.driving_mode.driving_mode != current->operating.drive_mode) {
+			UI_DrivingMode_startRendering(&response.driving_mode, current->operating.drive_mode);
 		}
 		UI_Graph_startRendering(&history_graph, response.first_frame);
 		response.rendering = true;

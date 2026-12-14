@@ -2,8 +2,11 @@
 """CLI frontend for analog Butterworth anti-aliasing filter optimization."""
 
 import argparse
+import os
 from pathlib import Path
 import sys
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -27,13 +30,154 @@ from project_io import project_directory, save_project
 DEFAULT_INPUTS = dict(
     fb=None, fs=None, bits=None, vref=None, signal_amplitude=None,
     noise_rms=None, noise_fc=None, noise_mask=None,
-    max_replicas=1, target_margin=TARGET_MARGIN_DB,
+    max_replicas=1, target_margin=TARGET_MARGIN_DB, show=False,
 )
 
 # Output settings
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "output"
 REPORT_OUTPUT_DIR = None
 DEFAULT_PROJECT = "analog_filter"
+GENERATE_FIGURES = True
+
+
+def _noise_grid(spectrum, f_min, f_max):
+    # A piecewise-linear ASD mask is exact at its corners, so sample every
+    # segment densely; a smooth model uses a logarithmic grid
+    if spectrum.frequencies:
+        points = []
+        frequencies = list(spectrum.frequencies)
+        for left, right in zip(frequencies, frequencies[1:]):
+            points.extend(np.linspace(left, right, 80))
+        points.append(f_max)
+        return np.unique(np.clip(np.asarray(points), f_min, f_max))
+    return np.logspace(np.log10(f_min), np.log10(f_max), 3000)
+
+
+def _has_display():
+    return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+
+
+def plot_design(args, selected, summary, spectrum):
+    """Plot the noise model, the selected filter and the noise contributions."""
+    import matplotlib.pyplot as plt
+    from matplotlib.gridspec import GridSpec
+
+    order = selected["order"]
+    fc = selected["fc"]
+    fs = args.fs
+    fb = args.fb
+
+    f_min = max(fb / 10, 1e-3)
+    # Show the useful band, the mask support and the first alias lines;
+    # extending to every replica would compress the plot for large counts
+    mask_top = max(spectrum.frequencies) if spectrum.frequencies else 0.0
+    f_max = max(1.5 * mask_top, 2 * fs)
+    frequencies = _noise_grid(spectrum, f_min, f_max)
+    asd = np.sqrt(2 * np.asarray(spectrum.psd(frequencies)))
+    response = butterworth_magnitude(frequencies, order, fc)
+    filtered_asd = asd * response
+    peak = max(float(np.max(asd)) if asd.size else 0.0,
+               float(np.max(filtered_asd)) if filtered_asd.size else 0.0, 1e-12)
+
+    figure = plt.figure(figsize=(13, 8.5), constrained_layout=True)
+    figure.patch.set_facecolor("#f7f9fc")
+    layout = GridSpec(2, 2, figure=figure, height_ratios=(1.15, 1))
+    spectrum_axes = figure.add_subplot(layout[0, :])
+    gain_axes = figure.add_subplot(layout[1, 0])
+    noise_axes = figure.add_subplot(layout[1, 1])
+    for axes in (spectrum_axes, gain_axes, noise_axes):
+        axes.set_facecolor("white")
+        axes.grid(True, which="major", color="#cbd5e1", alpha=0.7)
+        axes.spines[["top", "right"]].set_visible(False)
+
+    _shade_bands(spectrum_axes, args)
+
+    spectrum_axes.plot(frequencies, asd, color="#0f172a", linewidth=2.2,
+                       label="input noise ASD")
+    spectrum_axes.plot(frequencies, filtered_asd, color="#2563eb", linewidth=1.5,
+                       linestyle="--", label="after analog filter")
+    spectrum_axes.set_xscale("log")
+    spectrum_axes.set_xlim(f_min, f_max)
+    spectrum_axes.set_ylim(0, peak * 1.25)
+    spectrum_axes.set_xlabel("Frequency [Hz]", labelpad=10)
+    spectrum_axes.set_ylabel("ASD [V/√Hz]", labelpad=10)
+    spectrum_axes.set_title(
+        f"Noise model and alias windows — N={order}, Fc={fc:g} Hz, Fs={fs:g} Hz",
+        loc="left", fontsize=11, color="#475569", pad=14)
+    spectrum_axes.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=9)
+    spectrum_axes.annotate(f"alias window\n±{fb:g} Hz at k·Fs",
+                           xy=(fs, peak * 0.35), xytext=(fs * 0.45, peak * 0.7),
+                           fontsize=9, color="#b91c1c",
+                           arrowprops={"arrowstyle": "->", "color": "#b91c1c"})
+
+    gain_db = 20 * np.log10(np.maximum(response, 1e-12))
+    gain_axes.plot(frequencies, gain_db, color="#7c3aed", linewidth=2)
+    gain_axes.set_xscale("log")
+    gain_axes.set_xlim(f_min, f_max)
+    gain_axes.set_ylim(-120, 5)
+    gain_axes.set_xlabel("Frequency [Hz]", labelpad=10)
+    gain_axes.set_ylabel("Analog gain [dB]", labelpad=10)
+    gain_axes.set_title("Butterworth response and alias frequencies", loc="left",
+                        fontsize=11, color="#475569", pad=10)
+    attenuation = []
+    for replica in range(1, args.max_replicas + 1):
+        frequency = replica * fs
+        if frequency > f_max:
+            break
+        gain_axes.axvline(frequency, color="#dc2626", linestyle=":", linewidth=1)
+        level = float(20 * np.log10(max(butterworth_magnitude([frequency], order, fc)[0], 1e-12)))
+        attenuation.append(f"k={replica}: {level:.0f} dB")
+    if attenuation:
+        gain_axes.text(0.03, 0.06, "Attenuation at k·Fs — " + ", ".join(attenuation),
+                       transform=gain_axes.transAxes, fontsize=9, color="#475569")
+
+    contributions = (
+        ("in-band", summary["direct_power"], "#2563eb"),
+        ("aliased", summary["alias_power"], "#dc2626"),
+        ("quantization", summary["quantization_power"], "#d97706"),
+        ("total", summary["total_power"], "#334155"),
+    )
+    rms_mv = [1000 * np.sqrt(max(power, 0)) for _, power, _ in contributions]
+    noise_axes.bar([name for name, _, _ in contributions], rms_mv,
+                   color=[colour for _, _, colour in contributions])
+    for index, value in enumerate(rms_mv):
+        noise_axes.text(index, value, f"{value:.3g} mV", ha="center", va="bottom", fontsize=9)
+    noise_axes.set_ylim(0, max(rms_mv) * 1.2 if max(rms_mv) > 0 else 1)
+    noise_axes.set_ylabel("Noise RMS [mV]", labelpad=10)
+    noise_axes.set_title("Noise contributions in the useful band", loc="left",
+                         fontsize=11, color="#475569", pad=10)
+    noise_axes.text(0.03, 0.92,
+                    f"SNR sensor {_db_text(summary['snr_sensor'])} · "
+                    f"alias {_db_text(summary['snr_alias'])} · "
+                    f"quantization {_db_text(summary['snr_quantization'])} · "
+                    f"total {_db_text(summary['snr_total'])}",
+                    transform=noise_axes.transAxes, fontsize=8.5, color="#475569", va="top")
+
+    figure.suptitle("Analog anti-aliasing filter design", fontsize=17, fontweight="bold",
+                    x=0.01, ha="left")
+    figure.supxlabel(
+        f"Useful band {fb:g} Hz · Signal amplitude {args.signal_amplitude:g} V · "
+        f"{args.bits}-bit ADC, VREF {args.vref:g} V · {args.max_replicas} replica pair(s) · "
+        f"target margin {args.target_margin:+g} dB",
+        fontsize=9, color="#64748b")
+    return figure
+
+
+def _db_text(value):
+    return "∞ dB" if not np.isfinite(value) else f"{value:.1f} dB"
+
+
+def _shade_bands(axes, args):
+    axes.axvspan(max(args.fb / 10, 1e-3), args.fb, color="#16a34a", alpha=0.12,
+                 label="useful band")
+    labelled = False
+    for replica in range(1, args.max_replicas + 1):
+        low = replica * args.fs - args.fb
+        high = replica * args.fs + args.fb
+        axes.axvspan(low, high, color="#dc2626", alpha=0.25,
+                     label=None if labelled else "alias windows")
+        labelled = True
+        axes.axvline(replica * args.fs, color="#dc2626", linestyle=":", linewidth=1)
 
 
 def _parser():
@@ -54,9 +198,12 @@ def _parser():
                 "Higher orders do not model cascaded unbuffered passive RC stages. "
                 "SNRq assumes a sine-wave signal, white uncorrelated quantization noise "
                 "and ideal digital band limiting: 6.02*BITS + 1.76 + "
-                "20*log10(2*SIGNAL_AMPLITUDE/VREF), plus the useful-band correction."),
+                "20*log10(2*SIGNAL_AMPLITUDE/VREF), plus the useful-band correction. "
+                "A design graph (filter.png) is saved next to filter.json; --SHOW opens it."),
     )
     parser.add_argument("--FB", dest="fb", type=float, help="useful bandwidth in Hz")
+    parser.add_argument("--SHOW", dest="show", action="store_true",
+                        help="open the graph window in addition to saving it")
     add_common_arguments(parser)
     parser.set_defaults(**DEFAULT_INPUTS)
     return parser
@@ -142,10 +289,29 @@ def main(argv=None):
         if not named_project:
             args.project = DEFAULT_PROJECT
         destination = save_project(args, results[-1], summary, spectrum, OUTPUT_DIR)
-        copy_report_outputs([destination], REPORT_OUTPUT_DIR)
+        saved = [destination]
+        figure_path = None
+        if GENERATE_FIGURES:
+            # Non-interactive backends cannot open a window; saving still works
+            if args.show and not _has_display():
+                import matplotlib
+                matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            figure = plot_design(args, results[-1], summary, spectrum)
+            try:
+                figure_path = destination.with_name("filter.png")
+                figure.savefig(figure_path, dpi=180, facecolor=figure.get_facecolor())
+                saved.append(figure_path)
+                if args.show and _has_display():
+                    plt.show()
+            finally:
+                plt.close(figure)
+        copy_report_outputs(saved, REPORT_OUTPUT_DIR)
         if named_project and not args.quiet:
             _print_text()
             _print_text(f"Project saved: {destination}")
+            if figure_path is not None:
+                _print_text(f"Graph saved: {figure_path}")
     except (ValueError, RuntimeError, OSError, EOFError) as exc:
         parser.error(str(exc))
     return 0

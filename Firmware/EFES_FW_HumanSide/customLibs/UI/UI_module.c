@@ -5,10 +5,15 @@
 #include "tim.h"
 #include "UI_home.h"
 #include "UI_sensor.h"
+#include "UI_can.h"
 #include "UI_steering.h"
 #include "UI_settings.h"
 #include "st7789.h"
 #include "FlashAssetManager.h"
+#include "Banner.h"
+
+#define STARTUP_BLUE_MS 1000
+#define STARTUP_BLUE_COLOR 0x001FU
 
 #define STARTUP_ROWS_PER_READ 2
 #define STARTUP_SYMBOL_MS 650
@@ -17,6 +22,7 @@
 #define STARTUP_END_MS 3400
 
 typedef enum {
+	STARTUP_BLUE,
 	STARTUP_OPEN,
 	STARTUP_STREAM,
 	STARTUP_FRAME_END,
@@ -77,9 +83,16 @@ typedef struct {
 
 	// Main refresh period
 	uint16_t		refresh_period_ms;
+
+	// The alert banner currently owns the display
+	bool			banner_visible;
+
+	// The pending clear must erase the whole screen
+	bool			clear_full;
 } UI_Context;
 
 static UI_Context ui;
+static bool full_redraw;	// Pages must be drawn again from scratch
 static UI_StartupPhase startup_phase;
 static uint8_t startup_background[ST7789_WIDTH * STARTUP_ROWS_PER_READ * 3];
 static uint8_t startup_pixels[ST7789_WIDTH * STARTUP_ROWS_PER_READ * 3];
@@ -91,6 +104,8 @@ static uint32_t startup_next_frame_ms;
 static uint16_t startup_frame;
 static uint16_t startup_next_read_row;
 static bool startup_display_sending;
+static bool startup_blue_drawn;
+static uint32_t startup_blue_ms;
 
 static uint8_t* startup_strip_buffer(uint16_t row) {
 	if ((row / STARTUP_ROWS_PER_READ) % 2 == 0) {
@@ -137,6 +152,24 @@ static bool stream_startup_frame(const UI_StartupLayer* layer) {
 
 static void process_startup(void) {
 	const size_t layer_count = sizeof(startup_layers) / sizeof(startup_layers[0]);
+
+	// Solid blue page before the animation, to check that the display works
+	if (startup_phase == STARTUP_BLUE) {
+		if (ST7789_GetState() != ST7789_STATE_IDLE) {
+			return;
+		}
+		if (!startup_blue_drawn) {
+			ST7789_Fill_Color(STARTUP_BLUE_COLOR);
+			startup_blue_ms = HAL_GetTick();
+			startup_blue_drawn = true;
+			return;
+		}
+		if (HAL_GetTick() - startup_blue_ms >= STARTUP_BLUE_MS) {
+			startup_phase = STARTUP_OPEN;
+		}
+		return;
+	}
+
 	if (startup_phase == STARTUP_WAIT) {
 		uint32_t elapsed_ms = HAL_GetTick() - startup_tick;
 		if (elapsed_ms < startup_next_frame_ms) {
@@ -203,7 +236,9 @@ static void process_startup(void) {
 void UI_Init(void) {
 	ui				= (UI_Context){0};	// Initialize the UI status as all 0's
 	ui.phase		= RENDER_CLEAR;		// Start by clearing the Display
-	startup_phase = STARTUP_OPEN;
+	ui.clear_full	= true;				// The first clear covers the whole screen
+	startup_phase = STARTUP_BLUE;
+	startup_blue_drawn = false;
 	startup_layer_index = 0;
 	startup_frame = 0;
 	startup_next_read_row = 0;
@@ -215,6 +250,7 @@ void UI_Init(void) {
 	UI_Home_Init		(APP_PAGE_HOME);
 	UI_Sensor_Init		(APP_PAGE_SENSOR);
 	UI_Steering_Init	(APP_PAGE_STEERING);
+	UI_Can_Init			(APP_PAGE_CAN);
 	UI_Settings_Init	(APP_PAGE_SETTINGS);
 
 	ui.refresh_period_ms = APP_REFRESH_DEFAULT_MS;
@@ -230,6 +266,18 @@ void UI_Init(void) {
 }
 
 
+
+// Pages that draw the driving mode footer at the bottom of the screen
+static bool PageHasFooter(App_Page page) {
+	switch (page) {
+		case APP_PAGE_HOME:
+		case APP_PAGE_STEERING:
+		case APP_PAGE_CAN:
+			return true;
+		default:
+			return false;
+	}
+}
 
 void UI_Process(void) {
 	if (startup_phase != STARTUP_DONE) {
@@ -253,6 +301,26 @@ void UI_Process(void) {
 		ui.refresh_pending = true;	
 	}
 
+	// While the banner is visible the pages keep their data in sync but do
+	// not touch the display, which belongs to the banner
+	if (Banner_IsVisible()) {
+		ui.banner_visible = true;
+		UI_Home_Process(&view, false);
+		UI_Sensor_Process(&view, false);
+		UI_Steering_Process(&view, false);
+		UI_Can_Process(&view, false);
+		UI_Settings_Process(&view, false);
+		Banner_Process();
+		return;
+	}
+	if (ui.banner_visible) {
+		// The page underneath the closed banner is drawn again from scratch
+		ui.banner_visible = false;
+		full_redraw = true;
+		ui.clear_full = true;
+		ui.phase = RENDER_CLEAR;
+	}
+
 	// If the Page requested by the App changes, immediately start the procedure
 	// to change page (do not wait for the current page to finish its rendering)
 	if (view.page != ui.page) {
@@ -271,11 +339,26 @@ void UI_Process(void) {
 				ui.phase = RENDER_PAGE;						// Start rendering the page
 				break;
 
-			case RENDER_CLEAR:
+			case RENDER_CLEAR: {
+				App_Page previous_page = ui.page;
 				ui.page = view.page;						// Update the current page (still not rendered, but I'm already working to render it by clearing the page)
 				ui.phase = RENDER_PAGE;						// Start rendering the page!
-				ST7789_Fill_Color(UI_BACKGROUND);	// Fill the Page with the Background color (so it is a clean slate for the next page Rendering)
+				if (ui.clear_full) {
+					ST7789_Fill_Color(UI_BACKGROUND);	// Clean slate for the whole screen
+					UI_ChromeReset();
+				} else if (PageHasFooter(previous_page) && PageHasFooter(view.page)) {
+					// The header and the footer stay on screen, only the content is cleared
+					ST7789_Fill(0, HEADER_HEIGHT, ST7789_WIDTH - 1, DRIVING_MODE_Y - 1,
+						UI_BACKGROUND);
+				} else {
+					// The footer area becomes content, the header stays on screen
+					ST7789_Fill(0, HEADER_HEIGHT, ST7789_WIDTH - 1, ST7789_HEIGHT - 1,
+						UI_BACKGROUND);
+					UI_ChromeFooterReset();
+				}
+				ui.clear_full = false;
 				break;
+			}
 
 			case RENDER_PAGE:
 				break;
@@ -289,12 +372,16 @@ void UI_Process(void) {
 	bool home_finished		= UI_Home_Process		(&view, draw);
 	bool sensor_finished	= UI_Sensor_Process		(&view, draw);
 	bool steering_finished	= UI_Steering_Process	(&view, draw);
+	bool can_finished		= UI_Can_Process		(&view, draw);
 	bool settings_finished	= UI_Settings_Process	(&view, draw);
 
 	// When the page finishes, wait for the next refresh request
-	if (home_finished || sensor_finished || steering_finished || settings_finished) {
+	if (home_finished || sensor_finished || steering_finished || can_finished || settings_finished) {
 		ui.phase = RENDER_IDLE;
 	}
+
+	// The request has reached every page of this pass
+	full_redraw = false;
 }
 
 
@@ -333,6 +420,10 @@ void UI_RequestRefreshISR(void) {
 	ui.refresh_pending = true;
 }
 
+bool UI_FullRedrawRequested(void) {
+	return full_redraw;
+}
+
 bool UI_NeedsProcess(void) {
 	if (startup_phase != STARTUP_DONE) {
 		if (ST7789_GetState() != ST7789_STATE_IDLE) {
@@ -344,9 +435,18 @@ bool UI_NeedsProcess(void) {
 					(startup_next_read_row == startup_row &&
 					 startup_next_read_row < startup_layers[startup_layer_index].height);
 		}
+		if (startup_phase == STARTUP_BLUE) {
+			if (!startup_blue_drawn) {
+				return true;
+			}
+			return HAL_GetTick() - startup_blue_ms >= STARTUP_BLUE_MS;
+		}
 		if (startup_phase == STARTUP_WAIT) {
 			return HAL_GetTick() - startup_tick >= startup_next_frame_ms;
 		}
+		return true;
+	}
+	if (Banner_NeedsProcess()) {							// The banner waits for its next step
 		return true;
 	}
 	return 	(ST7789_GetState() == ST7789_STATE_IDLE)			&&	// The ST7789 is free (it is possible to draw on display)

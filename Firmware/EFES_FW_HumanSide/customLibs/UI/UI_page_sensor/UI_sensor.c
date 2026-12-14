@@ -108,7 +108,7 @@ void UI_Sensor_Init(App_Page page)
 
 static void PrepareRender(void)
 {
-	UI_Header_startRendering(&sensor.header, sensor.page, "SENSOR DIAGNOSTICS");
+	UI_Header_startUpdate(&sensor.header, sensor.page, "SENSOR DIAGNOSTICS");
 	sensor.rendering = false;
 	sensor.step = SENSOR_PANELS;
 	sensor.item = 0;
@@ -131,6 +131,10 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 		sensor.first_frame = true;
 		sensor.rendering = false;
 		return false;
+	}
+	if (UI_FullRedrawRequested()) {
+		sensor.first_frame = true;
+		sensor.rendering = false;
 	}
 	if (!draw) {
 		sensor.rendering = false;

@@ -53,8 +53,9 @@ bool cordic_goldenModel(int32_t y, int32_t x, const CordicConfig *config, double
 	// 	 N bit		   N bit   fract. bits
 	// ----------     ---------- -----------	
 	// XXXXXXXXXX --> XXXXXXXXXX.00000000000
-	int64_t xi = (int64_t)x << config->xy_frac_bits;
-	int64_t yi = (int64_t)y << config->xy_frac_bits;
+	const int64_t xy_scale = INT64_C(1) << config->xy_frac_bits;
+	int64_t xi = (int64_t)x * xy_scale;
+	int64_t yi = (int64_t)y * xy_scale;
 
 	// Transofrm the input binary integer values X and Y into a fixed point number 
 	// with "iterations" fractional bits and the same value. This is because at each iteration, 

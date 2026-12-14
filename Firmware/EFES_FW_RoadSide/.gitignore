@@ -1,0 +1,5 @@
+# CubeMX recreates Core files except the user code in main.c
+/Core/*
+!/Core/Src/
+/Core/Src/*
+!/Core/Src/main.c

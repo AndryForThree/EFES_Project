@@ -25,6 +25,7 @@ uint16_t UI_SensorDeviation(const Sensor_State *state);
 
 // Header Title Parameters
 #define HEADER_TITLE_X		8		// Horizontal position of the header title
+#define HEADER_TITLE_WIDTH	250		// Field width of the title, up to the page dots
 #define HEADER_FONT			FONT_BARLOW_SEMI_CONDENSED_BOLD_14	// 
 #define HEADER_TEXT_COLOR	UI_TEXT_COLOR
 
@@ -39,6 +40,7 @@ uint16_t UI_SensorDeviation(const Sensor_State *state);
 // Runtime state of the header
 typedef struct {
 	bool		drawn;
+	bool		partial;		// Only the title and the active dot are updated
 	char		title[32];
 	App_Page	page;
 	uint8_t		count;
@@ -47,7 +49,13 @@ typedef struct {
 } UI_Header;
 
 void UI_Header_startRendering(UI_Header *header, App_Page page, const char *title);
+// Update only what changed when the header is already on screen
+void UI_Header_startUpdate(UI_Header *header, App_Page page, const char *title);
 bool UI_Header_render(UI_Header *header);
+
+// Forget the header and the footer currently on screen
+void UI_ChromeReset(void);
+void UI_ChromeFooterReset(void);
 
 
 
@@ -76,6 +84,7 @@ bool UI_Header_render(UI_Header *header);
 #define DRIVING_MODE_COMFORT_COLOR		UI_DRIVING_MODE_COMFORT_COLOR
 #define DRIVING_MODE_ECO_COLOR			UI_DRIVING_MODE_ECO_COLOR
 #define DRIVING_MODE_SPORT_COLOR		UI_DRIVING_MODE_SPORT_COLOR
+#define DRIVING_MODE_PARK_COLOR			UI_DRIVING_MODE_PARK_COLOR
 
 // Runtime state of the drive mode
 typedef struct {
@@ -96,9 +105,12 @@ bool UI_DrivingMode_render(UI_DrivingMode *driving_mode);
 // =======================================================================
 
 // Field position and dimensions
-#define DEVELOPER_MODE_X		132
-#define DEVELOPER_MODE_WIDTH	96
-#define DEVELOPER_MODE_TEXT_GAP	4
+#define DEVELOPER_MODE_X			132
+#define DEVELOPER_MODE_TEXT_GAP		4
+#define DEVELOPER_MODE_DIGIT_CELL	6		// Width of one digit cell in the developer font
+#define DEVELOPER_MODE_CELLS		4		// Three digits plus the overflow marker
+#define DEVELOPER_MODE_NUMBER_WIDTH	(DEVELOPER_MODE_CELLS * DEVELOPER_MODE_DIGIT_CELL)
+#define DEVELOPER_MODE_MAX_MS		999		// Above this value the number is clamped and marked with >
 
 // Font and colors
 #define DEVELOPER_MODE_FONT				FONT_BARLOW_SEMI_CONDENSED_BOLD_10
@@ -181,7 +193,7 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar);
 #define GRAPH_SCALE_SHRINK_PERCENT	70
 #define GRAPH_SCALE_SHRINK_DELAY_MS	3000
 
-#define GRAPH_MAX_SERIES			4
+#define GRAPH_MAX_SERIES			2
 #define GRAPH_MAX_SAMPLES			264
 #define GRAPH_AXIS_FONT				FONT_INTER_MEDIUM_10
 #define GRAPH_LEGEND_FONT			FONT_BARLOW_SEMI_CONDENSED_BOLD_10

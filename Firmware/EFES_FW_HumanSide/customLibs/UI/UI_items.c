@@ -20,6 +20,15 @@ uint16_t UI_SensorDeviation(const Sensor_State *state) {
 #define HEADER_TITLE_Y			((HEADER_CONTENT_HEIGHT - Fonts[HEADER_FONT].height) / 2)
 #define HEADER_DOT_Y			(HEADER_CONTENT_HEIGHT / 2)
 
+// Header and footer shown on screen, shared by every page
+static struct {
+	bool		valid;
+	App_Page	page;
+	char		title[32];
+} header_shown;
+static bool			footer_shown;
+static App_DriveMode	footer_mode;
+
 void UI_Header_startRendering(UI_Header *header, App_Page page, const char *title) {
 	// Check if the Page Name fits in the given space
 	size_t length = strlen(title);
@@ -35,6 +44,115 @@ void UI_Header_startRendering(UI_Header *header, App_Page page, const char *titl
 	memcpy(header->title, title, length + 1);	// Set the header title!
 }
 
+void UI_Header_startUpdate(UI_Header *header, App_Page page, const char *title) {
+	size_t length = strlen(title);
+	if (length >= sizeof(header->title)) {
+		Error_Handler();
+		return;
+	}
+
+	// Without a header on screen the full rendering is required
+	if (!header_shown.valid) {
+		UI_Header_startRendering(header, page, title);
+		return;
+	}
+
+	*header = (UI_Header){0};
+	header->partial = true;
+	header->page = page;
+	header->count = APP_PAGE_COUNT;
+	memcpy(header->title, title, length + 1);
+}
+
+void UI_ChromeReset(void) {
+	header_shown.valid = false;
+	footer_shown = false;
+}
+
+void UI_ChromeFooterReset(void) {
+	footer_shown = false;
+}
+
+// Update the title and the page dots already on screen, one drawing call for each invocation
+static bool HeaderUpdateStep(UI_Header *header) {
+	while (true) {
+		if (ST7789_GetState() != ST7789_STATE_IDLE) {
+			return false;
+		}
+
+		uint16_t old_x = ST7789_WIDTH - HEADER_DOT_RIGHT_MARGIN -
+			((header->count - 1 - header_shown.page) * HEADER_DOT_SPACING);
+		uint16_t new_x = ST7789_WIDTH - HEADER_DOT_RIGHT_MARGIN -
+			((header->count - 1 - header->page) * HEADER_DOT_SPACING);
+
+		switch (header->step) {
+			case 0:
+				if (strcmp(header->title, header_shown.title) != 0) {
+					ST7789_WriteTextField(	HEADER_TITLE_X,
+											HEADER_TITLE_Y,
+											HEADER_TITLE_WIDTH,
+											header->title,
+											HEADER_FONT,
+											ST7789_TEXT_LEFT,
+											HEADER_TEXT_COLOR,
+											HEADER_BACKGROUND_COLOR);
+					memcpy(header_shown.title, header->title, sizeof(header_shown.title));
+					header->step++;
+					return false;
+				}
+				header->step++;
+				break;
+
+			case 1:
+				if (header->page != header_shown.page) {
+					// Erase the old active dot
+					ST7789_DrawFilledCircle(	old_x,
+												HEADER_DOT_Y,
+												HEADER_DOT_ACTIVE_RADIUS,
+												HEADER_BACKGROUND_COLOR,
+												HEADER_BACKGROUND_COLOR);
+					header->step++;
+					return false;
+				}
+				header->step++;
+				break;
+
+			case 2:
+				if (header->page != header_shown.page) {
+					// Restore the old position as inactive
+					ST7789_DrawFilledCircle(	old_x,
+												HEADER_DOT_Y,
+												HEADER_DOT_RADIUS,
+												HEADER_DOT_INACTIVE_COLOR,
+												HEADER_BACKGROUND_COLOR);
+					header->step++;
+					return false;
+				}
+				header->step++;
+				break;
+
+			case 3:
+				if (header->page != header_shown.page) {
+					// Highlight the new page
+					ST7789_DrawFilledCircle(	new_x,
+												HEADER_DOT_Y,
+												HEADER_DOT_ACTIVE_RADIUS,
+												HEADER_DOT_ACTIVE_COLOR,
+												HEADER_BACKGROUND_COLOR);
+					header->step++;
+					return false;
+				}
+				header->step++;
+				break;
+
+			default:
+				header_shown.page = header->page;
+				header->drawn = true;
+				return true;
+		}
+	}
+}
+
 bool UI_Header_render(UI_Header *header) {
 	// If the Header rendering is called again after it finishes, it continues to return 
 	// the finish flag!
@@ -45,6 +163,10 @@ bool UI_Header_render(UI_Header *header) {
 	// If the Display Driver is busy, just do nothing (wait for it to be free)
 	if (ST7789_GetState() != ST7789_STATE_IDLE) {
 		return false;
+	}
+
+	if (header->partial) {
+		return HeaderUpdateStep(header);
 	}
 
 	// Execute the Rendering process in steps, drawing each graphic element separately
@@ -105,6 +227,9 @@ bool UI_Header_render(UI_Header *header) {
 
 		default:
 			header->drawn = true;
+			header_shown.valid = true;
+			header_shown.page = header->page;
+			memcpy(header_shown.title, header->title, sizeof(header_shown.title));
 			return true;
 	}
 	return false;
@@ -127,12 +252,21 @@ typedef struct {
 } UI_DrivingModeStyle;
 
 static const UI_DrivingModeStyle driving_modes[] = {
+	[APP_DRIVE_PARK]	= {"PARK", DRIVING_MODE_PARK_COLOR},
 	[APP_DRIVE_NORMAL]	= {"COMFORT", DRIVING_MODE_COMFORT_COLOR},
 	[APP_DRIVE_ECO]		= {"ECO", DRIVING_MODE_ECO_COLOR},
 	[APP_DRIVE_SPORT]	= {"SPORT", DRIVING_MODE_SPORT_COLOR}
 };
 
 void UI_DrivingMode_startRendering(UI_DrivingMode *driving_mode, App_DriveMode driving_mode_value) {
+	// Already on screen with the same mode: nothing to draw
+	if (footer_shown && footer_mode == driving_mode_value) {
+		*driving_mode = (UI_DrivingMode){0};
+		driving_mode->drawn = true;
+		driving_mode->driving_mode = driving_mode_value;
+		return;
+	}
+
 	// Prepare the drive mode data structure (define what needs to be rendered)
 	*driving_mode = (UI_DrivingMode){0};
 	driving_mode->driving_mode = driving_mode_value;
@@ -204,6 +338,8 @@ bool UI_DrivingMode_render(UI_DrivingMode *driving_mode) {
 
 		default:
 			driving_mode->drawn = true;
+			footer_shown = true;
+			footer_mode = driving_mode->driving_mode;
 			return true;
 	}
 	return false;
@@ -242,6 +378,9 @@ bool UI_DeveloperMode_render(UI_DeveloperMode *developer_mode) {
 		return false;
 	}
 
+	uint16_t number_x = DEVELOPER_MODE_X + developer_mode->label_width + DEVELOPER_MODE_TEXT_GAP;
+	uint16_t unit_x = number_x + DEVELOPER_MODE_NUMBER_WIDTH + DEVELOPER_MODE_TEXT_GAP;
+
 	switch (developer_mode->step) {
 		case 0:
 			// Draw the fixed label only on the first draw
@@ -258,33 +397,51 @@ bool UI_DeveloperMode_render(UI_DeveloperMode *developer_mode) {
 
 		case 1:
 			// Draw the fixed unit only on the first draw
-			ST7789_WriteTextField(	DEVELOPER_MODE_X + DEVELOPER_MODE_WIDTH - developer_mode->unit_width - DEVELOPER_MODE_TEXT_GAP,
+			ST7789_WriteTextField(	unit_x,
 									DEVELOPER_MODE_Y,
-									developer_mode->unit_width + DEVELOPER_MODE_TEXT_GAP,
+									developer_mode->unit_width,
 									"ms",
 									DEVELOPER_MODE_FONT,
-									ST7789_TEXT_RIGHT,
+									ST7789_TEXT_LEFT,
 									DEVELOPER_MODE_TEXT_COLOR,
 									DEVELOPER_MODE_BACKGROUND_COLOR);
 			developer_mode->step++;
 			break;
 
 		case 2: {
-			// Update only the numeric field, keeping its right edge fixed
-			char text[16];
-			snprintf(text, sizeof(text), "%lu", (unsigned long)developer_mode->elapsed_ms);
+			// Update only the numeric field, where every digit has its fixed cell
+			char text[8];
+			uint32_t value = developer_mode->elapsed_ms;
+			if (value > DEVELOPER_MODE_MAX_MS) {
+				value = DEVELOPER_MODE_MAX_MS;
+			}
+			snprintf(text, sizeof(text), "%lu", (unsigned long)value);
 
-			ST7789_WriteTextField(	DEVELOPER_MODE_X + developer_mode->label_width + DEVELOPER_MODE_TEXT_GAP,
-									DEVELOPER_MODE_Y,
-									DEVELOPER_MODE_WIDTH - developer_mode->label_width - developer_mode->unit_width - 2 * DEVELOPER_MODE_TEXT_GAP,
-									text,
-									DEVELOPER_MODE_FONT,
-									ST7789_TEXT_RIGHT,
-									DEVELOPER_MODE_TEXT_COLOR,
-									DEVELOPER_MODE_BACKGROUND_COLOR);
+			ST7789_WriteNumberField(	number_x,
+										DEVELOPER_MODE_Y,
+										DEVELOPER_MODE_NUMBER_WIDTH,
+										text,
+										DEVELOPER_MODE_FONT,
+										DEVELOPER_MODE_TEXT_COLOR,
+										DEVELOPER_MODE_BACKGROUND_COLOR);
 			developer_mode->step++;
 			break;
 		}
+
+		case 3:
+			// The overflow marker sits in the first cell, left free by three digits
+			if (developer_mode->elapsed_ms > DEVELOPER_MODE_MAX_MS) {
+				ST7789_WriteTextField(	number_x,
+										DEVELOPER_MODE_Y,
+										DEVELOPER_MODE_DIGIT_CELL,
+										">",
+										DEVELOPER_MODE_FONT,
+										ST7789_TEXT_LEFT,
+										DEVELOPER_MODE_TEXT_COLOR,
+										DEVELOPER_MODE_BACKGROUND_COLOR);
+			}
+			developer_mode->step++;
+			break;
 
 		default:
 			/* The field accepted on the previous call has now finished transferring */

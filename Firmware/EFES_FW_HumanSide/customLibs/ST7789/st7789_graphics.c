@@ -4,6 +4,7 @@
  * Preserve PRIMASK: these helpers are also used from callbacks
  */
 #include "main.h"
+#include "interrupt_lock.h"
 #include <math.h>
 #include <stdbool.h>
 

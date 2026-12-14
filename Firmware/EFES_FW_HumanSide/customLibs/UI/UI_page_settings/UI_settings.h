@@ -7,8 +7,12 @@
 // Page customization
 // =======================================================================
 
-#define SETTINGS_VISIBLE_ITEMS	4U
-#define SETTINGS_ROW_HEIGHT		34U
+#define SETTINGS_VISIBLE_ITEMS	6U
+#define SETTINGS_ROW_HEIGHT		31U
+#define SETTINGS_ROW_HEIGHT_PX	27U
+#define SETTINGS_LIST_Y			52U
+#define SETTINGS_LIST_WIDTH		296U
+#define SETTINGS_LIST_HEIGHT	(SETTINGS_VISIBLE_ITEMS * SETTINGS_ROW_HEIGHT - 4U)
 
 /* Init assigns the page identity once. Process runs every loop: history uses
  * current data, while drawing uses a private stable snapshot. Leaving the page

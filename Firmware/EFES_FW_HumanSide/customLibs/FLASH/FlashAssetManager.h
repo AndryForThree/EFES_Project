@@ -7,7 +7,7 @@
 
 #include "flash_assets_generated.h"
 
-#define FLASH_MANAGER_MAX_ASSETS 32
+#define FLASH_MANAGER_MAX_ASSETS 64
 
 // Call once after hardware and W25Q32 setup with DMA and tick interrupts enabled
 // Loads the asset catalog before returning

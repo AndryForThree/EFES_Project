@@ -139,7 +139,7 @@ void UI_Home_Init(App_Page page)
 }
 
 static void PrepareRender(void) {
-	UI_Header_startRendering(&home.header, home.page, "HOME");
+	UI_Header_startUpdate(&home.header, home.page, "HOME");
 	home.rendering = false;
 	home.step = HOME_CARDS;
 	home.item = 0;
@@ -153,6 +153,10 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 		home.first_frame = true;
 		home.rendering = false;
 		return false;
+	}
+	if (UI_FullRedrawRequested()) {
+		home.first_frame = true;
+		home.rendering = false;
 	}
 
 	// Check if the page has not the permission to render
@@ -175,8 +179,8 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 		if (!home.first_frame && home.drawn_state.developer_mode && !current->developer_mode) {
 			UI_Header_startRendering(&home.header, home.page, "HOME");
 		}
-		if (home.first_frame || home.driving_mode.driving_mode != current->drive_mode) {
-			UI_DrivingMode_startRendering(&home.driving_mode, current->drive_mode);
+		if (home.first_frame || home.driving_mode.driving_mode != current->operating.drive_mode) {
+			UI_DrivingMode_startRendering(&home.driving_mode, current->operating.drive_mode);
 		}
 		UI_SegmentedBar_startRendering(&home.bar,
 			home.render_view.operating.steering_angle_deci_deg, home.first_frame);

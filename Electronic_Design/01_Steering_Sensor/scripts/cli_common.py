@@ -110,7 +110,7 @@ def add_common_arguments(parser):
 def parse_arguments(parser, argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     for argument in arguments:
-        if argument not in ("-h", "--help", "--QUIET", "--NO_SHOW") and (not argument.startswith("--") or "=" not in argument):
+        if argument not in ("-h", "--help", "--QUIET", "--SHOW", "--NO_SHOW") and (not argument.startswith("--") or "=" not in argument):
             parser.error(f"use --NAME=VALUE with uppercase parameter names: {argument!r}")
     args = parser.parse_args(arguments)
     if getattr(args, "noise_mask", None) is not None and getattr(args, "noise_fc", None) is not None:

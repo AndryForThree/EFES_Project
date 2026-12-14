@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>LED viewer · Human Side</title>
+<style>
+:root { color-scheme: dark }
+* { box-sizing: border-box }
+body {
+	margin: 0;
+	background: #070b10;
+	color: #c9d6e2;
+	font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+#app {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	padding: 24px;
+	align-items: flex-start;
+}
+#board {
+	width: min(760px, 100%);
+	height: auto;
+	background: #04070a;
+	border: 1px solid #16202a;
+	border-radius: 12px;
+}
+#panel {
+	width: 330px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #8fa3b5 }
+select, button, input[type=range] {
+	font: inherit;
+	color: inherit;
+	background: #101821;
+	border: 1px solid #1e2b37;
+	border-radius: 8px;
+	padding: 7px 10px;
+}
+button { cursor: pointer }
+button:hover { border-color: #2d4256 }
+.row { display: flex; gap: 8px }
+.row button { flex: 1 }
+input[type=range] { padding: 0; accent-color: #3ee06a }
+output { font-variant-numeric: tabular-nums; color: #c9d6e2 }
+.readout {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 12px;
+	background: #101821;
+	border: 1px solid #1e2b37;
+	border-radius: 8px;
+	font-variant-numeric: tabular-nums;
+}
+.note { font-size: 12px; color: #6f8497; margin: 0 }
+details { font-size: 12px; color: #8fa3b5 }
+table { border-collapse: collapse; width: 100%; margin-top: 8px }
+th, td { text-align: left; padding: 2px 6px; border-bottom: 1px solid #16202a }
+th { color: #6f8497; font-weight: 500 }
+</style>
+</head>
+<body>
+<div id="app">
+	<svg id="board" viewBox="4 41 62 15" aria-label="Layout LED"></svg>
+
+	<div id="panel">
+		<label>Animazione
+			<select id="anim"></select>
+		</label>
+
+		<div class="row">
+			<button id="play">Pausa</button>
+			<button id="restart">Riavvia</button>
+		</div>
+
+		<label>Luminosità globale (PWM su OE)
+			<input id="bright" type="range" min="0" max="100" step="1" value="100">
+			<output id="bright-out">100%</output>
+		</label>
+
+		<label>Velocità veicolo (ingresso simulato)
+			<input id="speed" type="range" min="0" max="200" step="1" value="60">
+			<output id="speed-out">60 km/h</output>
+		</label>
+
+		<div class="readout">
+			<span>frame <b id="hex">0x0000</b></span>
+			<span>t <b id="time">0.00 s</b></span>
+		</div>
+
+		<p class="note">
+			Il dimming è globale: l'OE è unico sui due 74HC595, quindi la luminosità
+			agisce su tutti i 16 LED insieme. Il colore è fissato dall'hardware.
+		</p>
+
+		<details>
+			<summary>Mappa bit → LED</summary>
+			<table id="map"></table>
+			<p class="note">
+				Fuori dal registro: LED1 (5 V) e LED2 (3V3) sono indicatori di alimentazione
+				sempre accesi, Board_LED (PC6) è un GPIO di debug.
+			</p>
+		</details>
+	</div>
+</div>
+
+<script>
+// Simulatore di effetti per la barra LED della Human Side.
+//
+// Il frame è un uint16 come quello inviato ai due 74HC595 (U9 = byte basso,
+// U8 = byte alto). Le funzioni qui sotto hanno la stessa semantica di leds.h:
+//
+//   set(id, on)          -> leds_set
+//   setBar(segments)     -> leds_set_bar
+//   setStatus(mask)      -> leds_set_status
+//   setBrightness(pct)   -> leds_set_brightness
+//
+// In C l'app riscrive l'intero frame ad ogni aggiornamento, quindi ogni
+// animazione parte da frame vuoto e ricostruisce tutti i bit che le servono.
+// Per aggiungere un effetto basta un addAnimation() in fondo al file.
+
+const SPEED_0	= 0;
+const READY		= 8;
+const ACTIVITY	= 9;
+const FAULT		= 10;
+const ALIVE		= 11;
+const SPARE_0	= 12;
+
+const STATUS = {
+	READY:		1,
+	ACTIVITY:	1 << (ACTIVITY - READY),
+	FAULT:		1 << (FAULT - READY),
+	ALIVE:		1 << (ALIVE - READY),
+	SPARE_0:	1 << (SPARE_0 - READY),
+	SPARE_1:	1 << (SPARE_0 + 1 - READY),
+	SPARE_2:	1 << (SPARE_0 + 2 - READY),
+	SPARE_3:	1 << (SPARE_0 + 3 - READY)
+};
+
+// Ordine = indice del bit nel frame, coordinate in mm prese dal PCB
+const LEDS = [
+	{ id: 'SPEED_0',  ref: 'LED5',  x: 8.80,  y: 46.80, color: 'green' },
+	{ id: 'SPEED_1',  ref: 'LED9',  x: 11.80, y: 46.80, color: 'green' },
+	{ id: 'SPEED_2',  ref: 'LED12', x: 14.80, y: 46.80, color: 'green' },
+	{ id: 'SPEED_3',  ref: 'LED17', x: 17.80, y: 46.80, color: 'green' },
+	{ id: 'SPEED_4',  ref: 'LED6',  x: 20.80, y: 46.80, color: 'yellow' },
+	{ id: 'SPEED_5',  ref: 'LED10', x: 23.80, y: 46.80, color: 'yellow' },
+	{ id: 'SPEED_6',  ref: 'LED13', x: 26.80, y: 46.80, color: 'red' },
+	{ id: 'SPEED_7',  ref: 'LED18', x: 29.80, y: 46.80, color: 'red' },
+	{ id: 'READY',    ref: 'LED3',  x: 43.65, y: 46.70, color: 'green',  label: 'READY' },
+	{ id: 'ACTIVITY', ref: 'LED7',  x: 49.45, y: 46.70, color: 'yellow', label: 'ACT' },
+	{ id: 'FAULT',    ref: 'LED11', x: 55.25, y: 46.70, color: 'red',    label: 'FAULT' },
+	{ id: 'ALIVE',    ref: 'LED15', x: 61.40, y: 46.70, color: 'green',  label: 'ALIVE' },
+	{ id: 'SPARE_0',  ref: 'LED4',  x: 43.58, y: 51.95, color: 'green',  label: 'SPARE 0' },
+	{ id: 'SPARE_1',  ref: 'LED8',  x: 49.50, y: 51.95, color: 'green',  label: 'SPARE 1' },
+	{ id: 'SPARE_2',  ref: 'LED14', x: 55.30, y: 51.95, color: 'green',  label: 'SPARE 2' },
+	{ id: 'SPARE_3',  ref: 'LED16', x: 61.35, y: 51.95, color: 'green',  label: 'SPARE 3' }
+];
+
+const COLORS = { green: '#3ee06a', yellow: '#ffcc33', red: '#ff4444' };
+const LED_RADIUS = 0.62;
+
+const state = { speed_kmh: 60 };
+const out = { frame: 0, brightness: 100 };
+
+function set(id, on) {
+	const bit = 1 << id;
+	if (on) {
+		out.frame |= bit;
+	} else {
+		out.frame &= ~bit;
+	}
+}
+
+function setBar(segments) {
+	if (segments > 8) {
+		segments = 8;
+	}
+	if (segments < 0) {
+		segments = 0;
+	}
+	out.frame = (out.frame & ~0xFF) | ((1 << segments) - 1);
+}
+
+function setStatus(mask) {
+	out.frame = (out.frame & 0xFF) | ((mask & 0xFF) << 8);
+}
+
+function setBrightness(percent) {
+	if (percent > 100) {
+		percent = 100;
+	}
+	if (percent < 0) {
+		percent = 0;
+	}
+	out.brightness = percent;
+	syncBrightness();
+}
+
+// =========================================================================
+// ------------------------------ ANIMAZIONI -------------------------------
+// =========================================================================
+
+const animations = [];
+
+function addAnimation(name, tick) {
+	animations.push({ name: name, tick: tick });
+}
+
+// Self-test di avvio: tutto si accende con un fade PWM, pulsa al massimo per
+// sembrare vivo, poi si spegne. Il fade è globale: l'OE è unico
+const STARTUP = {
+	fade_in_ms:		700,
+	pulse_ms:		350,
+	pulse_count:	3,
+	pulse_depth:	35,
+	hold_ms:		250,
+	fade_out_ms:	700
+};
+STARTUP.t_pulse		= STARTUP.fade_in_ms;
+STARTUP.t_pulse_end	= STARTUP.t_pulse + STARTUP.pulse_ms * 2 * STARTUP.pulse_count;
+STARTUP.t_hold		= STARTUP.t_pulse_end;
+STARTUP.t_fade		= STARTUP.t_hold + STARTUP.hold_ms;
+STARTUP.t_end		= STARTUP.t_fade + STARTUP.fade_out_ms;
+
+// Ritorna true quando l'animazione ha finito e l'app deve riprendere il controllo
+addAnimation('Avvio (self-test)', (t) => {
+	if (t >= STARTUP.t_end) {
+		return true;
+	}
+
+	// Nel test di accensione tutti i LED sono accesi: cambia solo la luminosità
+	out.frame = 0xFFFF;
+
+	let percent;
+	if (t < STARTUP.t_pulse) {
+		percent = 100 * t / STARTUP.fade_in_ms;
+	} else if (t < STARTUP.t_pulse_end) {
+		// Pulsazione a coseno: parte da 100, scende a 100-depth e risale
+		const local = (t - STARTUP.t_pulse) % (STARTUP.pulse_ms * 2);
+		const u = local / (STARTUP.pulse_ms * 2);
+		percent = 100 - STARTUP.pulse_depth * (0.5 - 0.5 * Math.cos(2 * Math.PI * u));
+	} else if (t < STARTUP.t_fade) {
+		percent = 100;
+	} else {
+		const u = (t - STARTUP.t_fade) / STARTUP.fade_out_ms;
+		percent = 100 * (1 - u);
+	}
+
+	setBrightness(Math.round(percent));
+	return false;
+});
+
+// Tutti accesi: identifica i colori fissati dall'hardware
+addAnimation('Colori hardware', () => {
+	setBar(8);
+	setStatus(STATUS.READY | STATUS.ACTIVITY | STATUS.FAULT | STATUS.ALIVE |
+		STATUS.SPARE_0 | STATUS.SPARE_1 | STATUS.SPARE_2 | STATUS.SPARE_3);
+});
+
+addAnimation('Tutto spento', () => {
+});
+
+// Un segmento ogni 25 km/h; sopra la soglia i rossi accesi lampeggiano
+const SPEED_SEGMENT_KMH	= 25;
+const SPEED_SEGMENTS	= 8;
+const SPEED_WARN_KMH	= 150;
+const SPEED_FLASH_MS	= 130;
+const SPEED_RED_MASK	= 0xC0;
+
+function speedBar(t, alternating) {
+	let segments = Math.round(state.speed_kmh / SPEED_SEGMENT_KMH);
+	if (segments > SPEED_SEGMENTS) {
+		segments = SPEED_SEGMENTS;
+	}
+	if (segments < 0) {
+		segments = 0;
+	}
+
+	let bar = (1 << segments) - 1;
+	const reds = bar & SPEED_RED_MASK;
+	if (reds !== 0 && state.speed_kmh >= SPEED_WARN_KMH) {
+		bar &= ~SPEED_RED_MASK;
+		const phase = Math.floor(t / SPEED_FLASH_MS) % 2;
+		if (!alternating) {
+			if (phase === 0) {
+				bar |= reds;
+			}
+		} else if (phase === 0) {
+			bar |= reds & 0x40;
+		} else {
+			bar |= reds & 0x80;
+		}
+	}
+	return bar;
+}
+
+function drawBar(bar) {
+	for (let i = 0; i < 8; i++) {
+		set(SPEED_0 + i, (bar >> i) & 1);
+	}
+	setStatus(STATUS.READY | STATUS.ALIVE);
+}
+
+addAnimation('Barra = velocità', (t) => {
+	drawBar(speedBar(t, false));
+});
+
+// Variante con i due rossi alternati invece che simultanei
+addAnimation('Barra = velocità (rossi alternati)', (t) => {
+	drawBar(speedBar(t, true));
+});
+
+// Guasto: i due LED esterni di ogni lato fissi, dettagli sul display
+const FAULT_BAR_MASK = 0xC3;
+
+addAnimation('Errore (fault)', () => {
+	for (let i = 0; i < 8; i++) {
+		set(SPEED_0 + i, (FAULT_BAR_MASK >> i) & 1);
+	}
+	set(FAULT, true);
+});
+
+// Parking stile F1: pattern alternati, ogni fase cambia i LED che si accendono
+const F1_PATTERNS = [0xAA, 0xCC, 0xF0, 0x81];
+const F1_FLIP_MS = 200;
+const F1_FLIPS_PER_PHASE = 8;
+
+addAnimation('Parking F1', (t) => {
+	const phase_ms = F1_FLIP_MS * F1_FLIPS_PER_PHASE;
+	const phase = Math.floor(t / phase_ms) % F1_PATTERNS.length;
+	const flip = Math.floor((t % phase_ms) / F1_FLIP_MS) % 2;
+	let mask = F1_PATTERNS[phase];
+	if (flip === 1) {
+		mask = ~mask & 0xFF;
+	}
+	for (let i = 0; i < 8; i++) {
+		set(SPEED_0 + i, (mask >> i) & 1);
+	}
+});
+
+// Parking wave: la coppia centrale si apre fino a tutta la barra accesa, poi si
+// spengono i centrali fino a lasciare solo gli estremi, poi il ciclo si inverte
+const WAVE_FRAMES = [
+	0x18,	// 3-4
+	0x3C,	// 2-5
+	0x7E,	// 1-6
+	0xFF,	// tutti accesi
+	0xE7,	// spenti 3-4
+	0xC3,	// spenti 2-5
+	0x81,	// solo gli estremi
+	0xC3,	// inversione
+	0xE7,
+	0xFF,
+	0x7E,
+	0x3C
+];
+const WAVE_STEP_MS = 140;
+
+addAnimation('Parking wave', (t) => {
+	const index = Math.floor(t / WAVE_STEP_MS) % WAVE_FRAMES.length;
+	const mask = WAVE_FRAMES[index];
+	for (let i = 0; i < 8; i++) {
+		set(SPEED_0 + i, (mask >> i) & 1);
+	}
+});
+
+// Un solo LED che va e torna lungo la barra, 120 ms per passo
+addAnimation('Chase', (t) => {
+	const step = Math.floor(t / 120) % 14;
+	let position;
+	if (step < 8) {
+		position = step;
+	} else {
+		position = 14 - step;
+	}
+	set(SPEED_0 + position, true);
+});
+
+// Alive lampeggia a 1 Hz, acceso per 500 ms
+addAnimation('Lampeggio Alive', (t) => {
+	const phase = Math.floor(t / 500) % 2;
+	if (phase === 0) {
+		set(ALIVE, true);
+	}
+});
+
+// =========================================================================
+// ------------------------------- RENDER ----------------------------------
+// =========================================================================
+
+const NS = 'http://www.w3.org/2000/svg';
+const board = document.getElementById('board');
+const nodes = [];
+
+function makeSvg(tag, attrs) {
+	const element = document.createElementNS(NS, tag);
+	for (const key in attrs) {
+		element.setAttribute(key, attrs[key]);
+	}
+	return element;
+}
+
+function buildBoard() {
+	board.appendChild(makeSvg('rect', {
+		x: 6, y: 42.4, width: 58.6, height: 11.6, rx: 1.2,
+		fill: '#0b2a1c', stroke: '#1d4a33', 'stroke-width': 0.12
+	}));
+	const title = makeSvg('text', { x: 6.9, y: 43.4, 'font-size': 0.85, fill: '#3d6b52' });
+	title.textContent = 'HUMAN SIDE';
+	board.appendChild(title);
+
+	const barTitle = makeSvg('text', {
+		x: 19.3, y: 44.9, 'font-size': 1, 'text-anchor': 'middle', fill: '#3d6b52'
+	});
+	barTitle.textContent = 'SPEED';
+	board.appendChild(barTitle);
+
+	for (let i = 0; i < LEDS.length; i++) {
+		const led = LEDS[i];
+		const circle = makeSvg('circle', {
+			cx: led.x, cy: led.y, r: LED_RADIUS, fill: '#16202a', stroke: '#0a1218',
+			'stroke-width': 0.08
+		});
+		board.appendChild(circle);
+		nodes.push(circle);
+
+		if (led.label) {
+			let y = 44.9;
+			if (i >= SPARE_0) {
+				y = 53.7;
+			}
+			const label = makeSvg('text', {
+				x: led.x, y: y, 'font-size': i >= SPARE_0 ? 0.85 : 1,
+				'text-anchor': 'middle', fill: '#2f5a44'
+			});
+			label.textContent = led.label;
+			board.appendChild(label);
+		}
+	}
+}
+
+function render() {
+	const dim = 0.08 + 0.92 * out.brightness / 100;
+
+	for (let i = 0; i < LEDS.length; i++) {
+		const node = nodes[i];
+		const on = (out.frame >> i) & 1;
+		if (on) {
+			const hex = COLORS[LEDS[i].color];
+			node.setAttribute('fill', hex);
+			node.setAttribute('opacity', dim);
+			node.style.filter = 'drop-shadow(0 0 0.6px ' + hex + ')' +
+				'drop-shadow(0 0 2px ' + hex + ')';
+		} else {
+			node.setAttribute('fill', '#16202a');
+			node.setAttribute('opacity', 1);
+			node.style.filter = 'none';
+		}
+	}
+
+	document.getElementById('hex').textContent =
+		'0x' + out.frame.toString(16).toUpperCase().padStart(4, '0');
+	document.getElementById('time').textContent = (t_ms / 1000).toFixed(2) + ' s';
+}
+
+function buildMap() {
+	const table = document.getElementById('map');
+	table.innerHTML = '<tr><th>bit</th><th>net</th><th>LED</th><th>colore</th></tr>';
+	for (let i = 0; i < LEDS.length; i++) {
+		const row = table.insertRow();
+		row.insertCell().textContent = i;
+		row.insertCell().textContent = LEDS[i].id;
+		row.insertCell().textContent = LEDS[i].ref;
+		row.insertCell().textContent = LEDS[i].color;
+	}
+}
+
+// =========================================================================
+// -------------------------------- LOOP -----------------------------------
+// =========================================================================
+
+const select = document.getElementById('anim');
+const playButton = document.getElementById('play');
+const restartButton = document.getElementById('restart');
+const brightInput = document.getElementById('bright');
+const speedInput = document.getElementById('speed');
+
+let t_ms = 0;
+let running = true;
+let current = 0;
+let finished = false;
+let userBrightness = 100;
+let last = performance.now();
+
+function syncBrightness() {
+	brightInput.value = out.brightness;
+	document.getElementById('bright-out').textContent = out.brightness + '%';
+}
+
+function loop(now) {
+	let dt = now - last;
+	last = now;
+	if (dt > 100) {
+		dt = 100;
+	}
+	if (running && !finished) {
+		t_ms += dt;
+	}
+
+	if (!finished) {
+		out.frame = 0;
+		if (animations[current].tick(t_ms) === true) {
+			// L'animazione ha finito: l'app riprende frame e luminosità
+			finished = true;
+			out.frame = 0;
+			setBrightness(userBrightness);
+		}
+	}
+	render();
+
+	requestAnimationFrame(loop);
+}
+
+function restart() {
+	t_ms = 0;
+	finished = false;
+	running = true;
+	playButton.textContent = 'Pausa';
+	setBrightness(userBrightness);
+}
+
+function buildControls() {
+	for (let i = 0; i < animations.length; i++) {
+		const option = document.createElement('option');
+		option.value = i;
+		option.textContent = animations[i].name;
+		select.appendChild(option);
+	}
+
+	select.addEventListener('change', () => {
+		current = Number(select.value);
+		restart();
+	});
+
+	restartButton.addEventListener('click', restart);
+
+	playButton.addEventListener('click', () => {
+		if (finished) {
+			restart();
+			return;
+		}
+		running = !running;
+		playButton.textContent = running ? 'Pausa' : 'Riprendi';
+	});
+
+	brightInput.addEventListener('input', () => {
+		userBrightness = Number(brightInput.value);
+		setBrightness(userBrightness);
+	});
+
+	speedInput.addEventListener('input', () => {
+		state.speed_kmh = Number(speedInput.value);
+		document.getElementById('speed-out').textContent = state.speed_kmh + ' km/h';
+	});
+}
+
+buildBoard();
+buildMap();
+buildControls();
+syncBrightness();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

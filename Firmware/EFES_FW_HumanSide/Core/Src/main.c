@@ -19,7 +19,6 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "adc.h"
-#include "comp.h"
 #include "dac.h"
 #include "dma.h"
 #include "fdcan.h"
@@ -30,6 +29,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "EFES_ADC.h"
+#include "interrupt_lock.h"
 #include "st7789.h"
 #include "SPI-Master.h"
 #include "UI_module.h"
@@ -39,7 +40,8 @@
 #include "FlashAssetManager.h"
 #include "FlashRingManager.h"
 #include "W25Q32_flash.h"
-#include "leds.h"
+#include "LEDS.h"
+#include "CAN.h"
 
 /* USER CODE END Includes */
 
@@ -72,174 +74,6 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/* Independent simulated data sources. UI refresh remains owned by TIM6 */
-#define DEMO_ANGLE_PERIOD_MS 10U
-#define DEMO_SPEED_PERIOD_MS 100U
-#define DEMO_STATUS_PERIOD_MS 250U
-#define DEMO_CYCLE_MS 40000U
-
-static const struct {
-	uint32_t time_ms;
-	int16_t angle_deci_deg;
-	uint16_t speed_kmh;
-} demo_route[] = {
-	/* Time     Steering   Speed: acceleration, bends, then parking */
-	{    0,       0,        0},
-	{ 5000,       0,       45},
-	{ 9000,      60,       55},
-	{13000,     -60,       55},
-	{17000,       0,       35},
-	{21000,     300,       18},
-	{25000,    -450,        8},
-	{29000,    4500,        5},
-	{33000,   -4500,        5},
-	{37000,       0,        0},
-	{40000,       0,        0}
-};
-
-/* Dedicated road-wheel targets in tenths of a degree, one step every 5 s */
-static const int16_t demo_road_targets[] = {0, 124, -160, 60, -30, 200, -200, 0};
-/* Response time in 10 ms steps: COMFORT 250 ms, ECO 450 ms, SPORT 100 ms */
-static const int demo_motor_response_steps[] = {
-	[APP_DRIVE_NORMAL] = 25, [APP_DRIVE_ECO] = 45, [APP_DRIVE_SPORT] = 10
-};
-static int16_t demo_motor_angle;
-static Sensor_State demo_sensor;
-static RoadFeedback_State demo_road;
-static Operating_State demo_operating;
-static uint32_t demo_started_at;
-static uint32_t demo_angle_at;
-static uint32_t demo_speed_at;
-static uint32_t demo_status_at;
-
-static int32_t Demo_Interpolate(int32_t from, int32_t to,
-		uint32_t elapsed, uint32_t duration)
-{
-	return from + (to - from) * (int32_t)elapsed / (int32_t)duration;
-}
-
-/* Demo producer adapter. Real communication modules will publish these same
- * contracts on reception and timer expiration, independently of this demo
- */
-static void Demo_Publish(uint32_t now)
-{
-	demo_sensor.valid = true;
-	demo_sensor.stale = (uint32_t)(now - demo_sensor.received_at_ms) >= SENSOR_TIMEOUT_MS;
-	demo_road.stale = (uint32_t)(now - demo_road.received_at_ms) >= ROAD_TIMEOUT_MS;
-	Sensor_PublishState(&demo_sensor);
-	Road_PublishState(&demo_road);
-	Operating_PublishState(&demo_operating);
-}
-
-static void Demo_Init(void)
-{
-	uint32_t now = HAL_GetTick();
-	demo_started_at = now;
-	demo_angle_at = now;
-	demo_speed_at = now;
-	demo_status_at = now;
-	demo_motor_angle = 0;
-	demo_sensor = (Sensor_State){
-		.received_at_ms = now,
-		.channel_b_angle_deci_deg = 1,
-		.deviation_limit_deci_deg = 10, /* Temporary simulated FPGA configuration */
-		.channel_a_valid = true,
-		.channel_b_valid = true
-	};
-	demo_road = (RoadFeedback_State){
-		.received_at_ms = now,
-		.valid = true
-	};
-	demo_operating = (Operating_State){
-		.steering_ratio_deci = 128,
-		.can_online = true,
-		.actuator_ready = true,
-		.speed_simulated = true
-	};
-	Demo_Publish(now);
-}
-
-static void Demo_Process(void)
-{
-	uint32_t now = HAL_GetTick();
-	bool angle_due = (uint32_t)(now - demo_angle_at) >= DEMO_ANGLE_PERIOD_MS;
-	bool speed_due = (uint32_t)(now - demo_speed_at) >= DEMO_SPEED_PERIOD_MS;
-	bool status_due = (uint32_t)(now - demo_status_at) >= DEMO_STATUS_PERIOD_MS;
-	if (!angle_due && !speed_due && !status_due) {
-		return;
-	}
-
-	uint32_t phase = (uint32_t)(now - demo_started_at) % DEMO_CYCLE_MS;
-	unsigned segment = 0;
-	while (phase >= demo_route[segment + 1].time_ms) {
-		segment++;
-	}
-	uint32_t elapsed = phase - demo_route[segment].time_ms;
-	uint32_t duration = demo_route[segment + 1].time_ms - demo_route[segment].time_ms;
-
-	if (angle_due) {
-		demo_angle_at = now;
-		demo_operating.steering_angle_deci_deg = Demo_Interpolate(
-			demo_route[segment].angle_deci_deg, demo_route[segment + 1].angle_deci_deg,
-			elapsed, duration);
-		int offset = 1 + (phase / 250U) % 4U;
-		if (phase >= 26000U && phase < 28000U) {
-			offset = 4 + (phase - 26000U) / 200U;
-		}
-		if (phase >= 28000U && phase < 32000U) {
-			offset = 14;
-		}
-		/* Simulated sensor silence: other modules keep publishing their own data */
-		if (!(phase >= 20000U && phase < 23000U)) {
-			demo_sensor.channel_a_angle_deci_deg = demo_operating.steering_angle_deci_deg;
-			demo_sensor.channel_b_angle_deci_deg = demo_sensor.channel_a_angle_deci_deg + offset;
-			demo_sensor.received_at_ms = now;
-		}
-		demo_operating.road_requested_angle_deci_deg = demo_road_targets[phase / 5000U];
-		/* Mode changes only the simulated motor response, not the UI timings */
-		int motor_error = demo_operating.road_requested_angle_deci_deg - demo_motor_angle;
-		App_View view;
-		App_GetView(&view);
-		int response_steps = demo_motor_response_steps[view.drive_mode];
-		if (motor_error >= 0) {
-			demo_motor_angle += (motor_error + response_steps - 1) / response_steps;
-		} else {
-			demo_motor_angle += (motor_error - response_steps + 1) / response_steps;
-		}
-		/* Simulate CAN feedback silence from 18 to 20 s; the motor keeps moving */
-		if (!(phase >= 18000U && phase < 20000U) && !(phase >= 38000U && phase < 39000U)) {
-			demo_road.actual_angle_deci_deg = demo_motor_angle;
-			demo_road.received_at_ms = now;
-		}
-	}
-	if (speed_due) {
-		demo_speed_at = now;
-		demo_operating.vehicle_speed_kmh = Demo_Interpolate(
-			demo_route[segment].speed_kmh, demo_route[segment + 1].speed_kmh,
-			elapsed, duration);
-		/* Example speed-adaptive map: 12.0:1 at rest, 13.1:1 at 55 km/h */
-		demo_operating.steering_ratio_deci = 120U + demo_operating.vehicle_speed_kmh / 5U;
-	}
-	if (status_due) {
-		demo_status_at = now;
-		/* Brief diagnostic changes while stopped, then automatic recovery
-			*/
-		/* Simulate an incoming hardware flag independently of the measured delta.
-			* From 27.4 s to 28 s the bar saturates but stays green until that flag arrives
-			*/
-		demo_sensor.plausibility_fault = phase >= 28000U && phase < 32000U;
-		demo_sensor.channel_a_valid = true;
-		demo_sensor.channel_b_valid = !(phase >= 37000U && phase < 38000U);
-		demo_operating.can_online = !(phase >= 38000U && phase < 39000U);
-		demo_road.valid = phase < 39000U;
-		demo_operating.actuator_ready = !(phase >= 39000U);
-	}
-
-	/* Publish the latest data once, without waiting for the display. If the
-		* superloop is late, sample the current route time instead of replaying it
-		*/
-	Demo_Publish(now);
-}
 
 /* USER CODE END 0 */
 
@@ -248,6 +82,7 @@ static void Demo_Process(void)
   * @retval int
   */
 int main(void)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
 {
 
   /* USER CODE BEGpN 1 */
@@ -257,7 +92,7 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+   HAL_Init();
 
   /* USER CODE BEGIN Init */
 
@@ -281,24 +116,33 @@ int main(void)
   MX_SPI2_Init();
   MX_SPI3_Init();
   MX_USART1_UART_Init();
-  MX_ADC2_Init();
-  MX_COMP4_Init();
-  MX_DAC3_Init();
+  // MX_ADC2_Init();	// TODO: riattivare quando la libreria ADC e' allineata al pinout
   MX_TIM16_Init();
   MX_TIM17_Init();
 	MX_TIM2_Init();
 	MX_TIM3_Init();
+  // MX_ADC1_Init();	// TODO: ADC1 non e' ancora presente nei sorgenti generati
   /* USER CODE BEGIN 2 */
+	// TODO: riattivare quando la libreria ADC e' allineata alle firme attuali
+	// ADC_init(&hadc1);
+	// ADC_init(&hadc2);
+
+	// Seed the reference used by the 12 V monitor
+	// ADC_Sample reference;
+	// if (!ADC_readOnce(&hadc1, ADC_CHANNEL_VREFINT, &reference)) {
+	// 	Error_Handler();
+	// }
+
 	SPI_init(SPI1, false, false, false);
-	leds_init();
+	LEDS_init();
   if (ST7789_Init() != ST7789_OK) {
     Error_Handler();
   }
+
   UI_Init();
 
-	Communication_Init();
+	CAN_Init(&hfdcan1);
 	App_Init();
-	Demo_Init();
 	// Initialize the Flash 
 	W25Q32_init();
 	FlashAssetManager_init();
@@ -313,15 +157,14 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	Demo_Process();
 	App_Process();
 	FlashAssetManager_process();
 	FlashRingManager_process();
 	music_process();
-	leds_process();
+	LEDS_process();
 
 	// Let the display use SPI1 after the LED frame has been latched
-	if (!leds_spi_busy()) {
+	if (!LEDS_spi_busy()) {
 		ST7789_Process();
 		UI_Process();
 	}
@@ -331,13 +174,11 @@ int main(void)
 	// becoming pending wakes the CPU, then runs when PRIMASK is restored
 	// Normal Sleep keeps timers, SysTick and SPI DMA running
 	uint32_t mask = lock();
-	bool display_pending = !leds_spi_busy() &&
+	bool display_pending = !LEDS_spi_busy() &&
 		(ST7789_NeedsProcess() || UI_NeedsProcess());
 	if (	(!button_hasEvents())		&& 
-			(!Sensor_HasUpdate())		&& 
-			(!Road_HasUpdate())		&&
-			(!Operating_HasUpdate())	&& 
-			(!leds_needs_process())	&&
+			(!CAN_NeedsProcess())		&& 
+			(!LEDS_needs_process())	&&
 			(!display_pending)) {
 		__DSB();
 		HAL_PWR_EnterSLEEPMode(

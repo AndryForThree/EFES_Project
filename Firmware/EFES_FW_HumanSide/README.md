@@ -1,8 +1,9 @@
 # EFES firmware — Human Side
 
 La repository conserva la configurazione CubeMX e il codice personalizzato.
-Driver HAL/CMSIS, inizializzazioni delle periferiche, startup, linker e file
-CMake generati si ricreano localmente: non sono versionati.
+Driver HAL/CMSIS, inizializzazioni delle periferiche e file CMake generati si
+ricreano localmente. Startup, linker e `sysmem.c` contengono le modifiche per
+la guardia dello stack e sono versionati.
 
 ## Ricreare il progetto dopo un clone
 
@@ -12,7 +13,9 @@ CMake generati si ricreano localmente: non sono versionati.
    migrare automaticamente il pacchetto a una versione diversa.
 2. Aprire `EFES_FW_HumanSide.ioc` e generare il codice con il target **CMake**.
    La generazione ricrea `Drivers/`, gli altri file `Core/`, `cmake/`,
-   `CMakePresets.json`, startup e linker.
+   `CMakePresets.json`, startup e linker. Dopo la generazione, ripristinare le
+   versioni EFES di `startup_stm32g431xx.s`, `STM32G431xx_FLASH.ld` e
+   `Core/Src/sysmem.c` se CubeMX le ha sovrascritte.
 3. Conservare il `CMakeLists.txt` principale della repository: include i sorgenti
    personalizzati ST7789 e UI. Nel file è esplicitamente indicato che non viene
    rigenerato alle generazioni successive.

@@ -18,12 +18,15 @@
 !/Core/Src/main.c
 !/Core/Src/stm32g4xx_it.c
 !/Core/Src/App.c
+!/Core/Src/sysmem.c
 
 # CubeMX/CMake project outputs; the root CMakeLists.txt is customized and kept.
 /cmake/
 /CMakePresets.json
 /startup_stm32*.s
 /STM32*.ld
+!/startup_stm32g431xx.s
+!/STM32G431xx_FLASH.ld
 /.project
 /.cproject
 

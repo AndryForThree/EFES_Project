@@ -1,11 +1,6 @@
 {
   "fonts": [
 	{
-      "name": "BARLOW_SEMI_CONDENSED_BOLD_16",
-      "file": "baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf",
-      "size": 16
-    },
-	{
       "name": "BARLOW_SEMI_CONDENSED_BOLD_14",
       "file": "baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf",
       "size": 14
@@ -18,14 +13,8 @@
 	{
       "name": "BARLOW_SEMI_CONDENSED_BOLD_10",
       "file": "baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf",
-      "size": 10
-    },
-    {
-      "name": "RAJDHANI_BOLD_40",
-      "file": "baseFonts/Rajdhani/Rajdhani-Bold.ttf",
-      "size": 40,
-      "first_char": 43,
-      "last_char": 57
+      "size": 10,
+      "characters": " 0123456789.:/-%>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
     },
     {
       "name": "RAJDHANI_BOLD_42",
@@ -38,11 +27,13 @@
       "name": "RAJDHANI_BOLD_28",
       "file": "baseFonts/Rajdhani/Rajdhani-Bold.ttf",
       "size": 28,
+      "first_char": 32,
+      "last_char": 84,
       "uppercase": 0,
       "lowercase": 0,
       "digits": 0,
       "symbols": 0,
-      "characters": " 0123456789+-./ACEFMNOPRST"
+      "characters": " 0123456789+-./ACEFKMNOPRST"
     },
     {
       "name": "RAJDHANI_SEMIBOLD_28",
@@ -55,17 +46,26 @@
       "name": "INTER_MEDIUM_10",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
       "size": 10,
-      "last_char": 176
+      "last_char": 176,
+      "characters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00b0"
     },
     {
       "name": "INTER_MEDIUM_12",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
-      "size": 12
+      "size": 12,
+      "characters": " !%()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
     },
 	{
       "name": "INTER_BOLD_14",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
-      "size": 14
+      "size": 14,
+      "characters": " !%()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "name": "INTER_BOLD_16",
+      "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
+      "size": 16,
+      "characters": " !%()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
     }
   ]
 }

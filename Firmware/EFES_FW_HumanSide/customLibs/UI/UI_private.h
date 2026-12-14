@@ -3,6 +3,9 @@
 
 #include "UI_items.h"
 
+// True while the pages must be drawn again from scratch
+bool UI_FullRedrawRequested(void);
+
 // =======================================================================
 // Theme
 // =======================================================================
@@ -21,6 +24,7 @@
 #define UI_DRIVING_MODE_COMFORT_COLOR		0x3934U
 #define UI_DRIVING_MODE_ECO_COLOR			0x032CU
 #define UI_DRIVING_MODE_SPORT_COLOR			0xB984U
+#define UI_DRIVING_MODE_PARK_COLOR			0x630CU
 #define UI_TRACK_COLOR			0x2A4AU
 
 #define UI_ERROR_COLOR			0xF800U

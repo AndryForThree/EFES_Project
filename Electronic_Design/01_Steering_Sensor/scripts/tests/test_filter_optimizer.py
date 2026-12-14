@@ -203,9 +203,17 @@ class FilterTests(unittest.TestCase):
         args = filters._parser().parse_args([])
         self.assertEqual(args.max_replicas, 1)
         self.assertFalse(args.quiet)
+        self.assertFalse(args.show)
         self.assertEqual(args.target_margin, 20)
         self.assertTrue(all(value is None for name, value in vars(args).items()
-                            if name not in ("max_replicas", "quiet", "target_margin")))
+                            if name not in ("max_replicas", "quiet", "target_margin", "show")))
+
+    def test_project_run_saves_design_graph(self):
+        with patch("builtins.input", side_effect=AssertionError("unexpected prompt")):
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(filters.main(self.cli_inputs + ["--PROJECT=graph"]), 0)
+        self.assertTrue((filters.OUTPUT_DIR / "graph" / "filter.png").is_file())
+        self.assertIn("Graph saved", output.getvalue())
 
     def test_quiet_output_keeps_the_same_tables_without_explanations(self):
         outputs = []
