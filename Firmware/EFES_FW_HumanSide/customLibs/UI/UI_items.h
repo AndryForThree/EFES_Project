@@ -185,6 +185,37 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar);
 
 
 // =======================================================================
+// Slider
+// =======================================================================
+
+// Appearance and numeric range selected by the page
+typedef struct {
+	uint16_t	x, y;				// Top-left corner of the track
+	uint16_t	width, height;		// Track dimensions
+	uint16_t	thumb_radius;		// Radius of the circular indicator
+	int32_t		minimum;			// Value represented at the left end
+	int32_t		maximum;			// Value represented at the right end
+	uint16_t	color_track;		// Color of the track
+	uint16_t	color_thumb;		// Color of the circular indicator
+	uint16_t	color_background;	// Background color behind the slider
+} UI_SliderConfig;
+
+// Runtime state of the slider
+typedef struct {
+	const UI_SliderConfig*	config;			// Configuration owned by the page; must remain available while the item is used
+	uint16_t				thumb_x;		// Center of the indicator for the current rendering
+	uint16_t				drawn_thumb_x;	// Center of the indicator in the previous completed rendering
+	bool					drawn;			// Is the requested rendering complete?
+	uint8_t					step;			// Current rendering phase
+} UI_Slider;
+
+void UI_Slider_init(UI_Slider *slider, const UI_SliderConfig *config);
+void UI_Slider_startRendering(UI_Slider *slider, int32_t value, bool first_draw);
+bool UI_Slider_render(UI_Slider *slider);
+
+
+
+// =======================================================================
 // Graph
 // =======================================================================
 

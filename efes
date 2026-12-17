@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+set -u
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FW_DIR="$ROOT/Firmware/EFES_FW_HumanSide"
+SCRIPTS_DIR="$ROOT/Firmware/Scripts"
+ASSETS_BIN="$ROOT/Firmware/ExternalFlash/assets.bin"
+LOADER="$FW_DIR/build/Debug/FlashLoader/EFES_FlashLoader.stldr"
+
+GCC_BIN=$(printf '%s\n' "$HOME"/.local/share/stm32cube/bundles/gnu-tools-for-stm32/*/bin 2>/dev/null | sort -V | tail -n 1)
+if [ -x "$GCC_BIN/arm-none-eabi-gcc" ]; then
+	export PATH="$GCC_BIN:$PATH"
+fi
+
+PROGRAMMER_BIN=$(printf '%s\n' "$HOME"/.local/share/stm32cube/bundles/programmer/*/bin 2>/dev/null | sort -V | tail -n 1)
+if [ -x "$PROGRAMMER_BIN/STM32_Programmer_CLI" ]; then
+	export PATH="$PROGRAMMER_BIN:$PATH"
+fi
+
+build_preset() {
+	local preset="$1"
+	(cd "$FW_DIR" && cmake --preset "$preset" && cmake --build --preset "$preset")
+}
+
+build_flash_loader() {
+	(cd "$FW_DIR" && cmake --preset Debug && cmake --build --preset Debug --target EFES_FlashLoader)
+}
+
+generate_assets() {
+	make -C "$SCRIPTS_DIR"
+}
+
+generate_fonts() {
+	local py="$SCRIPTS_DIR/SymbolsGeneration/.venv/bin/python"
+	if [ ! -x "$py" ]; then
+		py="python3"
+	fi
+	"$py" "$SCRIPTS_DIR/FontGeneration/generate_font.py"
+}
+
+flash_assets() {
+	if [ ! -f "$ASSETS_BIN" ]; then
+		echo "File asset mancante: $ASSETS_BIN"
+		return 1
+	fi
+	if ! command -v STM32_Programmer_CLI >/dev/null 2>&1; then
+		echo "STM32_Programmer_CLI non trovato"
+		return 1
+	fi
+	if ! build_flash_loader; then
+		return 1
+	fi
+	STM32_Programmer_CLI -c port=SWD \
+		-w "$ASSETS_BIN" 0x90000000 \
+		-el "$LOADER" && \
+	STM32_Programmer_CLI -c port=SWD -rst
+}
+
+clean_preset() {
+	local preset="$1"
+	read -rp "Cancellare build/$preset? [y/N] " answer
+	case "$answer" in
+		y|Y|yes|YES)
+			rm -rf "$FW_DIR/build/$preset"
+			;;
+		*)
+			echo "Annullato"
+			;;
+	esac
+}
+
+print_menu() {
+	cat <<'EOF'
+========================================
+ EFES - comandi rapidi
+========================================
+ 1) Compila firmware Debug
+ 2) Compila firmware Release
+ 3) Compila FlashLoader
+ 4) Genera asset flash esterna
+ 5) Compila FlashLoader e carica asset in flash esterna
+ 6) Genera asset e carica in flash esterna
+ 7) Genera font
+ 8) Pulisci build Debug
+ 9) Pulisci build Release
+ 0) Esci
+EOF
+}
+
+run_choice() {
+	case "$1" in
+		1) build_preset Debug ;;
+		2) build_preset Release ;;
+		3) build_flash_loader ;;
+		4) generate_assets ;;
+		5) flash_assets ;;
+		6) generate_assets && flash_assets ;;
+		7) generate_fonts ;;
+		8) clean_preset Debug ;;
+		9) clean_preset Release ;;
+		0) return 2 ;;
+		*) echo "Scelta non valida"; return 1 ;;
+	esac
+}
+
+print_help() {
+	cat <<'EOF'
+Uso: ./efes [opzione]
+
+Senza opzioni apre il menu interattivo.
+
+Opzioni:
+  --debug          Compila firmware Debug
+  --release        Compila firmware Release
+  --loader         Compila il FlashLoader
+  --assets         Genera gli asset della flash esterna
+  --flash-assets   Compila il FlashLoader e carica gli asset già generati
+  --asset-flash    Genera gli asset e li carica in flash esterna
+  --fonts          Genera i font
+  --clean-debug    Pulisce la build Debug
+  --clean-release  Pulisce la build Release
+  -h, --help       Mostra questo help
+EOF
+}
+
+if [ $# -gt 0 ]; then
+	case "$1" in
+		--debug|debug) build_preset Debug ;;
+		--release|release) build_preset Release ;;
+		--loader|loader) build_flash_loader ;;
+		--assets|assets) generate_assets ;;
+		--flash-assets|flash-assets) flash_assets ;;
+		--asset-flash|assets-flash) generate_assets && flash_assets ;;
+		--fonts|fonts) generate_fonts ;;
+		--clean-debug|clean-debug) clean_preset Debug ;;
+		--clean-release|clean-release) clean_preset Release ;;
+		-h|--help|help)
+			print_help
+			exit 0
+			;;
+		*)
+			print_help
+			exit 1
+			;;
+	esac
+	exit $?
+fi
+
+while true; do
+	echo
+	print_menu
+	read -rp "Scelta: " choice || exit 0
+	run_choice "$choice"
+	status=$?
+	if [ $status -eq 2 ]; then
+		break
+	fi
+	if [ $status -ne 0 ]; then
+		echo
+		echo "Operazione terminata con errore"
+	fi
+	echo
+	read -rp "Premi INVIO per continuare..." _ || break
+done

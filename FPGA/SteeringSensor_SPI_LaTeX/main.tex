@@ -44,7 +44,7 @@
 \begin{document}
 {\small\bfseries\color{teal} EFES / STEERING SENSOR}\par
 {\LARGE\bfseries Specifica SPI di calibrazione}\par
-{\small\color{muted} Procedura concordata. Opcode, codifica, CRC e temporizzazione sul filo in bozza.}\par
+{\small\color{muted} Procedura e architettura STM32 concordate. Formati e CRC accettati come base; frequenza 1.3125 MHz, un byte di attesa, tempi di risposta slave da garantire in VHDL.}\par
 
 \sectionline{Indice dei comandi}
 {\small
@@ -56,10 +56,13 @@
 
 \sectionline{Regole di scambio}
 {\small
-STM32 master, FPGA slave, SPI3. Una transazione va da \code{CS} basso a \code{CS} alto. Proposta sul filo: mode~0, parole da 8~bit, MSB first, campi multibyte little-endian e interi con segno in complemento a due. \par
+STM32 master, FPGA slave, SPI3. Una transazione va da \code{CS} basso a \code{CS} alto. Formato sul filo: mode~0, parole da 8~bit, MSB first, frequenza SPI 1.3125 MHz per il primo banco, campi multibyte little-endian e interi con segno in complemento a due. \par
 \textbf{Comandi senza risposta} — MISO ignorato. L’FPGA verifica lunghezza e CRC alla chiusura di \code{CS}. \par
 \textbf{Comandi con risposta} — l’FPGA verifica la richiesta con \code{CS} basso. Il master invia un byte \code{00} di attesa e poi altri \code{00} per leggere MISO prima di rialzare \code{CS}. Le lunghezze MISO indicano i soli byte utili. \par
-\textbf{CRC} — \code{[CRC]} occupa 2 B little-endian e copre tutto il messaggio, dall’opcode all’ultimo dato. Il campo CRC e i byte di attesa e di clock sono esclusi. Profilo in bozza CRC-16/IBM-3740, polinomio \code{1021}, init \code{FFFF}, XOR finale \code{0000}, riflessione disattivata. Il vettore \code{123456789} produce \code{29B1}. \par
+\textbf{CRC} — \code{[CRC]} occupa 2 B little-endian e copre tutto il messaggio, dall’opcode all’ultimo dato. Il campo CRC e i byte di attesa e di clock sono esclusi. CRC-16/IBM-3740, polinomio \code{1021}, init \code{FFFF}, XOR finale \code{0000}, riflessione disattivata. Il vettore \code{123456789} produce \code{29B1}. \par
+\textbf{Errori e ritrasmissioni} — KO dell’FPGA o uso errato della libreria portano subito a \code{Error_Handler()}. Con CRC errato su un comando con risposta si ritrasmette fino a 3 volte dopo il primo invio (4 tentativi totali), poi \code{Error_Handler()}; sui comandi senza risposta la trasmissione non è verificabile. \par
+\textbf{Esito 03 RESEND} — richiesta ricevuta male: l’FPGA risponde nel layout normale del comando con esito \code{03}, campi restanti a zero e CRC valido; per \code{READ_CALIB} usa la forma corta \code{[06][03][CRC]}. Lo STM32 ritrasmette come per CRC errato. \par
+\textbf{Timeout} — non c’è un timeout aggiuntivo per i comandi che rispondono nella stessa transazione: opcode o CRC non validi seguono la regola di ritrasmissione. Il timeout di 100 ms vale solo per le interrogazioni di stato. \par
 \textbf{Esiti} — \code{00} Completato (OK), \code{01} In corso, \code{02} Errore (KO).
 \textbf{Tipi} — \code{u8}/\code{i8} 1 B, \code{u16} 2 B, \code{i32} 4 B.}
 
@@ -129,14 +132,15 @@ Offset di zero, 4 B & \code{i32} in radianti $\times 2^{16}$, stessa scala del C
 STOP\_CALIB\hphantom{xxxx} MOSI\quad 03 93 D1 00\quad 00 00 00 00 00 00\\
 \hphantom{STOP\_CALIBxxxx} MISO\quad -- -- -- --\quad 03 00 68 01 BE 8D
 \end{quote}
-\textbf{Timeout STM32} — dopo \code{CAPTURE_ZERO}, \code{UPLOAD_FIT} o \code{LOAD_CALIBRATION}, chiamare \code{Error_Handler()} se entro 100 ms manca un esito valido e definitivo.\par
-\textbf{Da verificare prima del banco} — byte di attesa sullo slave VHDL, frequenza e timeout SPI, precisione dei coefficienti, riavvio indipendente FPGA e comando del generatore per la passata simulata. I comandi per leggere gli angoli durante l’uso normale sono fuori da questa specifica.\par
+\textbf{Timeout STM32} — interrogare \code{READ_ZERO_STATUS} o \code{READ_CALIBRATION_STATUS} a intervalli regolari, personalizzabili per caso; chiamare \code{Error_Handler()} se entro 100 ms dall’invio di \code{CAPTURE_ZERO}, \code{UPLOAD_FIT} o \code{LOAD_CALIBRATION} manca un esito valido e definitivo. Il limite di 6 s della passata è indipendente; i comandi con risposta nella stessa transazione non hanno un timeout aggiuntivo.\par
+\textbf{Da garantire prima del banco} — lo slave VHDL deve rispettare la frequenza di 1.3125 MHz e un byte \code{00} di attesa; restano da definire la codifica numerica sull’FPGA e il comando del generatore per la passata simulata. Un riavvio indipendente dell’FPGA è rilevato da un comando normale che torna KO e porta a \code{Error_Handler()}. I comandi per leggere gli angoli durante l’uso normale saranno definiti più avanti.\par
 {\footnotesize\href{https://reveng.sourceforge.io/crc-catalogue/all.htm\#crc.cat.crc-16-ibm-3740}{Profilo CRC RevEng} \quad
 \href{https://www.ti.com/lit/ds/symlink/ads131m04.pdf\#page=36}{Riferimento per i frame SPI · TI ADS131M04, §8.5.1.7}}
 }
 
 \sectionline{Procedura di calibrazione}
-Dal menu \code{Settings > Calibration > Steering Wheel}. La passata si esegue da sinistra a destra.\par\smallskip
+Dal menu \code{Settings > Calibration > Steering Wheel} l’app chiede conferma prima di iniziare. La schermata mostra le fasi \textbf{Zero} e \textbf{Position Sweep}, con la fase attiva evidenziata, il volante a sinistra, le istruzioni a destra e le informazioni aggiuntive in basso: in Position Sweep il volante parte a circa $-45^\circ$ con freccia verso sinistra, poi dopo \code{START\_CALIB} e l’attesa di un periodo viene animato verso $+45^\circ$ con freccia verso destra e il tempo massimo fornito dalla libreria. La passata si esegue da sinistra a destra.
+\par\smallskip
 {\normalsize
 \rowcolors{2}{wash}{white}
 \renewcommand{\arraystretch}{1.27}
@@ -145,24 +149,25 @@ Dal menu \code{Settings > Calibration > Steering Wheel}. La passata si esegue da
 Fase & Comandi STM32 & Note \\
 \midrule
 Avvio & \seq{08 LOAD\_CALIBRATION\newline 09 READ\_CALIBRATION\_STATUS} &
-Se c’è un set completo, caricarlo e verificare stato, CRC e offset restituiti. Altrimenti eseguire la procedura completa. Prima di un set valido, l’FPGA inibisce gli angoli assoluti. \\
+Con un set valido, \code{Set} lo copia in RAM e invia \code{LOAD\_CALIBRATION} in polling senza DMA, perché avviene durante l’init; al ritorno l’FPGA deve essere pronta, altrimenti \code{Error\_Handler()}. Verificare stato, CRC e offset restituiti. Altrimenti procedura completa. Prima di un set valido l’FPGA inibisce gli angoli assoluti. \\
 Zero & \seq{01 CAPTURE\_ZERO\newline 05 READ\_ZERO\_STATUS} &
-Inserire il perno e premere OK. Attendere l’esito OK di \code{01}, poi rimuovere il perno. \\
+Inserire il perno e premere OK. Attendere l’esito OK di \code{01}. KO o timeout portano a \code{Error\_Handler()}. \\
 Passata & \seq{02 START\_CALIB} &
-Alla battuta sinistra premere OK. Attendere un periodo di campionamento, circa 16,7 ms a 60 Hz. Al via della UI girare fino alla battuta destra. \\
+Con il volante alla battuta sinistra premere OK. Attendere un periodo di campionamento, circa 16,7 ms a 60 Hz. Al via della UI girare fino alla battuta destra. \\
 Fine passata & \seq{03 STOP\_CALIB} &
-Premere OK alla battuta destra. La risposta nella stessa transazione contiene OK e il conteggio \code{N}, oppure KO e \code{N=0}. \\
+Premere OK alla battuta destra. La risposta nella stessa transazione contiene OK e il conteggio \code{N}, oppure KO e \code{N=0}. KO porta a \code{Error\_Handler()}. \\
 Lettura e fit & \seq{06 READ\_CALIB} &
 Verificare il CRC dell’intera risposta e il conteggio. Servono almeno 120 acquisizioni valide ed entrambi i fit validi. Scartare salti oltre 30° tra campioni consecutivi su un qualsiasi die. \\
 Attivazione & \seq{07 UPLOAD\_FIT\newline 09 READ\_CALIBRATION\_STATUS} &
-Accettare con stato OK e CRC del set corrispondente. Conservare fit, verso e zeri. Fino a tre ritrasmissioni dopo il primo invio se il CRC del set differisce. \\
-Interruzione & \seq{04 ABORT\_CALIB} &
-Con Indietro o dopo 6 s nominali senza conferma della seconda battuta, annullare la passata. Se arriva un campione oltre i 360 prima di \code{STOP_CALIB}, l’FPGA invalida il buffer e restituisce KO a \code{STOP_CALIB}. \\
+Accettare con stato OK e CRC del set corrispondente. Conservare fit, verso e zeri. CRC del set diverso: ritrasmissione secondo la regola; KO o errore persistente portano a \code{Error\_Handler()}. \\
+Timeout passata & \seq{04 ABORT\_CALIB} &
+Dopo 6 s nominali senza conferma della seconda battuta la libreria se ne accorge da sola, invia \code{ABORT\_CALIB} e chiude il tentativo come fallito (\code{sweep time expired}), senza richiedere OK. L’utente non può annullare la procedura. Se arriva un campione oltre i 360 prima di \code{STOP\_CALIB}, l’FPGA invalida il buffer e \code{STOP\_CALIB} risponde KO. \\
 \bottomrule
 \end{tabularx}
 \rowcolors{2}{white}{white}
 \par\smallskip
-\textbf{Controllo dei 30° su STM32.} Per ogni die si correggono due campioni consecutivi e si confrontano i vettori risultanti. Con $D=x_1x_2+y_1y_2$ e $C=|x_1y_2-y_1x_2|$, si scarta la passata se $D\leq 0$ oppure $C>D\tan(30^\circ)$. Il controllo non richiede \code{atan2}. Si conclude all’ultimo campione acquisito. I due estremi fisici sono confermati dall’operatore.
+\textbf{Controllo dei 30° su STM32.} Per ogni die si correggono due campioni consecutivi e si confrontano i vettori risultanti. Con $D=x_1x_2+y_1y_2$ e $C=|x_1y_2-y_1x_2|$, si scarta la passata se $D\leq 0$ oppure $C>D\tan(30^\circ)$. Il controllo non richiede \code{atan2}. Si conclude all’ultimo campione acquisito. I due estremi fisici sono confermati dall’operatore.\par
+\textbf{Esito e retry.} L’esito è mostrato nella schermata di calibrazione, non nel Banner. Successo: \textbf{Calibration Complete} in verde con la sola opzione Exit. Fallimento: \textbf{Calibration Failed} in rosso con il motivo e le opzioni affiancate Exit e Retry, selezionabili con LEFT/RIGHT e confermate con OK. Motivi: troppi pochi campioni, salto oltre il limite, fit non valido, \code{sweep time expired}. Retry rifà solo Position Sweep mantenendo lo zero già acquisito sull’FPGA; Exit torna alla voce di menu da cui si era entrati. \code{Get} è valido solo dopo un \code{Set} riuscito o una calibrazione completa: senza set valido è uso errato e porta a \code{Error\_Handler()}. La struct di calibrazione contiene \code{isValid}; App salverà il set nel RingBuffer in una fase successiva e, se \code{isValid} è falso, chiederà la calibrazione, altrimenti passerà il set a \code{Set}.
 }
 \newpage
 {\small\bfseries\color{teal} EFES / STEERING SENSOR}\par
@@ -224,15 +229,15 @@ Da \code{Settings > Calibration > Steering Wheel}. La passata va dalla battuta s
   \node[action] (pin) at (2.8,-0.85) {Inserisci il perno dello zero\\e premi OK};
   \node[spi command] (capture) at (2.8,-2.05) {\code{01 CAPTURE_ZERO}};
   \node[decision] (zero) at (2.8,-3.9) {\scriptsize\code{05 READ_ZERO_STATUS}};
-  \node[discard] (zeroerror) at (6.6,-3.9) {Tentativo scartato};
+  \node[discard] (zeroerror) at (6.6,-3.9) {Error\_Handler};
   \node[action] (left) at (2.8,-6.2) {Togli il perno, gira fino alla\\battuta sinistra e premi OK};
   \node[spi command] (start) at (2.8,-7.45) {\code{02 START_CALIB}};
   \node[action, text width=55mm] (move) at (2.8,-8.7) {Aspetta almeno un sampl, poi comunica\\ a User di girare fino alla battuta destra};
   \node[decision] (deadline) at (2.8,-10.4) {User indica\\arrivo entro MAX\_PERIOD?};
   \node[spi command, text width=26mm] (abort) at (6.8,-10.4) {\code{04 ABORT_CALIB}};
-  \node[discard] (abortend) at (6.8,-11.6) {Tentativo scartato};
+  \node[discard] (abortend) at (6.8,-11.6) {Calibration Failed\\sweep time expired\\Exit / Retry};
   \node[decision] (stopresult) at (2.8,-12.55) {\scriptsize\code{03 STOP_CALIB}};
-  \node[discard] (stoperror) at (6.6,-12.55) {Tentativo scartato};
+  \node[discard] (stoperror) at (6.6,-12.55) {Error\_Handler};
   \node[connector] (saved) at (2.8,-14.2) {A\\N campioni salvati};
 
   \draw[flow] (pin) -- (capture);
@@ -252,12 +257,12 @@ Da \code{Settings > Calibration > Steering Wheel}. La passata va dalla battuta s
 
   \node[connector] (resume) at (11.4,-0.85) {A\\N campioni salvati};
   \node[decision] (transfer) at (11.4,-3.0) {{\scriptsize\code{06 READ_CALIB}}\\CRC e conteggio\\validi?};
-  \node[discard] (transfererror) at (16.15,-3.0) {Tentativo scartato\\KO o N errato};
+  \node[discard] (transfererror) at (16.15,-3.0) {Error\_Handler\\KO o tentativi esauriti};
   \node[decision] (minimum) at (11.4,-5.95) {Almeno 120\\campioni validi?};
-  \node[discard] (toofew) at (16.15,-5.95) {Tentativo scartato};
+  \node[discard] (toofew) at (16.15,-5.95) {Calibration Failed\\pochi campioni\\Exit / Retry};
   \node[action] (fit) at (11.4,-7.65) {Calcola i due fit e controlla i\\salti tra campioni consecutivi};
   \node[decision] (checkfit) at (11.4,-9.45) {Due fit validi e\\salti $\leq 30^\circ$?};
-  \node[discard] (fiterror) at (16.15,-9.45) {Tentativo scartato};
+  \node[discard] (fiterror) at (16.15,-9.45) {Calibration Failed\\fit o salti non validi\\Exit / Retry};
   \node[spi command] (upload) at (11.4,-11.2) {\code{07 UPLOAD_FIT}};
   \node[decision, aspect=1.6, text width=38mm] (confirmed) at (11.4,-13.5) {{\scriptsize\code{09 READ_CALIBRATION_STATUS}}\\Set confermato?};
   \node[action] (record) at (11.4,-15.85) {Conserva fit, verso\\e offset di zero A e B};
@@ -265,7 +270,7 @@ Da \code{Settings > Calibration > Steering Wheel}. La passata va dalla battuta s
 
   \draw[flow] (resume) -- (transfer);
   \draw[flow] (transfer.west) -- (8.78,-3.0) |- (transfer.north west);
-  \node[branch, rotate=90] at (8.58,-2.55) {CRC errato};
+  \node[branch, rotate=90] at (8.58,-2.55) {CRC errato (max 3)};
   \draw[flow] (transfer) -- (transfererror);
   \draw[flow] (transfer) -- node[branch, right] {OK} (minimum);
   \draw[flow] (minimum) -- node[branch, above] {No} (toofew);
@@ -276,12 +281,13 @@ Da \code{Settings > Calibration > Steering Wheel}. La passata va dalla battuta s
   \draw[flow] (upload) -- (confirmed);
   \draw[flow] (confirmed.west) -- (8.6,-13.5) |- (confirmed.north west);
   \node[branch, rotate=90] at (8.4,-13.05) {In corso};
-  \draw[flow] (confirmed.east) -- node[branch, above] {KO o set diverso} (16.15,-13.5) |- (upload.east);
+  \draw[flow] (confirmed.east) -- node[branch, above] {CRC set diverso (max 3)} (16.15,-13.5) |- (upload.east);
   \draw[flow] (confirmed) -- node[branch, right] {OK} (record);
   \draw[flow] (record) -- (ready);
 \end{tikzpicture}
 \end{center}
 \small
-\textbf{Durante la passata} — 60 Hz, un’acquisizione ogni 16,7 ms, massimo 360 acquisizioni. Se arriva un campione oltre capacità, \code{STOP_CALIB} risulta KO. Il tasto Indietro annulla la procedura.\par
+\textbf{Durante la passata} — 60 Hz, un’acquisizione ogni 16,7 ms, massimo 360 acquisizioni. Se arriva un campione oltre capacità, \code{STOP_CALIB} risulta KO. L’utente non può annullare la procedura; alla scadenza la libreria invia \code{ABORT_CALIB} e mostra l’esito fallito. KO dell’FPGA e CRC ancora errato dopo i tentativi portano a \code{Error\_Handler()}.\par
 \textbf{Conferma del set} — con stato OK, confrontare \code{calib_crc} con il CRC dei fit inviati (versi inclusi) e degli zeri restituiti.
+\textbf{Esito e retry} — Calibration Complete in verde con Exit; Calibration Failed in rosso con motivo e opzioni affiancate Exit/Retry (LEFT/RIGHT per selezionare, OK per confermare). Retry rifà solo Position Sweep mantenendo lo zero; Exit torna alla voce di menu precedente.
 \end{document}

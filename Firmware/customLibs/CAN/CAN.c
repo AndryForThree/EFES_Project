@@ -4,7 +4,9 @@
 #include <string.h>
 
 // Debug only: inject fixed frames so the CAN page can be tested without a bus
+#ifndef CAN_SIMULATE
 #define CAN_SIMULATE	1
+#endif
 
 _Noreturn void Error_Handler(void);
 
@@ -194,34 +196,40 @@ static void simulate_frame(uint32_t id, const uint8_t* data, uint8_t length_byte
 	record_frame(&frame, is_tx);
 }
 
-// Fixed frames every 250 ms: a road feedback, a steering request and one unknown id
+// Road feedback at 100 Hz, plus one unknown id every 250 ms for the CAN page
+#define CAN_SIMULATE_PERIOD_MS			10
+#define CAN_SIMULATE_UNKNOWN_PERIOD_MS	250
+
 static void simulate_rx(void) {
 	static uint32_t next_ms;
+	static uint32_t unknown_next_ms;
 	static uint8_t tick;
 
-	if ((int32_t)(HAL_GetTick() - next_ms) < 0) {
+	const uint32_t now = HAL_GetTick();
+	if ((int32_t)(now - next_ms) < 0) {
 		return;
 	}
-	next_ms = HAL_GetTick() + 250;
+	next_ms = now + CAN_SIMULATE_PERIOD_MS;
 	tick++;
 
 	int16_t angle = (int16_t)(tick * 7 % 200) - 100;
 	uint16_t speed = 30 + tick % 50;
-	uint8_t road[5] = {
+	// bit 0 actuator fault, bit 1 interlock OK, bit 2 speed valid, bit 4 position valid
+	// byte 5-6: motor voltage in decivolt (12.0 V)
+	uint16_t motor_decivolt = 120;
+	uint8_t road[7] = {
 		(uint8_t)(angle & 0xFF), (uint8_t)((angle >> 8) & 0xFF),
 		(uint8_t)(speed & 0xFF), (uint8_t)((speed >> 8) & 0xFF),
-		(uint8_t)(tick & 1)
+		0x16,
+		(uint8_t)(motor_decivolt & 0xFF), (uint8_t)((motor_decivolt >> 8) & 0xFF)
 	};
 	simulate_frame(0x110, road, sizeof(road), false);
 
-	int16_t target = (int16_t)(tick * 5 % 300) - 150;
-	uint8_t steering[3] = {
-		(uint8_t)(target & 0xFF), (uint8_t)((target >> 8) & 0xFF), 1
-	};
-	simulate_frame(0x100, steering, sizeof(steering), true);
-
-	uint8_t unknown[8] = { 0xDE, 0xAD, 0xBE, 0xEF, tick, 0x02, 0x03, 0x04 };
-	simulate_frame(0x2A5, unknown, sizeof(unknown), false);
+	if ((int32_t)(now - unknown_next_ms) >= 0) {
+		unknown_next_ms = now + CAN_SIMULATE_UNKNOWN_PERIOD_MS;
+		uint8_t unknown[8] = { 0xDE, 0xAD, 0xBE, 0xEF, tick, 0x02, 0x03, 0x04 };
+		simulate_frame(0x2A5, unknown, sizeof(unknown), false);
+	}
 }
 #endif
 

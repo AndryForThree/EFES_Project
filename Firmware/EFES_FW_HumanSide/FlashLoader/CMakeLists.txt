@@ -20,13 +20,17 @@ add_executable(EFES_FlashLoader EXCLUDE_FROM_ALL
     "${firmware_dir}/Core/Src/stm32g4xx_hal_msp.c"
     "${firmware_dir}/customLibs/FLASH/W25Q32_flash.c"
     "${firmware_dir}/customLibs/SPI/SPI-Master.c"
+    "${firmware_dir}/customLibs/LEDS/LEDS.c"
+    "${firmware_dir}/customLibs/LED_HumanSide/LED_HumanSide.c"
+    "${firmware_dir}/customLibs/ST7789/st7789_transport.c"
+    "${firmware_dir}/../customLibs/PWM/PWM.c"
 )
 set_target_properties(EFES_FlashLoader PROPERTIES SUFFIX ".stldr")
 get_target_property(humanside_includes ${CMAKE_PROJECT_NAME} INCLUDE_DIRECTORIES)
 target_include_directories(EFES_FlashLoader PRIVATE ${humanside_includes})
 target_compile_definitions(EFES_FlashLoader PRIVATE
     ASSET_PACKAGE_BYTES=${package_bytes}
-    W25Q32_FLASH_MAX_SCK_KHZ=5000
+    W25Q32_FLASH_MAX_SCK_KHZ=20000
 )
 target_compile_options(EFES_FlashLoader PRIVATE -Os)
 target_link_libraries(EFES_FlashLoader PRIVATE STM32_Drivers)

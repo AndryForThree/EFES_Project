@@ -7,7 +7,7 @@
 // Page customization
 // =======================================================================
 
-#define SETTINGS_VISIBLE_ITEMS	6U
+#define SETTINGS_VISIBLE_ITEMS	5U
 #define SETTINGS_ROW_HEIGHT		31U
 #define SETTINGS_ROW_HEIGHT_PX	27U
 #define SETTINGS_LIST_Y			52U

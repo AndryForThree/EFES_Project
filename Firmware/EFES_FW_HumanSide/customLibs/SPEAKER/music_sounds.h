@@ -44,10 +44,9 @@ typedef struct {
 typedef struct {
 	FlashAssetId asset_id;
 	uint32_t sample_count;
-	uint32_t sample_rate_hz;
 } music_mono_t;
 
-#define MUSIC_SYNTH_COUNT	MUSIC_SOUND_STARTUP
+#define MUSIC_SYNTH_COUNT	MUSIC_SOUND_ERROR
 #define MUSIC_PCM_COUNT		(MUSIC_SOUND_COUNT - MUSIC_SYNTH_COUNT)
 
 extern const music_sound_t music_sounds[MUSIC_SYNTH_COUNT];

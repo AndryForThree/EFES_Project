@@ -139,6 +139,9 @@ bool ADC_readOnce(ADC_Signal* signal, ADC_Sample* sample) {
 
 	// Discard the first sequence because the first conversion after idle can be wrong
 	for (uint32_t i = 0; i < 2; i++) {
+		if (	HAL_ADCEx_InjectedStart(adc) != HAL_OK	) {	// Start a software triggered conversion
+			return false;
+		}
 		if (	HAL_ADCEx_InjectedPollForConversion(adc, ADC_READ_TIMEOUT_MS) != HAL_OK	) {	// Wait for the sequence to finish
 			HAL_ADCEx_InjectedStop(adc);
 			if (adc->Instance == ADC1) {

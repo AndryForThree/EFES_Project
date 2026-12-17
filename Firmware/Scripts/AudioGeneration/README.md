@@ -47,12 +47,13 @@ si occupa soltanto di sintetizzare e quantizzare le voci.
 | Asset | Sorgente | Durata | Byte PCM |
 | --- | --- | --- | --- |
 | `SBW_STARTUP_AUDIO`, ID 5 | Preset Accoglienza lenta in `audio.json` | 3400 ms | 163200 |
-| `SBW_ERROR_AUDIO`, ID 6 | `source/SBW_ERROR.wav` | Circa 3271 ms | 157024 |
+| `SBW_ERROR_AUDIO`, ID 14 | `source/SBW_ERROR.wav` | 2874 ms | 137972 |
+| `SBW_WARNING_AUDIO`, ID 15 | `source/SBW_WARNING.wav` | 1635 ms | 78496 |
 
 Il preset di startup mantiene frequenze, ingressi, ampiezze e inviluppi originali.
-I beep operativi sono sintetizzati direttamente dalla libreria Music nel C;
-questo generatore non li modifica. La preparazione del WAV di errore non cambia
-il suono scelto dal firmware.
+Error e warning includono beep e voce nel WAV; gli altri beep operativi sono
+sintetizzati direttamente dalla libreria Music nel C e questo generatore non li
+modifica.
 
 Il vecchio slot con intestazione EFMA e indirizzo fisso non viene più generato.
 Il firmware attuale usa ancora quell'indirizzo; la lettura del nuovo catalogo

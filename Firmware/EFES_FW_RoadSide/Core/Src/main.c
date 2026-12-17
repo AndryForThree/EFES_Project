@@ -27,6 +27,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "EFES_ADC.h"
+#include "CAN.h"
+#include "DRV8874.h"
+#include "App.h"
 
 /* USER CODE END Includes */
 
@@ -97,14 +100,19 @@ int main(void)
   MX_ADC2_Init();
   MX_TIM2_Init();
   MX_TIM3_Init();
+  MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-	// Arm the ADC before TIM2 starts issuing sample triggers
-	ADC_init(&hadc1);
-	ADC_init(&hadc2);
+	// ADC1 rank 3 holds VREFINT
+	ADC_init(&hadc1, ADC_RANK_3);
+	ADC_init(&hadc2, ADC_RANK_3);
 	ADC_start(&hadc1);
-	if (HAL_TIM_Base_Start(&htim2) != HAL_OK) {
+	ADC_start(&hadc2);
+	if (	HAL_TIM_Base_Start(&htim2) != HAL_OK	||	// 1 kHz control loop
+			HAL_TIM_Base_Start(&htim4) != HAL_OK) {	// 100 Hz motor supply monitor
 		Error_Handler();
 	}
+	CAN_Init(&hfdcan1);
+	App_Init();
 
   /* USER CODE END 2 */
 
@@ -115,6 +123,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+	App_Process();
   }
   /* USER CODE END 3 */
 }
@@ -167,6 +176,12 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef* adc) {
 	ADC_conversionComplete(adc);
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+	if (GPIO_Pin == DRV8874_FAULT_PIN) {
+		App_faultInterrupt();
+	}
 }
 
 /* USER CODE END 4 */

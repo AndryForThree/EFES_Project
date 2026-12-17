@@ -314,6 +314,7 @@ void button_timerElapsedISR (void) {
 					if (isCurrentlyPressed) {
 						buttons[buttonID].long_press_defined = false;
 						buttons[buttonID].long_press_cnt = 0;
+						button_setEvent(buttonID, BUTTON_PRESS);
 
 					// If the new state is RELASED, generate a SHORT_PRESS event ONLY if the 
 					// long press event was not already defined (basically the button was relased

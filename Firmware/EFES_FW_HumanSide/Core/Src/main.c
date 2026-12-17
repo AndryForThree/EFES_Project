@@ -41,6 +41,7 @@
 #include "FlashRingManager.h"
 #include "W25Q32_flash.h"
 #include "LEDS.h"
+#include "LED_HumanSide.h"
 #include "CAN.h"
 
 /* USER CODE END Includes */
@@ -82,17 +83,16 @@ void SystemClock_Config(void);
   * @retval int
   */
 int main(void)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
 {
 
-  /* USER CODE BEGpN 1 */
+  /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-   HAL_Init();
+  HAL_Init();
 
   /* USER CODE BEGIN Init */
 
@@ -116,25 +116,20 @@ int main(void)
   MX_SPI2_Init();
   MX_SPI3_Init();
   MX_USART1_UART_Init();
-  // MX_ADC2_Init();	// TODO: riattivare quando la libreria ADC e' allineata al pinout
+  MX_ADC2_Init();
   MX_TIM16_Init();
   MX_TIM17_Init();
-	MX_TIM2_Init();
-	MX_TIM3_Init();
-  // MX_ADC1_Init();	// TODO: ADC1 non e' ancora presente nei sorgenti generati
+  MX_TIM2_Init();
+  MX_TIM3_Init();
+  MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
-	// TODO: riattivare quando la libreria ADC e' allineata alle firme attuali
-	// ADC_init(&hadc1);
-	// ADC_init(&hadc2);
-
-	// Seed the reference used by the 12 V monitor
-	// ADC_Sample reference;
-	// if (!ADC_readOnce(&hadc1, ADC_CHANNEL_VREFINT, &reference)) {
-	// 	Error_Handler();
-	// }
+	// ADC1 rank 1 holds VREFINT, ADC2 rank 1 holds the scaled 12 V supply
+	ADC_init(&hadc1, ADC_RANK_1);
+	ADC_init(&hadc2, ADC_RANK_1);
 
 	SPI_init(SPI1, false, false, false);
 	LEDS_init();
+	LED_HumanSide_init();
   if (ST7789_Init() != ST7789_OK) {
     Error_Handler();
   }
@@ -142,11 +137,11 @@ int main(void)
   UI_Init();
 
 	CAN_Init(&hfdcan1);
-	App_Init();
-	// Initialize the Flash 
+	// Initialize the Flash before App_Init, so persistent data can be loaded at startup
 	W25Q32_init();
 	FlashAssetManager_init();
 	music_init();
+	App_Init();
 
   /* USER CODE END 2 */
 
@@ -161,6 +156,7 @@ int main(void)
 	FlashAssetManager_process();
 	FlashRingManager_process();
 	music_process();
+	LED_HumanSide_process();
 	LEDS_process();
 
 	// Let the display use SPI1 after the LED frame has been latched
@@ -202,7 +198,7 @@ void SystemClock_Config(void)
 
   /** Configure the main internal regulator output voltage
   */
-  HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1_BOOST);
+  HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1);
 
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
@@ -215,7 +211,7 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.PLL.PLLN = 42;
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
   RCC_OscInitStruct.PLL.PLLQ = RCC_PLLQ_DIV2;
-  RCC_OscInitStruct.PLL.PLLR = RCC_PLLR_DIV2;
+  RCC_OscInitStruct.PLL.PLLR = RCC_PLLR_DIV4;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
@@ -230,7 +226,7 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV4;
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4) != HAL_OK)
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
   {
     Error_Handler();
   }

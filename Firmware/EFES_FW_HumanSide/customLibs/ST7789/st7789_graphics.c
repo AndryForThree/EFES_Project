@@ -1004,14 +1004,13 @@ ST7789_Result ST7789_DrawSteeringWheel(uint16_t x, uint16_t y, uint16_t diameter
 	return ST7789_OK;
 }
 
-ST7789_Result ST7789_DrawAsset(uint16_t x, uint16_t y, GraphicAssetId asset,
+ST7789_Result ST7789_DrawAsset(uint16_t x, uint16_t y, const GraphicAsset *info,
 								int16_t angle_deci_deg, uint16_t background)
 {
 	ST7789_GraphicsReady();
-	if ((unsigned)asset == ASSET_INVALID || (unsigned)asset >= ASSET_COUNT) {
+	if (info == NULL) {
 		Error_Handler();
 	}
-	const GraphicAsset *info = &Assets[asset];
 	uint16_t side = Max(info->width, info->height);
 	if (!OnScreen(x, y) || side > ST7789_WIDTH - x || side > ST7789_HEIGHT - y) {
 		Error_Handler();
@@ -1029,7 +1028,7 @@ ST7789_Result ST7789_DrawAsset(uint16_t x, uint16_t y, GraphicAssetId asset,
 }
 
 /* Monochrome symbols reuse the asset alpha and ignore its original palette */
-ST7789_Result ST7789_DrawSymbol(uint16_t x, uint16_t y, GraphicAssetId asset,
+ST7789_Result ST7789_DrawSymbol(uint16_t x, uint16_t y, const GraphicAsset *asset,
 								uint16_t color, uint16_t background)
 {
 	ST7789_DrawAsset(x, y, asset, 0, background);

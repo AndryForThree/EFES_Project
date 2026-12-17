@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 void UI_Init				(void);
+void UI_SkipStartup			(void);
 void UI_Process				(void);
 bool UI_NeedsProcess		(void);
 void UI_RequestRefreshISR	(void);

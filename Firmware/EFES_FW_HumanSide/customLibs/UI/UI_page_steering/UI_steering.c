@@ -2,17 +2,18 @@
 #include "st7789.h"
 #include <stdio.h>
 
-enum { 
-	FEEDBACK_LIVE, 
-	FEEDBACK_STALE, 
-	FEEDBACK_FAULT 
+enum {
+	FEEDBACK_VALID,
+	FEEDBACK_INTERLOCK,
+	FEEDBACK_FAULT,
+	FEEDBACK_STALE
 };
 
 enum {
 	RESPONSE_PANELS, RESPONSE_LABELS,
 	RESPONSE_REQUESTED, RESPONSE_ACTUAL, RESPONSE_ACTUAL_UNIT,
 	RESPONSE_STATUS_DOT, RESPONSE_STATUS_TEXT,
-	RESPONSE_GRAPH, RESPONSE_DRIVING_MODE, RESPONSE_FINISH
+	RESPONSE_MOTOR_VOLTAGE, RESPONSE_GRAPH, RESPONSE_DRIVING_MODE, RESPONSE_FINISH
 };
 
 static UI_Graph history_graph;
@@ -67,6 +68,8 @@ typedef struct {
 	bool developer_started;
 	uint32_t render_started_at_ms;
 	UI_DrivingMode driving_mode;
+	int16_t render_target_angle_deci_deg;
+	int16_t drawn_target_angle_deci_deg;
 	char number[16];
 } UI_SteeringContext;
 
@@ -106,7 +109,7 @@ static ST7789_Result WriteAngle(uint16_t x, int angle, uint16_t color)
 bool UI_Steering_Process(const App_View *current, bool draw)
 {
 	UI_Graph_updateHistory(&history_graph, (UI_GraphSample){
-		.values = { current->operating.road_requested_angle_deci_deg, current->road.actual_angle_deci_deg }
+		.values = { *current->operating.road_requested_angle_deci_deg, current->road.actual_angle_deci_deg }
 	}, current->road.valid, HAL_GetTick());
 	if (current->page != response.page) {
 		response.first_frame = true;
@@ -130,9 +133,10 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 			PrepareRender();
 		}
 		response.render_view = *current;
+		response.render_target_angle_deci_deg = *current->operating.road_requested_angle_deci_deg;
 		response.render_started_at_ms = HAL_GetTick();
 		response.developer_started = false;
-		if (!response.first_frame && response.drawn_state.developer_mode && !current->developer_mode) {
+		if (!response.first_frame && response.drawn_state.settings->developer_mode && !current->settings->developer_mode) {
 			UI_Header_startRendering(&response.header, response.page, "STEERING RESPONSE");
 		}
 		if (response.first_frame || response.driving_mode.driving_mode != current->operating.drive_mode) {
@@ -150,28 +154,35 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 	ST7789_Result result = ST7789_OK;
 	const App_View *old = &response.drawn_state;
 	bool first = response.first_frame;
-	if (!state->operating.can_online || !state->road.valid) {
-		response.status = FEEDBACK_FAULT;
-	} else if (state->road.stale) {
+	if ((state->faults & APP_FAULT_ROAD) != 0U) {
 		response.status = FEEDBACK_STALE;
+	} else if ((state->faults & APP_FAULT_INTERLOCK) != 0U) {
+		response.status = FEEDBACK_INTERLOCK;
+	} else if ((state->faults & APP_FAULT_ACTUATOR) != 0U) {
+		response.status = FEEDBACK_FAULT;
 	} else {
-		response.status = FEEDBACK_LIVE;
+		response.status = FEEDBACK_VALID;
 	}
 	bool status_changed = first || response.status != response.drawn_status;
-	bool fault = response.status == FEEDBACK_FAULT;
+	bool fault =	response.status == FEEDBACK_FAULT	||
+					response.status == FEEDBACK_INTERLOCK;
 	uint16_t status_color = STEERING_LIVE_COLOR;
 	uint16_t actual_color = STEERING_ACTUAL_COLOR;
-	const char *status_text = "LIVE";
+	const char *status_text = "VALID";
 	const char *unit = "\xB0";
-	if (fault) {
+	if (response.status == FEEDBACK_FAULT) {
 		status_color = STEERING_FAULT_COLOR;
 		status_text = "FAULT";
+		unit = "";
+	} else if (response.status == FEEDBACK_INTERLOCK) {
+		status_color = STEERING_FAULT_COLOR;
+		status_text = "INTERLOCK OPEN";
 		unit = "";
 	} else if (response.status == FEEDBACK_STALE) {
 		status_color = STEERING_STALE_COLOR;
 		status_text = "STALE";
 	}
-	if (response.status != FEEDBACK_LIVE) {
+	if (response.status != FEEDBACK_VALID) {
 		actual_color = status_color;
 	}
 
@@ -195,8 +206,8 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 			}
 			return false;
 		case RESPONSE_REQUESTED:
-			if (first || state->operating.road_requested_angle_deci_deg != old->operating.road_requested_angle_deci_deg) {
-				result = WriteAngle(8, state->operating.road_requested_angle_deci_deg, STEERING_REQUESTED_COLOR);
+			if (first || response.render_target_angle_deci_deg != response.drawn_target_angle_deci_deg) {
+				result = WriteAngle(8, response.render_target_angle_deci_deg, STEERING_REQUESTED_COLOR);
 			}
 			break;
 		case RESPONSE_ACTUAL:
@@ -217,14 +228,35 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 			break;
 		case RESPONSE_STATUS_DOT:
 			if (status_changed) {
-				result = ST7789_DrawFilledCircle(256, 97, 3, status_color, UI_CARD_BACKGROUND);
+				result = ST7789_DrawFilledCircle(196, 97, 3, status_color, UI_CARD_BACKGROUND);
 			}
 			break;
 		case RESPONSE_STATUS_TEXT:
 			if (status_changed) {
-				result = ST7789_WriteTextField(266, 90, 41,
+				result = ST7789_WriteTextField(206, 90, 101,
 							status_text,
 							STEERING_FONT_STATUS, ST7789_TEXT_RIGHT, status_color, UI_CARD_BACKGROUND);
+			}
+			break;
+		case RESPONSE_MOTOR_VOLTAGE:
+			if (	first								||
+					state->road.valid != old->road.valid	||
+					state->road.motor_voltage_decivolt != old->road.motor_voltage_decivolt	||
+					state->road.motor_supply_low != old->road.motor_supply_low) {
+				uint16_t color = STEERING_TITLE;
+				char text[16] = "MOTOR N/A";
+				if (!state->road.valid) {
+					color = STEERING_STALE_COLOR;
+				} else {
+					snprintf(text, sizeof(text), "MOTOR %u.%u V",
+						(unsigned)state->road.motor_voltage_decivolt / 10U,
+						(unsigned)state->road.motor_voltage_decivolt % 10U);
+					if (state->road.motor_supply_low) {
+						color = STEERING_FAULT_COLOR;
+					}
+				}
+				result = ST7789_WriteTextField(200, 89, 112, text, STEERING_FONT_LABEL,
+							ST7789_TEXT_RIGHT, color, UI_CARD_BACKGROUND);
 			}
 			break;
 		case RESPONSE_GRAPH:
@@ -238,11 +270,11 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 			}
 			break;
 		case RESPONSE_FINISH: {
-			if (state->developer_mode) {
+			if (state->settings->developer_mode) {
 				if (!response.developer_started) {
 					uint32_t elapsed_ms = HAL_GetTick() - response.render_started_at_ms;
 					UI_DeveloperMode_startRendering(&response.developer_mode, elapsed_ms,
-						response.first_frame || !response.drawn_state.developer_mode);
+						response.first_frame || !response.drawn_state.settings->developer_mode);
 					response.developer_started = true;
 				}
 				if (!UI_DeveloperMode_render(&response.developer_mode)) {
@@ -251,6 +283,7 @@ bool UI_Steering_Process(const App_View *current, bool draw)
 			}
 			response.drawn_state = *state;
 			response.drawn_status = response.status;
+			response.drawn_target_angle_deci_deg = response.render_target_angle_deci_deg;
 			response.first_frame = false;
 			response.step = RESPONSE_REQUESTED;
 			response.rendering = false;

@@ -10,12 +10,12 @@
 #include "UI_settings.h"
 #include "st7789.h"
 #include "FlashAssetManager.h"
+#include "UI_asset.h"
 #include "Banner.h"
 
 #define STARTUP_BLUE_MS 1000
 #define STARTUP_BLUE_COLOR 0x001FU
 
-#define STARTUP_ROWS_PER_READ 2
 #define STARTUP_SYMBOL_MS 650
 #define STARTUP_TEXT_MS 1600
 #define STARTUP_FADE_MS 450
@@ -23,46 +23,33 @@
 
 typedef enum {
 	STARTUP_BLUE,
-	STARTUP_OPEN,
-	STARTUP_STREAM,
-	STARTUP_FRAME_END,
 	STARTUP_WAIT,
+	STARTUP_PLAY,
 	STARTUP_DONE
 } UI_StartupPhase;
 
 typedef struct {
-	FlashAssetId asset;
+	GraphicAssetId asset;
 	uint16_t x;
 	uint16_t y;
-	uint16_t width;
-	uint16_t height;
 	uint32_t start_ms;
-	uint16_t frames;
 } UI_StartupLayer;
 
-// Use the bounds and frame counts generated from the startup SVGs
+// Use the bounds generated from the startup SVGs
 static const UI_StartupLayer startup_layers[] = {
 	{
-		.asset = FLASH_ASSET_SBW_STARTUP_BACKGROUND,
-		.width = FLASH_ASSET_SBW_STARTUP_BACKGROUND_WIDTH,
-		.height = FLASH_ASSET_SBW_STARTUP_BACKGROUND_HEIGHT
+		.asset = ASSET_SBW_STARTUP_BACKGROUND
 	},
 	{
-		.asset = FLASH_ASSET_SBW_STARTUP_SYMBOL,
+		.asset = ASSET_SBW_STARTUP_SYMBOL,
 		.x = FLASH_ASSET_SBW_STARTUP_SYMBOL_X,
 		.y = FLASH_ASSET_SBW_STARTUP_SYMBOL_Y,
-		.width = FLASH_ASSET_SBW_STARTUP_SYMBOL_WIDTH,
-		.height = FLASH_ASSET_SBW_STARTUP_SYMBOL_HEIGHT / FLASH_ASSET_SBW_STARTUP_SYMBOL_FRAMES,
-		.frames = FLASH_ASSET_SBW_STARTUP_SYMBOL_FRAMES,
 		.start_ms = STARTUP_SYMBOL_MS
 	},
 	{
-		.asset = FLASH_ASSET_SBW_STARTUP_TEXT,
+		.asset = ASSET_SBW_STARTUP_TEXT,
 		.x = FLASH_ASSET_SBW_STARTUP_TEXT_X,
 		.y = FLASH_ASSET_SBW_STARTUP_TEXT_Y,
-		.width = FLASH_ASSET_SBW_STARTUP_TEXT_WIDTH,
-		.height = FLASH_ASSET_SBW_STARTUP_TEXT_HEIGHT / FLASH_ASSET_SBW_STARTUP_TEXT_FRAMES,
-		.frames = FLASH_ASSET_SBW_STARTUP_TEXT_FRAMES,
 		.start_ms = STARTUP_TEXT_MS
 	}
 };
@@ -94,61 +81,10 @@ typedef struct {
 static UI_Context ui;
 static bool full_redraw;	// Pages must be drawn again from scratch
 static UI_StartupPhase startup_phase;
-static uint8_t startup_background[ST7789_WIDTH * STARTUP_ROWS_PER_READ * 3];
-static uint8_t startup_pixels[ST7789_WIDTH * STARTUP_ROWS_PER_READ * 3];
-static uint16_t startup_row;
 static uint8_t startup_layer_index;
-static bool startup_ready;
 static uint32_t startup_tick;
-static uint32_t startup_next_frame_ms;
-static uint16_t startup_frame;
-static uint16_t startup_next_read_row;
-static bool startup_display_sending;
 static bool startup_blue_drawn;
 static uint32_t startup_blue_ms;
-
-static uint8_t* startup_strip_buffer(uint16_t row) {
-	if ((row / STARTUP_ROWS_PER_READ) % 2 == 0) {
-		return startup_background;
-	}
-	return startup_pixels;
-}
-
-static uint16_t startup_strip_rows(uint16_t height, uint16_t row) {
-	uint16_t rows = height - row;
-	if (rows > STARTUP_ROWS_PER_READ) {
-		rows = STARTUP_ROWS_PER_READ;
-	}
-	return rows;
-}
-
-static bool stream_startup_frame(const UI_StartupLayer* layer) {
-	uint16_t row_bytes = layer->width * 3;
-	if (startup_display_sending && ST7789_RGB666DMAFinished()) {
-		ST7789_FinishRGB666DMA();
-		startup_display_sending = false;
-	}
-
-	if (startup_ready && !startup_display_sending) {
-		uint16_t rows = startup_strip_rows(layer->height, startup_row);
-		ST7789_StartRGB666DMA(startup_strip_buffer(startup_row), rows * row_bytes);
-		startup_row += rows;
-		startup_ready = false;
-		startup_display_sending = true;
-	}
-
-	// The outstanding read always targets the other buffer
-	if (startup_next_read_row == startup_row && startup_next_read_row < layer->height) {
-		uint16_t rows = startup_strip_rows(layer->height, startup_next_read_row);
-		uint32_t offset = ((uint32_t)startup_frame * layer->height + startup_next_read_row) * row_bytes;
-		if (FlashAssetManager_read(layer->asset, offset, startup_strip_buffer(startup_next_read_row),
-				rows * row_bytes, &startup_ready)) {
-			startup_next_read_row += rows;
-		}
-	}
-
-	return startup_row == layer->height && !startup_display_sending;
-}
 
 static void process_startup(void) {
 	const size_t layer_count = sizeof(startup_layers) / sizeof(startup_layers[0]);
@@ -165,68 +101,43 @@ static void process_startup(void) {
 			return;
 		}
 		if (HAL_GetTick() - startup_blue_ms >= STARTUP_BLUE_MS) {
-			startup_phase = STARTUP_OPEN;
+			startup_tick = HAL_GetTick();
+			startup_layer_index = 0;
+			startup_phase = STARTUP_WAIT;
 		}
 		return;
 	}
 
 	if (startup_phase == STARTUP_WAIT) {
 		uint32_t elapsed_ms = HAL_GetTick() - startup_tick;
-		if (elapsed_ms < startup_next_frame_ms) {
-			return;
-		}
 		if (startup_layer_index == layer_count) {
-			ST7789_SetRGB666(false);
-			startup_phase = STARTUP_DONE;
+			if (elapsed_ms >= STARTUP_END_MS) {
+				startup_phase = STARTUP_DONE;
+			}
 			return;
 		}
-
 		const UI_StartupLayer* layer = &startup_layers[startup_layer_index];
-		uint32_t elapsed_fade_ms = elapsed_ms - layer->start_ms;
-		startup_frame = layer->frames - 1;
-		if (elapsed_fade_ms < STARTUP_FADE_MS) {
-			startup_frame = elapsed_fade_ms * layer->frames / STARTUP_FADE_MS - 1;
+		if (elapsed_ms < layer->start_ms) {
+			return;
 		}
-		startup_phase = STARTUP_OPEN;
+		startup_phase = STARTUP_PLAY;
 	}
 
-	const UI_StartupLayer* layer = &startup_layers[startup_layer_index];
-	switch (startup_phase) {
-		case STARTUP_OPEN:
-			startup_next_read_row = 0;
-			if (startup_layer_index == 0) {
-				ST7789_SetRGB666(true);
-			}
-			ST7789_BeginRGB666(layer->x, layer->y, layer->width, layer->height);
-			startup_phase = STARTUP_STREAM;
-			break;
-		case STARTUP_STREAM:
-			if (stream_startup_frame(layer)) {
-				startup_phase = STARTUP_FRAME_END;
-			}
-			break;
-
-		case STARTUP_FRAME_END:
-			ST7789_EndRGB666();
-			startup_row = 0;
-			startup_phase = STARTUP_WAIT;
-			if (startup_layer_index == 0) {
-				startup_tick = HAL_GetTick();
-			}
-			if (startup_layer_index == 0 || startup_frame + 1 == layer->frames) {
-				startup_layer_index++;
-				startup_next_frame_ms = STARTUP_END_MS;
-				if (startup_layer_index < layer_count) {
-					const UI_StartupLayer* next = &startup_layers[startup_layer_index];
-					startup_next_frame_ms = next->start_ms + (STARTUP_FADE_MS + next->frames - 1) / next->frames;
-				}
-			} else {
-				startup_next_frame_ms = layer->start_ms +
-						(STARTUP_FADE_MS * (startup_frame + 2) + layer->frames - 1) / layer->frames;
-			}
-			break;
-		default:
-			Error_Handler();
+	if (startup_phase == STARTUP_PLAY) {
+		const UI_StartupLayer* layer = &startup_layers[startup_layer_index];
+		const GraphicAssetInfo* info = UI_asset_getInfo(layer->asset);
+		uint16_t period_ms = 0;
+		if (info->frames > 1) {
+			period_ms = STARTUP_FADE_MS / info->frames;
+		}
+		if (!UI_asset_slideshow(layer->x, layer->y, layer->asset, period_ms)) {
+			return;
+		}
+		if (startup_layer_index == 0) {
+			startup_tick = HAL_GetTick();
+		}
+		startup_layer_index++;
+		startup_phase = STARTUP_WAIT;
 	}
 }
 // =======================================================================
@@ -240,11 +151,7 @@ void UI_Init(void) {
 	startup_phase = STARTUP_BLUE;
 	startup_blue_drawn = false;
 	startup_layer_index = 0;
-	startup_frame = 0;
-	startup_next_read_row = 0;
-	startup_display_sending = false;
-	startup_row = 0;
-	startup_ready = false;
+	startup_tick = 0;
 
 	// Initialize every page and its presentation data
 	UI_Home_Init		(APP_PAGE_HOME);
@@ -267,12 +174,18 @@ void UI_Init(void) {
 
 
 
+// Go straight to the pages, used when the startup animations are disabled
+void UI_SkipStartup(void) {
+	startup_phase = STARTUP_DONE;
+}
+
 // Pages that draw the driving mode footer at the bottom of the screen
 static bool PageHasFooter(App_Page page) {
 	switch (page) {
 		case APP_PAGE_HOME:
 		case APP_PAGE_STEERING:
 		case APP_PAGE_CAN:
+		case APP_PAGE_SETTINGS:
 			return true;
 		default:
 			return false;
@@ -280,6 +193,7 @@ static bool PageHasFooter(App_Page page) {
 }
 
 void UI_Process(void) {
+	UI_asset_process();
 	if (startup_phase != STARTUP_DONE) {
 		process_startup();
 		return;
@@ -289,12 +203,16 @@ void UI_Process(void) {
 	App_View view;
 	App_GetView(&view);
 
+	if (view.page != ui.page || Banner_IsVisible()) {
+		UI_asset_cancel();
+	}
+
 	// Check if the Rendering Frequency is changed
-	if (view.UI_refresh_period_ms != ui.refresh_period_ms) {
+	if (view.settings->UI_refresh_period_ms != ui.refresh_period_ms) {
 		// If App requested a Rendering Frequency change, 
 		// just change it in the UI state 
-		UI_SetRefreshPeriod(view.UI_refresh_period_ms);
-		ui.refresh_period_ms = view.UI_refresh_period_ms;	
+		UI_SetRefreshPeriod(view.settings->UI_refresh_period_ms);
+		ui.refresh_period_ms = view.settings->UI_refresh_period_ms;	
 		
 		// Require an immediate re-render, in order to avoid long waits after 
 		// rendering period change!
@@ -426,27 +344,12 @@ bool UI_FullRedrawRequested(void) {
 
 bool UI_NeedsProcess(void) {
 	if (startup_phase != STARTUP_DONE) {
-		if (ST7789_GetState() != ST7789_STATE_IDLE) {
-			return false;
-		}
-		if (startup_phase == STARTUP_STREAM) {
-			return (startup_ready && !startup_display_sending) ||
-					(startup_display_sending && ST7789_RGB666DMAFinished()) ||
-					(startup_next_read_row == startup_row &&
-					 startup_next_read_row < startup_layers[startup_layer_index].height);
-		}
-		if (startup_phase == STARTUP_BLUE) {
-			if (!startup_blue_drawn) {
-				return true;
-			}
-			return HAL_GetTick() - startup_blue_ms >= STARTUP_BLUE_MS;
-		}
-		if (startup_phase == STARTUP_WAIT) {
-			return HAL_GetTick() - startup_tick >= startup_next_frame_ms;
-		}
-		return true;
+		return UI_asset_needsProcess() || (ST7789_GetState() != ST7789_STATE_IDLE);
 	}
 	if (Banner_NeedsProcess()) {							// The banner waits for its next step
+		return true;
+	}
+	if (UI_asset_needsProcess()) {
 		return true;
 	}
 	return 	(ST7789_GetState() == ST7789_STATE_IDLE)			&&	// The ST7789 is free (it is possible to draw on display)

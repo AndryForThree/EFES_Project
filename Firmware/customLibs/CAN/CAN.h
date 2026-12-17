@@ -14,8 +14,9 @@
 #define CAN_INSTANCE FDCAN1
 
 // Transceiver standby pin, kept active after init
-#define CAN_STANDBY_GPIO_PORT	GPIOB
-#define CAN_STANDBY_PIN			GPIO_PIN_10
+// The CubeMX pin label CAN_Standby selects the pin for the current board
+#define CAN_STANDBY_GPIO_PORT	CAN_Standby_GPIO_Port
+#define CAN_STANDBY_PIN			CAN_Standby_Pin
 #define CAN_STANDBY_ACTIVE		GPIO_PIN_RESET
 
 #define CAN_MAX_DATA_BYTES	8
@@ -31,7 +32,7 @@ typedef struct {
 } CAN_Frame;
 
 // Number of identifiers tracked at the same time
-#define CAN_MESSAGE_CAPACITY	6
+#define CAN_MESSAGE_CAPACITY	8
 
 // Last frame seen for one identifier, with the timing data readers need
 typedef struct {

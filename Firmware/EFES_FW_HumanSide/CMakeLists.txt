@@ -38,7 +38,7 @@ add_executable(${CMAKE_PROJECT_NAME})
 add_subdirectory(cmake/stm32cubemx)
 
 set_target_properties(${CMAKE_PROJECT_NAME} STM32_Drivers PROPERTIES
-    INTERPROCEDURAL_OPTIMIZATION TRUE
+    INTERPROCEDURAL_OPTIMIZATION $<$<CONFIG:Release>:TRUE>
 )
 
 # Link directories setup
@@ -60,6 +60,7 @@ set(EFES_DISPLAY_SOURCES
     customLibs/ST7789/Assets/assets_generated.c
     customLibs/BANNER/Banner.c
     customLibs/UI/UI_module.c
+    customLibs/UI/UI_asset.c
     customLibs/UI/UI_items.c
     customLibs/UI/UI_page_home/UI_home.c
     customLibs/UI/UI_page_sensor/UI_sensor.c
@@ -86,6 +87,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/FLASH/FlashAccess.c
 	customLibs/SPI/SPI-Master.c
 	customLibs/SteeringSensor/SteeringSensor.c
+	customLibs/ActuatorCalib/ActuatorCalib.c
+	customLibs/SteeringResponse/SteeringResponse.c
 	customLibs/b2ac/EllipseFit.c
 	customLibs/b2ac/EllipseFit_double.c
 	customLibs/b2ac/Eigenmethods_double.c
@@ -93,25 +96,18 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${EFES_DISPLAY_SOURCES}
 )
 
-# Keep Debug optimization here: CubeMX regenerates the toolchain file.
-# Target options follow the toolchain flags, so -Os overrides its -O0.
+# Debug keeps function calls visible; use -Os without LTO or inlining
 target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
-    $<$<CONFIG:Debug>:-Os>
+    $<$<CONFIG:Debug>:-Os -fno-inline>
     $<$<CONFIG:Release>:-g>
+)
+
+target_compile_options(STM32_Drivers PRIVATE
+    $<$<CONFIG:Debug>:-Os>
 )
 
 target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
     "LINKER:--undefined=StackDebug_GetPeakBytes"
-)
-
-# Optimize display and UI code for size in Debug
-set_property(SOURCE ${EFES_DISPLAY_SOURCES} APPEND PROPERTY COMPILE_OPTIONS
-    $<$<CONFIG:Debug>:-Os>
-)
-
-# Keep the HAL compact enough for 128 KiB of flash in Debug builds.
-target_compile_options(STM32_Drivers PRIVATE
-    $<$<CONFIG:Debug>:-Os>
 )
 
 # Add include paths
@@ -139,6 +135,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 	customLibs/ST7789/Assets
 	customLibs/SPI
 	customLibs/SteeringSensor
+	customLibs/ActuatorCalib
+	customLibs/SteeringResponse
 	customLibs/b2ac
 )
 

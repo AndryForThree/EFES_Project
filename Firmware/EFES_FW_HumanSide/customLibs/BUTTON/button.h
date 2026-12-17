@@ -23,6 +23,7 @@ typedef enum {
 #define BUTTON_EVENT_QUEUE_SIZE		16
 
 typedef enum {
+	BUTTON_PRESS,		// Debounced press down
 	BUTTON_SHORT_PRESS,
 	BUTTON_LONG_PRESS
 } button_event_type_e;

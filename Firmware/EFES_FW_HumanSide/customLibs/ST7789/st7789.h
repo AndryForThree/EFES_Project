@@ -173,11 +173,11 @@ ST7789_Result ST7789_DrawSteeringWheel(uint16_t x, uint16_t y, uint16_t diameter
  * No display readback or additional framebuffer.
  * Keep the artwork inside its canvas at all angles to avoid clipped corners
  */
-ST7789_Result ST7789_DrawAsset(uint16_t x, uint16_t y, GraphicAssetId asset,
+ST7789_Result ST7789_DrawAsset(uint16_t x, uint16_t y, const GraphicAsset *asset,
 								int16_t angle_deci_deg, uint16_t background);
 
 /* Monochrome asset: use its alpha with a caller-selected RGB565 color */
-ST7789_Result ST7789_DrawSymbol(uint16_t x, uint16_t y, GraphicAssetId asset,
+ST7789_Result ST7789_DrawSymbol(uint16_t x, uint16_t y, const GraphicAsset *asset,
 								uint16_t color, uint16_t background);
 
 /* Command functions */

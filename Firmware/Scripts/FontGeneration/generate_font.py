@@ -94,6 +94,15 @@ def generate_font(spec, base_dir):
                 low = (pixels[x + 1, y] * 15 + 127) // 255 if x + 1 < width else 0
                 data.append((high << 4) | low)
 
+    for glyph in glyphs:
+        if (    not 0 <= glyph["offset"] <= 0xFFFF
+             or not 0 <= glyph["width"] <= 0xFF
+             or not 0 <= glyph["height"] <= 0xFF
+             or not 0 <= glyph["advance"] <= 0xFF
+             or not -0x80 <= glyph["x_offset"] <= 0x7F
+             or not -0x80 <= glyph["y_offset"] <= 0x7F):
+            raise SystemExit(f'Font metrics out of range for {name}')
+
     return {
         "name": name,
         "height": max(1, bottom - top),
@@ -122,12 +131,12 @@ typedef enum {{
  * Offsets are relative to the pen and the top of the common font line.
  */
 typedef struct {{
-    uint32_t offset;
-    uint16_t width;
-    uint16_t height;
-    uint16_t advance;
-    int16_t x_offset;
-    int16_t y_offset;
+    uint16_t offset;
+    uint8_t width;
+    uint8_t height;
+    uint8_t advance;
+    int8_t x_offset;
+    int8_t y_offset;
 }} FontGlyph;
 
 typedef struct {{

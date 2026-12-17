@@ -4,6 +4,9 @@
 #include "spi.h"
 #include "tim.h"
 #include "stm32g4xx_it.h"
+#include "SPI-Master.h"
+#include "LEDS.h"
+#include "LED_HumanSide.h"
 #include "W25Q32_flash.h"
 #include "flash_assets_generated.h"
 
@@ -56,6 +59,8 @@ const LoaderStorageInfo StorageInfo = {
 extern uint8_t __loader_bss_start[];
 extern uint8_t __loader_bss_end[];
 void SystemClock_Config(void);
+void DMA1_Channel3_IRQHandler(void);
+void DMA1_Channel4_IRQHandler(void);
 void DMA1_Channel5_IRQHandler(void);
 void DMA1_Channel6_IRQHandler(void);
 
@@ -63,12 +68,38 @@ void DMA1_Channel6_IRQHandler(void);
 __attribute__((section(".loader_vectors"), aligned(256)))
 static void (*const vectors[])(void) = {
 	[15] = SysTick_Handler,
+	[16 + DMA1_Channel3_IRQn] = DMA1_Channel3_IRQHandler,
+	[16 + DMA1_Channel4_IRQn] = DMA1_Channel4_IRQHandler,
 	[16 + DMA1_Channel5_IRQn] = DMA1_Channel5_IRQHandler,
 	[16 + DMA1_Channel6_IRQn] = DMA1_Channel6_IRQHandler
 };
 
 static uint32_t verified_bytes;
 static uint8_t readback[W25Q32_PAGE_BYTES];
+
+static void led_process(void) {
+	LED_HumanSide_process();
+	LEDS_process();
+}
+
+static void led_flush(void) {
+	const uint32_t started_ms = HAL_GetTick();
+	do {
+		led_process();
+	} while (LEDS_spi_busy() && HAL_GetTick() - started_ms < 50);
+}
+
+static void led_show_programming(void) {
+	LED_HumanSide_setStrip(LED_HUMAN_STRIP_F1, 0);
+	LED_HumanSide_setLed(LED_HUMAN_READY, LED_HUMAN_LED_OFF, 0);
+	led_flush();
+}
+
+static void led_show_ready(void) {
+	LED_HumanSide_setStrip(LED_HUMAN_STRIP_OFF, 0);
+	LED_HumanSide_setLed(LED_HUMAN_READY, LED_HUMAN_LED_ON, 0);
+	led_flush();
+}
 
 int Init(void) {
 	__disable_irq();
@@ -97,6 +128,15 @@ int Init(void) {
 	MX_SPI2_Init();
 	MX_TIM3_Init();
 	W25Q32_init();
+
+	MX_SPI1_Init();
+	SPI_init(SPI1, false, false, false);
+	MX_TIM17_Init();
+	HAL_GPIO_WritePin(PERIPH_SPI_nCS_DISPLAY_GPIO_Port, PERIPH_SPI_nCS_DISPLAY_Pin, GPIO_PIN_SET);
+	LEDS_init();
+	LED_HumanSide_init();
+	LED_HumanSide_setLed(LED_HUMAN_ALIVE, LED_HUMAN_LED_BLINK, 1000);
+	led_show_programming();
 	return 1;
 }
 
@@ -110,11 +150,13 @@ static bool valid_range(uint32_t address, uint32_t size) {
 static bool read_flash(uint32_t offset, void* buffer, uint32_t size) {
 	uint32_t started_ms = HAL_GetTick();
 	while (!W25Q32_read(offset, buffer, size)) {
+		led_process();
 		if (HAL_GetTick() - started_ms >= FLASH_TIMEOUT_MS) {
 			return false;
 		}
 	}
 	while (W25Q32_transfer_busy()) {
+		led_process();
 		if (HAL_GetTick() - started_ms >= FLASH_TIMEOUT_MS) {
 			return false;
 		}
@@ -139,11 +181,12 @@ int SectorErase(uint32_t first_address, uint32_t last_address) {
 	if (offset < verified_bytes) {
 		verified_bytes = offset;
 	}
-	HAL_GPIO_WritePin(Board_LED_GPIO_Port, Board_LED_Pin, GPIO_PIN_RESET);
+	led_show_programming();
 	uint32_t last = last_address - LOADER_BASE;
 	for (; offset <= last; offset += W25Q32_FLASH_SECTOR_BYTES) {
 		uint32_t started_ms = HAL_GetTick();
 		while (!W25Q32_erase(W25Q32_ERASE_SECTOR, offset)) {
+			led_process();
 			if (HAL_GetTick() - started_ms >= FLASH_TIMEOUT_MS) {
 				return 0;
 			}
@@ -170,6 +213,7 @@ int Write(uint32_t address, uint32_t size, uint8_t* buffer) {
 		for (unsigned int attempt = 0; attempt < PAGE_PROGRAM_ATTEMPTS; attempt++) {
 			uint32_t started_ms = HAL_GetTick();
 			while (!W25Q32_program(offset, buffer, length)) {
+				led_process();
 				if (HAL_GetTick() - started_ms >= FLASH_TIMEOUT_MS) {
 					return 0;
 				}
@@ -195,7 +239,7 @@ int Write(uint32_t address, uint32_t size, uint8_t* buffer) {
 		verified_bytes = offset;
 	}
 	if (verified_bytes >= ASSET_PACKAGE_BYTES) {
-		HAL_GPIO_WritePin(Board_LED_GPIO_Port, Board_LED_Pin, GPIO_PIN_SET);
+		led_show_ready();
 	}
 	return 1;
 }

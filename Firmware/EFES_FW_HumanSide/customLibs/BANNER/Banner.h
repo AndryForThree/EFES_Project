@@ -13,9 +13,14 @@
 // box stays until the user closes it with OK.
 // =======================================================================
 
+typedef enum {
+	BANNER_ERROR,
+	BANNER_WARNING
+} Banner_Severity;
+
 // Queue one message. The primary text is mandatory, the secondary one is
-// optional (NULL for none). The messages are shown one at a time
-void Banner_Show(const char *primary, const char *secondary);
+// optional (NULL for none). Errors are shown before warnings
+void Banner_Show(Banner_Severity severity, const char *primary, const char *secondary);
 
 // Is a message on screen or waiting to be drawn?
 bool Banner_IsVisible(void);

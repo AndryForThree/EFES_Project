@@ -353,8 +353,12 @@ bool DRV8874_readCurrent_mA(DRV8874_Object* dev, uint32_t* current_mA) {
 		return false;
 	}
 
+	ADC_Signal signal;
+	signal.adc = &DRV8874_IPROPI_ADC;
+	signal.rank = ADC_RANK_1;
+	signal.channel = DRV8874_IPROPI_ADC_CHANNEL;
 	ADC_Sample sample;
-	if(!ADC_readOnce(&DRV8874_IPROPI_ADC, DRV8874_IPROPI_ADC_CHANNEL, &sample)) {
+	if(!ADC_readOnce(&signal, &sample)) {
 		DRV8874_sleep(dev);
 		Error_Handler();
 	}
@@ -372,8 +376,7 @@ bool DRV8874_readCurrent_mA(DRV8874_Object* dev, uint32_t* current_mA) {
 
 void DRV8874_setCurrentLimit_mA(DRV8874_Object* dev, uint32_t limit_mA) {
 	DRV8874_checkInitialized(dev);
-	if (	limit_mA == 0						||	// Current limit must be positive
-			DRV8874_IPROPI_RESISTOR_OHM == 0	||	// Current regulation needs the resistor
+	if (	DRV8874_IPROPI_RESISTOR_OHM == 0	||	// Current regulation needs the resistor
 			DRV8874_VREF_FULL_SCALE_MV == 0) {		// VREF full scale must be positive
 		Error_Handler();
 	}
@@ -390,16 +393,9 @@ void DRV8874_setCurrentLimit_mA(DRV8874_Object* dev, uint32_t limit_mA) {
 	else {
 		voltageScaled = (uint64_t)limit_mA * ratio;
 	}
-	if(voltageScaled < 500000) {
-		Error_Handler();
-	}
 	const uint32_t voltage_mV = (uint32_t)((voltageScaled + 500000) / 1000000);
 	const uint32_t duty_permille = (uint32_t)(((uint64_t)voltage_mV * PWM_MAX_DUTY_PERMILLE +
 		DRV8874_VREF_FULL_SCALE_MV / 2) / DRV8874_VREF_FULL_SCALE_MV);
-	// Do not silently replace a nonzero current limit with zero VREF
-	if(duty_permille == 0) {
-		Error_Handler();
-	}
 	PWM_setDuty(DRV8874_PWM_TIMER, DRV8874_VREF_CHANNEL, duty_permille);
 }
 

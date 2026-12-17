@@ -14,6 +14,7 @@
 #define HOME_BORDER_COLOR			UI_BORDER_COLOR
 #define HOME_STATUS_OK_COLOR		UI_OK_COLOR
 #define HOME_STATUS_ERROR_COLOR		UI_ERROR_COLOR
+#define HOME_SUPPLY_WARNING_COLOR	UI_WARNING_COLOR
 #define HOME_TRACK_COLOR			UI_TRACK_COLOR
 
 // Font choices by role. Sizes/positions below are expressed in pixels

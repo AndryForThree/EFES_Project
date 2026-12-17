@@ -83,6 +83,7 @@ enum {
 typedef struct {
 	char		primary[BANNER_QUEUE][BANNER_PRIMARY_LENGTH];
 	char		secondary[BANNER_QUEUE][BANNER_SECONDARY_LENGTH];
+	Banner_Severity	severity[BANNER_QUEUE];
 	char		lines[BANNER_PRIMARY_LINES + BANNER_SECONDARY_LINES][BANNER_SECONDARY_LENGTH];
 	uint8_t		count;			// Queued messages
 	uint8_t		current;		// Message on screen
@@ -229,6 +230,13 @@ static bool FooterStep(void) {
 	return false;
 }
 
+static uint16_t BorderColor(Banner_Severity severity) {
+	if (severity == BANNER_WARNING) {
+		return UI_WARNING_COLOR;
+	}
+	return BANNER_BORDER_ON_COLOR;
+}
+
 static void DrawStep(void) {
 	while (true) {
 		if (ST7789_GetState() != ST7789_STATE_IDLE) {
@@ -242,7 +250,7 @@ static void DrawStep(void) {
 					continue;
 				}
 				ST7789_DrawFilledRectangle(BANNER_X, BANNER_Y, BANNER_WIDTH, BANNER_HEIGHT,
-					BANNER_BORDER_ON_COLOR);
+					BorderColor(banner.severity[banner.current]));
 				break;
 
 			case STEP_FILL:
@@ -296,7 +304,7 @@ static void DrawStep(void) {
 static void BlinkStep(void) {
 	uint16_t color = BANNER_BORDER_OFF_COLOR;
 	if (banner.blink_on) {
-		color = BANNER_BORDER_ON_COLOR;
+		color = BorderColor(banner.severity[banner.current]);
 	}
 
 	switch (banner.blink_step) {
@@ -326,7 +334,7 @@ static void BlinkStep(void) {
 // Public API
 // =======================================================================
 
-void Banner_Show(const char *primary, const char *secondary) {
+void Banner_Show(Banner_Severity severity, const char *primary, const char *secondary) {
 	// The primary text is mandatory
 	if (primary == NULL || primary[0] == '\0') {
 		Error_Handler();
@@ -343,11 +351,27 @@ void Banner_Show(const char *primary, const char *secondary) {
 		return;
 	}
 
+	// Errors are queued before warnings
 	uint8_t slot = banner.count;
+	if (severity == BANNER_ERROR) {
+		slot = 0;
+		while (slot < banner.count && banner.severity[slot] != BANNER_WARNING) {
+			slot++;
+		}
+	}
+	for (uint8_t i = banner.count; i > slot; i--) {
+		strcpy(banner.primary[i], banner.primary[i - 1]);
+		strcpy(banner.secondary[i], banner.secondary[i - 1]);
+		banner.severity[i] = banner.severity[i - 1];
+	}
+	banner.severity[slot] = severity;
 	strcpy(banner.primary[slot], primary);
 	banner.secondary[slot][0] = '\0';
 	if (secondary != NULL) {
 		strcpy(banner.secondary[slot], secondary);
+	}
+	if (banner.phase != BANNER_HIDDEN && slot <= banner.current) {
+		banner.current++;
 	}
 	banner.count++;
 
@@ -369,6 +393,7 @@ void Banner_Dismiss(void) {
 	for (uint8_t i = banner.current; i + 1 < banner.count; i++) {
 		strcpy(banner.primary[i], banner.primary[i + 1]);
 		strcpy(banner.secondary[i], banner.secondary[i + 1]);
+		banner.severity[i] = banner.severity[i + 1];
 	}
 	banner.count--;
 

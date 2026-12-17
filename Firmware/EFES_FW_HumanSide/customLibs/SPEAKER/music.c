@@ -15,7 +15,9 @@
 #include <stdint.h>
 
 // Match the timer, DAC and DAC channel configured in CubeMX. Use an APB1 timer
+// TIM2 update trigger is configured in CubeMX for 24 kHz at 168 MHz (PSC 0, ARR 6999)
 #define MUSIC_TIMER				TIM2
+#define MUSIC_SAMPLE_RATE_HZ	24000
 #define MUSIC_DAC				DAC1
 #define MUSIC_DAC_CHANNEL		LL_DAC_CHANNEL_1
 #define MUSIC_DAC_UNDERRUN_FLAG	LL_DAC_FLAG_DMAUDR1	// Flag for DAC under*rn on DMA (DAC is triggered but no DMA data available)
@@ -88,7 +90,6 @@ static uint32_t 			note_elapsed_ticks;		// Samples generated for the current not
 static tone_sine_state_t 	tone_sine_state[MUSIC_TONES_PER_NOTE];	// State of all the Tones in the current note!
 
 // Status for Mono Sounds
-static uint32_t sample_rate_hz;
 static uint32_t mono_offset;				// Byte offset of the next PCM samples
 // Keep Flash DMA away from the DAC buffers when playback is interrupted
 static uint16_t pcm_samples[BLOCK_SAMPLES];
@@ -114,7 +115,7 @@ typedef enum {
 
 // Transform millisecond value into a Timer numer of Ticks
 static uint32_t millisecondsToTicks(uint32_t milliseconds) {
-	return (uint32_t)(((uint64_t)milliseconds * sample_rate_hz + 500) / 1000);
+	return (uint32_t)(((uint64_t)milliseconds * MUSIC_SAMPLE_RATE_HZ + 500) / 1000);
 }
 
 // Apply the master volume before mapping PCM to the allowed DAC swing
@@ -186,7 +187,7 @@ static void startNoteTones(const note_t *note, uint32_t duration_ticks) {
 		// capabilities of the library
 		if (	(tone->attack_ms > note->duration_ms) 		||	
 				(tone->release_ms > note->duration_ms)		||
-				(2 * tone->frequency_hz >= sample_rate_hz)	||
+				(2 * tone->frequency_hz >= MUSIC_SAMPLE_RATE_HZ)	||
 				(tone->gain_permille > GAIN_PERMILLE_SCALE)	||
 				(total_gain_permille > GAIN_PERMILLE_SCALE)) {
 			Error_Handler();
@@ -198,7 +199,7 @@ static void startNoteTones(const note_t *note, uint32_t duration_ticks) {
 		// Compute how much milli-radiant of phase must be added to the tone's sine at each tick
 		// The formula is:  Phase advance per tick = milliradians per turn * tone frequency / sample rate
 		// The formula above is rounded to the nearest integer
-		tone_sine_state[i].step_mrad 		= (tone->frequency_hz * FULL_TURN_MRAD + sample_rate_hz / 2) / sample_rate_hz;
+		tone_sine_state[i].step_mrad 		= (tone->frequency_hz * FULL_TURN_MRAD + MUSIC_SAMPLE_RATE_HZ / 2) / MUSIC_SAMPLE_RATE_HZ;
 		
 		// Define how many ticks are needed to complete the Attack phase
 		uint32_t attack_ticks				= millisecondsToTicks(tone->attack_ms);	// Number of ticks to complete Attack
@@ -506,28 +507,8 @@ void music_setVolume(uint16_t gain_perMille) {
 }
 
 void music_init(void) {
-	// Define the input clock for the timer (APB1)
-	uint32_t timer_clock_hz = HAL_RCC_GetPCLK1Freq();
-
-	// If there is a prescaler on the APB1 clock source (PPRE1 field in CRFG register of RCC), 
-	// the timer gets double the frequency (see datasheet)
-	if ((RCC->CFGR & RCC_CFGR_PPRE1_2) != 0) {
-		timer_clock_hz *= 2;
-	}
-
 	// initialize the state of the library as No Sound is produced
 	music_stop();
-
-	// Define the divider that the timer imposes on its input clock to generate the DAC triggers
-	uint64_t timer_divider = ((uint64_t)LL_TIM_GetPrescaler(MUSIC_TIMER) + 1) *
-		((uint64_t)LL_TIM_GetAutoReload(MUSIC_TIMER) + 1);
-	
-	// Sample rate is the trigger frequency (clock frequency at input of the timer, divided by 
-	// the frequency divider imposed by the timer itself)
-	sample_rate_hz = (uint32_t)((timer_clock_hz + timer_divider / 2) / timer_divider);
-	if (sample_rate_hz == 0) {
-		Error_Handler();
-	}
  	
 	// Enable the DAC analog output generation (because no sound is produced, its digital input sets
 	// it at half range, basically the 0 value of the sinusodal value that it can generate!)
@@ -620,8 +601,7 @@ void music_play(music_sound_id_t sound, uint8_t requested_priority, bool loop, u
 	// Check if the Mono sound has all its parameters valid
 	if (isSoundMono(sound)) {
 		const music_mono_t *mono = &music_mono_sounds[sound - MUSIC_SYNTH_COUNT];
-		if ((mono->sample_rate_hz != sample_rate_hz)	||	// Sample rate of the Mono Track must be the same as the DAC update (so it will be reproduced at the expeded speed)		
-			(mono->sample_count == 0)) {	// Does the Mono track have at least one valid sample?
+		if (mono->sample_count == 0) {	// Does the Mono track have at least one valid sample?
 			Error_Handler();
 		}
 	} else {

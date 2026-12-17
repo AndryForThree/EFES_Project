@@ -26,3 +26,21 @@ Le regole sono commentate in `.gitignore`, `Firmware/.gitignore` e nel
   dei report sono esclusi. Datasheet, riferimenti e allegati restano versionati.
 
 I file ignorati restano disponibili sul disco ma non entrano nei commit.
+
+## Comandi rapidi
+
+Dalla radice del progetto:
+
+```sh
+./efes
+```
+
+Apre un menu per compilare Debug/Release, generare asset e font, compilare il
+FlashLoader e scrivere gli asset nella flash esterna. Lo script aggiunge da
+solo al `PATH` la toolchain STM32Cube e STM32CubeProgrammer.
+
+I comandi diretti sono `./efes --debug`, `./efes --release`,
+`./efes --loader`, `./efes --assets`, `./efes --flash-assets`,
+`./efes --asset-flash`, `./efes --fonts`, `./efes --clean-debug` e
+`./efes --clean-release`. `./efes --help` mostra comando e descrizione di
+ogni opzione.

@@ -11,65 +11,74 @@
     },
     {
       "name": "SENSOR",
+      "id": 1,
       "file": "source/Sesnsor_Symbol.png",
       "size": 20,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "CAN",
+      "id": 2,
       "file": "source/CAN Symbol.png",
       "size": 20,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "ECU",
+      "id": 3,
       "file": "source/ECU Symbol.png",
       "size": 20,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "SPEED",
+      "id": 4,
       "file": "source/Speed_Symbol.png",
       "size": 20,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "SENSOR_DELTA",
+      "id": 6,
       "file": "source/Sensor_Delta_Symbol.png",
       "size": 20,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "STEERING_MAP",
+      "id": 7,
       "file": "source/Steering_Map_Symbol.png",
       "size": 20,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "DRIVE_MODE",
+      "id": 11,
       "file": "source/Drive_mode_Symbol.png",
       "size": 26,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "TICK",
+      "id": 12,
       "file": "source/Tick_Symbol.png",
       "size": 16,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     },
     {
       "name": "CROSS",
+      "id": 13,
       "file": "source/Cross.png",
       "size": 16,
-      "output": "c",
+      "output": "bin",
       "format": "palette4_alpha4"
     }
   ],

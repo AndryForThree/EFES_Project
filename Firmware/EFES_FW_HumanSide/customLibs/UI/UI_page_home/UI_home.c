@@ -1,4 +1,5 @@
 #include "UI_home.h"
+#include "UI_asset.h"
 #include "st7789.h"
 #include <stdio.h>
 #include <string.h>
@@ -15,7 +16,7 @@ enum {
 	HOME_DIRECTION,
 	HOME_BAR,
 	HOME_SPEED,
-	HOME_SENSOR_DELTA,
+	HOME_SUPPLY,
 	HOME_CAN_STATUS,
 	HOME_ACTUATOR_STATUS,
 	HOME_STEERING_RATIO,
@@ -52,8 +53,8 @@ static const UI_HomeLabel labels[] = {
 	{254, 80, "\xB0", HOME_FONT_LABEL, 0, UI_CARD_BACKGROUND, HOME_MUTED_COLOR},
 	{32, 157, "SPEED", HOME_FONT_CARD_TITLE, 0, UI_CARD_BACKGROUND, HOME_TITLE_COLOR},
 	{61, 185, "km/h", HOME_FONT_LABEL, 0, UI_CARD_BACKGROUND, HOME_MUTED_COLOR},
-	{138, 157, "DELTA", HOME_FONT_CARD_TITLE, 0, UI_CARD_BACKGROUND, HOME_TITLE_COLOR},
-	{195, 179, "\xB0", HOME_FONT_LABEL, 0, UI_CARD_BACKGROUND, HOME_MUTED_COLOR},
+	{133, 157, "SUPPLY", HOME_FONT_CARD_TITLE, 0, UI_CARD_BACKGROUND, HOME_TITLE_COLOR},
+	{195, 179, "V", HOME_FONT_LABEL, 0, UI_CARD_BACKGROUND, HOME_MUTED_COLOR},
 	{290, 177, ":1", HOME_FONT_NUMBER, 0, UI_CARD_BACKGROUND, HOME_MUTED_COLOR},
 	{244, 157, "MAP", HOME_FONT_CARD_TITLE, 0, UI_CARD_BACKGROUND, HOME_TITLE_COLOR},
 };
@@ -112,6 +113,9 @@ typedef struct {
 	UI_DrivingMode 		driving_mode;			
 
 	uint32_t 			render_started_at_ms;	 // Timestamp of the page rendering start (used by Developer Mode Item) 
+	uint16_t			render_steering_ratio;
+	uint16_t			drawn_steering_ratio;
+	uint16_t			drawn_supply_color;
 } UI_HomeContext;
 
 static UI_HomeContext home;
@@ -126,8 +130,25 @@ static void WriteField(uint16_t x, uint16_t y, uint16_t width,
 
 static bool SensorValid(const Sensor_State *state)
 {
-	return state->valid && state->channel_a_valid &&
+	return state->valid && !state->stale && state->channel_a_valid &&
 		state->channel_b_valid && !state->plausibility_fault;
+}
+
+static uint16_t SupplyColor(const Supply_State *supply, const App_Settings *settings)
+{
+	if (!supply->valid) {
+		return HOME_TEXT_COLOR;
+	}
+	if (supply->voltage_deci_volt > settings->supply_over_deci_volt) {
+		return HOME_STATUS_ERROR_COLOR;
+	}
+	if (supply->voltage_deci_volt < settings->supply_error_deci_volt) {
+		return HOME_STATUS_ERROR_COLOR;
+	}
+	if (supply->voltage_deci_volt < settings->supply_warning_deci_volt) {
+		return HOME_SUPPLY_WARNING_COLOR;
+	}
+	return HOME_TEXT_COLOR;
 }
 
 void UI_Home_Init(App_Page page)
@@ -175,8 +196,9 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 			PrepareRender();
 		}
 		home.render_view = *current;
+		home.render_steering_ratio = *current->operating.steering_ratio_deci;
 		home.render_started_at_ms = HAL_GetTick();
-		if (!home.first_frame && home.drawn_state.developer_mode && !current->developer_mode) {
+		if (!home.first_frame && home.drawn_state.settings->developer_mode && !current->settings->developer_mode) {
 			UI_Header_startRendering(&home.header, home.page, "HOME");
 		}
 		if (home.first_frame || home.driving_mode.driving_mode != current->operating.drive_mode) {
@@ -194,7 +216,6 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 
 	const App_View *old = &home.drawn_state;
 	int angle = state->operating.steering_angle_deci_deg;
-	uint16_t sensor_delta = UI_SensorDeviation(&state->sensor);
 	bool sensors_valid = SensorValid(&state->sensor);
 	bool old_sensors_valid = SensorValid(&old->sensor);
 	bool first = home.first_frame;
@@ -241,9 +262,11 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 			return false;
 
 		case HOME_SYMBOLS:
-			ST7789_DrawSymbol(	symbols[home.item].x, symbols[home.item].y,
-								symbols[home.item].symbol, HOME_CARD_SYMBOL_COLOR,
-								symbols[home.item].background);
+			if (!UI_asset_drawSymbol(	symbols[home.item].x, symbols[home.item].y,
+										symbols[home.item].symbol, HOME_CARD_SYMBOL_COLOR,
+										symbols[home.item].background)) {
+				return false;
+			}
 			home.item++;
 			if (home.item == sizeof(symbols) / sizeof(symbols[0])) {
 				home.item = 0;
@@ -259,8 +282,9 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 					symbol = ASSET_TICK;
 					color = HOME_STATUS_OK_COLOR;
 				}
-				ST7789_DrawSymbol(6, 26, symbol, color,
-									UI_BACKGROUND);
+				if (!UI_asset_drawSymbol(6, 26, symbol, color, UI_BACKGROUND)) {
+					return false;
+				}
 			}
 			home.step++;
 			break;
@@ -268,8 +292,10 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 		case HOME_WHEEL:
 			/* One-degree visual resolution avoids retransmitting identical poses */
 			if (first || angle / 10 != old->operating.steering_angle_deci_deg / 10) {
-				ST7789_DrawAsset(	18, 59, HOME_WHEEL_ASSET,
-									(angle / 10) * 10, UI_CARD_BACKGROUND);
+				if (!UI_asset_draw(	18, 59, HOME_WHEEL_ASSET,
+									(angle / 10) * 10, UI_CARD_BACKGROUND)) {
+					return false;
+				}
 			}
 			home.step++;
 			break;
@@ -314,67 +340,97 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 			home.step++;
 			break;
 
-		case HOME_SPEED:
-			if (first || state->operating.vehicle_speed_kmh != old->operating.vehicle_speed_kmh) {
-				char number[16];
-				snprintf(number, sizeof(number), "%u", (unsigned)state->operating.vehicle_speed_kmh);
-				ST7789_WriteNumberField(	9, 177, 48, number,
-											HOME_FONT_NUMBER, HOME_TEXT_COLOR, UI_CARD_BACKGROUND);
-			}
-			home.step++;
-			break;
-
-		case HOME_SENSOR_DELTA:
-			if (first || sensor_delta != UI_SensorDeviation(&old->sensor) ||
-				sensors_valid != old_sensors_valid) {
-				char number[16];
-				if (sensors_valid) {
-					snprintf(number, sizeof(number), "%u.%u",
-								(unsigned)sensor_delta / 10U,
-								(unsigned)sensor_delta % 10U);
+		case HOME_SPEED: {
+			bool speed_ok = state->road.valid && state->road.speed_valid;
+			bool old_speed_ok = old->road.valid && old->road.speed_valid;
+			if (	first							||
+					speed_ok != old_speed_ok		||
+					state->operating.vehicle_speed_kmh != old->operating.vehicle_speed_kmh) {
+				if (speed_ok) {
+					char number[16];
+					snprintf(number, sizeof(number), "%u", (unsigned)state->operating.vehicle_speed_kmh);
+					ST7789_WriteNumberField(	9, 177, 48, number,
+												HOME_FONT_NUMBER, HOME_TEXT_COLOR, UI_CARD_BACKGROUND);
 				} else {
-					strcpy(number, "--.-");
+					ST7789_WriteTextField(9, 177, 48, "N/A", HOME_FONT_NUMBER,
+						ST7789_TEXT_CENTER, HOME_TEXT_COLOR, UI_CARD_BACKGROUND);
 				}
-				ST7789_WriteNumberField(	130, 177, 64, number,
-											HOME_FONT_NUMBER, HOME_TEXT_COLOR, UI_CARD_BACKGROUND);
 			}
 			home.step++;
 			break;
+		}
 
-		case HOME_CAN_STATUS:
-			if (first || state->operating.can_online != old->operating.can_online) {
+		case HOME_SUPPLY: {
+			uint16_t color = SupplyColor(&state->supply, state->settings);
+			if (	first								||
+					state->supply.valid != old->supply.valid	||
+					state->supply.voltage_deci_volt != old->supply.voltage_deci_volt	||
+					color != home.drawn_supply_color) {
+				if (state->supply.valid) {
+					char number[16];
+					snprintf(number, sizeof(number), "%u.%u",
+								(unsigned)state->supply.voltage_deci_volt / 10U,
+								(unsigned)state->supply.voltage_deci_volt % 10U);
+					ST7789_WriteNumberField(	130, 177, 64, number,
+												HOME_FONT_NUMBER, color, UI_CARD_BACKGROUND);
+				} else {
+					ST7789_WriteTextField(130, 177, 64, "N/A", HOME_FONT_NUMBER,
+						ST7789_TEXT_CENTER, color, UI_CARD_BACKGROUND);
+				}
+				home.drawn_supply_color = color;
+			}
+			home.step++;
+			break;
+		}
+
+		case HOME_CAN_STATUS: {
+			bool can_ok = !state->road.stale;
+			bool old_can_ok = !old->road.stale;
+			if (first || can_ok != old_can_ok) {
 				GraphicAssetId symbol = ASSET_CROSS;
 				uint16_t color = HOME_STATUS_ERROR_COLOR;
-				if (state->operating.can_online) {
+				if (can_ok) {
 					symbol = ASSET_TICK;
 					color = HOME_STATUS_OK_COLOR;
 				}
-				ST7789_DrawSymbol(130, 26, symbol, color,
-									UI_BACKGROUND);
+				if (!UI_asset_drawSymbol(130, 26, symbol, color, UI_BACKGROUND)) {
+					return false;
+				}
 			}
 			home.step++;
 			break;
+		}
 
-		case HOME_ACTUATOR_STATUS:
-			if (first || state->operating.actuator_ready != old->operating.actuator_ready) {
+		case HOME_ACTUATOR_STATUS: {
+			bool road_ok = !state->road.stale &&
+					state->road.interlock_ok &&
+					!state->road.actuator_fault &&
+					state->road.position_valid;
+			bool old_road_ok = !old->road.stale &&
+					old->road.interlock_ok &&
+					!old->road.actuator_fault &&
+					old->road.position_valid;
+			if (first || road_ok != old_road_ok) {
 				GraphicAssetId symbol = ASSET_CROSS;
 				uint16_t color = HOME_STATUS_ERROR_COLOR;
-				if (state->operating.actuator_ready) {
+				if (road_ok) {
 					symbol = ASSET_TICK;
 					color = HOME_STATUS_OK_COLOR;
 				}
-				ST7789_DrawSymbol(230, 26, symbol, color,
-									UI_BACKGROUND);
+				if (!UI_asset_drawSymbol(230, 26, symbol, color, UI_BACKGROUND)) {
+					return false;
+				}
 			}
 			home.step++;
 			break;
+		}
 
 		case HOME_STEERING_RATIO:
-			if (first || state->operating.steering_ratio_deci != old->operating.steering_ratio_deci) {
+			if (first || home.render_steering_ratio != home.drawn_steering_ratio) {
 				char number[16];
 				snprintf(number, sizeof(number), "%u.%u",
-							(unsigned)state->operating.steering_ratio_deci / 10U,
-							(unsigned)state->operating.steering_ratio_deci % 10U);
+							(unsigned)home.render_steering_ratio / 10U,
+							(unsigned)home.render_steering_ratio % 10U);
 				ST7789_WriteNumberField(	218, 177, 72, number,
 											HOME_FONT_NUMBER, HOME_TEXT_COLOR, UI_CARD_BACKGROUND);
 			}
@@ -385,19 +441,20 @@ bool UI_Home_Process(const App_View *current, bool draw) {
 			if (!UI_DrivingMode_render(&home.driving_mode)) {
 				return false;
 			}
-			if (state->developer_mode) {
+			if (state->settings->developer_mode) {
 				uint32_t elapsed_ms = HAL_GetTick() - home.render_started_at_ms;
 				UI_DeveloperMode_startRendering(&home.developer_mode, elapsed_ms,
-					home.first_frame || !home.drawn_state.developer_mode);
+					home.first_frame || !home.drawn_state.settings->developer_mode);
 			}
 			home.step++;
 			break;
 
 		case HOME_DEVELOPER_RENDER:
-			if (state->developer_mode && !UI_DeveloperMode_render(&home.developer_mode)) {
+			if (state->settings->developer_mode && !UI_DeveloperMode_render(&home.developer_mode)) {
 				return false;
 			}
 			home.drawn_state = *state;
+			home.drawn_steering_ratio = home.render_steering_ratio;
 			home.first_frame = false;
 			home.step = HOME_STATUS;
 			home.rendering = false;

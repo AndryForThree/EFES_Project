@@ -55,10 +55,11 @@ pixel. La scala di grigi prodotta da Pillow viene quantizzata in 16 livelli:
 ## Metriche generate
 
 Ogni FontGlyph contiene offset nella bitmap, larghezza, altezza, avanzamento
-orizzontale e offset x/y. L'avanzamento di ogni carattere viene arrotondato al
-pixel più vicino, indipendentemente dal carattere adiacente: niente kerning.
-Gli offset conservano bearings e allineamento verticale. Tutti i glifi di un
-font condividono la baseline e l'altezza di riga FontInfo.height.
+orizzontale e offset x/y, in tipi compatti da 8 byte complessivi. Il generatore
+rifiuta i valori che non rientrano nei tipi. L'avanzamento di ogni carattere
+viene arrotondato al pixel più vicino, indipendentemente dal carattere adiacente:
+niente kerning. Gli offset conservano bearings e allineamento verticale. Tutti
+i glifi di un font condividono la baseline e l'altezza di riga FontInfo.height.
 
 Le bitmap contengono solo il rettangolo del singolo glifo: righe dall'alto al
 basso, due pixel per byte, primo nel nibble alto. Righe allineate a byte; se

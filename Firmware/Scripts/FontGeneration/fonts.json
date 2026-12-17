@@ -1,27 +1,30 @@
 {
   "fonts": [
-	{
+    {
       "name": "BARLOW_SEMI_CONDENSED_BOLD_14",
       "file": "baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf",
-      "size": 14
+      "size": 14,
+      "characters": " 0123456789>ABCDEFGHIKLMNOPQRSTUVWYabilnortv"
     },
-	{
+    {
       "name": "BARLOW_SEMI_CONDENSED_BOLD_12",
       "file": "baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf",
-      "size": 12
+      "size": 12,
+      "characters": " -.0123456789>ABCDEFHIKLNOPRSTUVXZabcdefgiklmnopqrstuvwx"
     },
-	{
+    {
       "name": "BARLOW_SEMI_CONDENSED_BOLD_10",
       "file": "baseFonts/Barlow_Semi_Condensed/BarlowSemiCondensed-Bold.ttf",
       "size": 10,
-      "characters": " 0123456789.:/-%>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+      "characters": " .0123456789:>ACDEILNOPQRSTUVXdemns"
     },
     {
       "name": "RAJDHANI_BOLD_42",
       "file": "baseFonts/Rajdhani/Rajdhani-Bold.ttf",
       "size": 42,
       "first_char": 43,
-      "last_char": 57
+      "last_char": 57,
+      "characters": "+-.0123456789"
     },
     {
       "name": "RAJDHANI_BOLD_28",
@@ -33,39 +36,40 @@
       "lowercase": 0,
       "digits": 0,
       "symbols": 0,
-      "characters": " 0123456789+-./ACEFKMNOPRST"
+      "characters": " +-./0123456789ACEFKMNOPRST"
     },
     {
       "name": "RAJDHANI_SEMIBOLD_28",
       "file": "baseFonts/Rajdhani/Rajdhani-SemiBold.ttf",
       "size": 28,
       "first_char": 43,
-      "last_char": 58
+      "last_char": 78,
+      "characters": "+-./0123456789:AN"
     },
     {
       "name": "INTER_MEDIUM_10",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
       "size": 10,
       "last_char": 176,
-      "characters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00b0"
+      "characters": " %()+-./0123456789:<>ABCDEFGHIJKLMNOPRSTUVXZabcdefghiklmnopqrstuvwxy|°"
     },
     {
       "name": "INTER_MEDIUM_12",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
       "size": 12,
-      "characters": " !%()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+      "characters": " %(),-./0123456789:<?ABCDEFGHIKLMNOPRSTUVWZabcdefghiklmnoprstuvwxyz"
     },
-	{
+    {
       "name": "INTER_BOLD_14",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
       "size": 14,
-      "characters": " !%()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+      "characters": " ABCDEFILMNOPRSUVWabcdefghiklmnoprstuvwxy"
     },
     {
       "name": "INTER_BOLD_16",
       "file": "baseFonts/Inter/static/Inter_18pt-Medium.ttf",
       "size": 16,
-      "characters": " !%()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+      "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     }
   ]
 }

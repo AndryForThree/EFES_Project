@@ -151,7 +151,7 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 		sensor.render_view = *current;
 		sensor.render_started_at_ms = HAL_GetTick();
 		sensor.developer_started = false;
-		if (!sensor.first_frame && sensor.drawn_state.developer_mode && !current->developer_mode) {
+		if (!sensor.first_frame && sensor.drawn_state.settings->developer_mode && !current->settings->developer_mode) {
 			UI_Header_startRendering(&sensor.header, sensor.page, "SENSOR DIAGNOSTICS");
 		}
 		UI_Graph_startRendering(&history_graph, sensor.first_frame);
@@ -269,11 +269,11 @@ bool UI_Sensor_Process(const App_View *current, bool draw)
 			}
 			break;
 		case SENSOR_FINISH: {
-			if (state->developer_mode) {
+			if (state->settings->developer_mode) {
 				if (!sensor.developer_started) {
 					uint32_t elapsed_ms = HAL_GetTick() - sensor.render_started_at_ms;
 					UI_DeveloperMode_startRendering(&sensor.developer_mode, elapsed_ms,
-						sensor.first_frame || !sensor.drawn_state.developer_mode);
+						sensor.first_frame || !sensor.drawn_state.settings->developer_mode);
 					sensor.developer_started = true;
 				}
 				if (!UI_DeveloperMode_render(&sensor.developer_mode)) {

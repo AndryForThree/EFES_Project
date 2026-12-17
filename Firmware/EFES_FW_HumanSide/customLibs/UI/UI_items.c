@@ -1,5 +1,6 @@
 #include "UI_items.h"
 #include "UI_private.h"
+#include "UI_asset.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -241,7 +242,7 @@ bool UI_Header_render(UI_Header *header) {
 
 // Define at Compile time all constant parameters
 #define DRIVING_MODE_WIDTH				(ST7789_WIDTH - 2 * DRIVING_MODE_X)
-#define DRIVING_MODE_ICON_Y				(DRIVING_MODE_Y + (DRIVING_MODE_HEIGHT - Assets[ASSET_DRIVE_MODE].height) / 2)
+#define DRIVING_MODE_ICON_Y				(DRIVING_MODE_Y + (DRIVING_MODE_HEIGHT - UI_asset_getInfo(ASSET_DRIVE_MODE)->height) / 2)
 #define DRIVING_MODE_TEXT_Y				(DRIVING_MODE_Y + (DRIVING_MODE_HEIGHT - Fonts[DRIVING_MODE_FONT].height) / 2)
 #define DRIVING_MODE_SEPARATOR_Y		(DRIVING_MODE_Y + DRIVING_MODE_SEPARATOR_VERTICAL_MARGIN)
 #define DRIVING_MODE_SEPARATOR_HEIGHT	(DRIVING_MODE_HEIGHT - 2 * DRIVING_MODE_SEPARATOR_VERTICAL_MARGIN)
@@ -274,7 +275,7 @@ void UI_DrivingMode_startRendering(UI_DrivingMode *driving_mode, App_DriveMode d
 	// Center the icon and text as a single group
 	ST7789_TextSize size;
 	ST7789_MeasureText (driving_modes[driving_mode_value].text, DRIVING_MODE_FONT, &size);
-	uint16_t icon_width = Assets[ASSET_DRIVE_MODE].width;
+	uint16_t icon_width = UI_asset_getInfo(ASSET_DRIVE_MODE)->width;
 	
 	driving_mode->symbol_x = DRIVING_MODE_X + (DRIVING_MODE_WIDTH - icon_width - DRIVING_MODE_ICON_TEXT_GAP - size.width) / 2;
 	driving_mode->text_x = driving_mode->symbol_x + icon_width + DRIVING_MODE_ICON_TEXT_GAP;
@@ -306,17 +307,19 @@ bool UI_DrivingMode_render(UI_DrivingMode *driving_mode) {
 
 		case 1:
 			// Draw the drive mode icon
-			ST7789_DrawAsset(	driving_mode->symbol_x,
+			if (!UI_asset_draw(	driving_mode->symbol_x,
 								DRIVING_MODE_ICON_Y,
 								ASSET_DRIVE_MODE,
 								0,
-								color);
+								color)) {
+				return false;
+			}
 			driving_mode->step++;
 			break;
 
 		case 2:
 			// Draw the separator between icon and text
-			ST7789_DrawFilledRectangle(	driving_mode->symbol_x + Assets[ASSET_DRIVE_MODE].width +
+			ST7789_DrawFilledRectangle(	driving_mode->symbol_x + UI_asset_getInfo(ASSET_DRIVE_MODE)->width +
 										(DRIVING_MODE_ICON_TEXT_GAP - DRIVING_MODE_SEPARATOR_WIDTH) / 2,
 										DRIVING_MODE_SEPARATOR_Y,
 										DRIVING_MODE_SEPARATOR_WIDTH,
@@ -730,6 +733,104 @@ bool UI_SegmentedBar_render(UI_SegmentedBar *bar) {
 			// All submitted transfers have completed before saving the displayed value
 			bar->drawn_value = bar->value;
 			bar->drawn = true;
+			return true;
+	}
+	return false;
+}
+
+// =======================================================================
+// Slider
+// =======================================================================
+
+static uint16_t UI_Slider_thumbX(const UI_Slider *slider, int32_t value) {
+	const UI_SliderConfig *config = slider->config;
+	if (value < config->minimum) {
+		value = config->minimum;
+	}
+	if (value > config->maximum) {
+		value = config->maximum;
+	}
+	int32_t span = config->maximum - config->minimum;
+	uint32_t offset = 0;
+	if (span > 0) {
+		offset = (uint32_t)(value - config->minimum) * (config->width - 1U) / (uint32_t)span;
+	}
+	return config->x + (uint16_t)offset;
+}
+
+void UI_Slider_init(UI_Slider *slider, const UI_SliderConfig *config) {
+	int32_t center_y = config->y + config->height / 2;
+	if (	config->width < config->height				||
+			config->height < 2						||
+			config->maximum < config->minimum		||
+			config->thumb_radius == 0				||
+			(uint32_t)config->x + config->width > ST7789_WIDTH	||
+			(uint32_t)config->y + config->height > ST7789_HEIGHT ||
+			config->x < config->thumb_radius		||
+			(uint32_t)config->x + config->width - 1U + config->thumb_radius >= ST7789_WIDTH ||
+			center_y < config->thumb_radius			||
+			(uint32_t)center_y + config->thumb_radius >= ST7789_HEIGHT) {
+		Error_Handler();
+		return;
+	}
+	*slider = (UI_Slider){0};
+	slider->config = config;
+}
+
+void UI_Slider_startRendering(UI_Slider *slider, int32_t value, bool first_draw) {
+	slider->thumb_x = UI_Slider_thumbX(slider, value);
+	slider->drawn = !first_draw && slider->thumb_x == slider->drawn_thumb_x;
+	if (first_draw) {
+		slider->step = 0;
+	} else if (!slider->drawn) {
+		slider->step = 3;
+	}
+}
+
+bool UI_Slider_render(UI_Slider *slider) {
+	if (slider->drawn) {
+		return true;
+	}
+	if (ST7789_GetState() != ST7789_STATE_IDLE) {
+		return false;
+	}
+	const UI_SliderConfig *config = slider->config;
+	int16_t center_y = (int16_t)(config->y + config->height / 2U);
+	switch (slider->step) {
+		case 0:
+			// Draw the track on the first draw or when the full item is redrawn
+			ST7789_DrawProgressBar(config->x, config->y, config->width, config->height,
+				0, config->color_track, config->color_track, config->color_background);
+			slider->step++;
+			break;
+		case 1:
+			ST7789_DrawFilledCircle((int16_t)slider->thumb_x, center_y,
+				(int16_t)config->thumb_radius, config->color_thumb, config->color_background);
+			slider->step++;
+			break;
+		case 2:
+			slider->drawn_thumb_x = slider->thumb_x;
+			slider->drawn = true;
+			return true;
+		case 3:
+			// Erase the old indicator, restore the track and draw the new indicator
+			ST7789_DrawFilledCircle((int16_t)slider->drawn_thumb_x, center_y,
+				(int16_t)config->thumb_radius, config->color_background, config->color_background);
+			slider->step++;
+			break;
+		case 4:
+			ST7789_DrawProgressBar(config->x, config->y, config->width, config->height,
+				0, config->color_track, config->color_track, config->color_background);
+			slider->step++;
+			break;
+		case 5:
+			ST7789_DrawFilledCircle((int16_t)slider->thumb_x, center_y,
+				(int16_t)config->thumb_radius, config->color_thumb, config->color_background);
+			slider->step++;
+			break;
+		default:
+			slider->drawn_thumb_x = slider->thumb_x;
+			slider->drawn = true;
 			return true;
 	}
 	return false;
